@@ -1,5 +1,6 @@
 import { parse } from 'acorn';
-import { readFileSync, realpathSync } from 'node:fs';
+import { parse as parseBabel } from '@babel/parser';
+import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { createRequire } from 'node:module';
 
@@ -8,6 +9,9 @@ export function within(root, path) {
 }
 
 const parseJs = source => parse(source, { ecmaVersion: 'latest', sourceType: 'script', locations: true });
+const parseSource = (source, file) => file.endsWith('.ts')
+  ? parseBabel(source, { sourceType: 'unambiguous', plugins: ['typescript', 'estree'] }).program
+  : parseJs(source);
 const call = node => node.type === 'ExpressionStatement' && node.expression.type === 'CallExpression' && node.expression;
 const identifier = (node, name) => node?.type === 'Identifier' && node.name === name;
 const literal = node => node?.type === 'Literal' &&
@@ -31,11 +35,15 @@ function literalFields(node) {
 
 function exportedMutators(program) {
   const assignment = program.body.at(-1)?.expression;
-  if (assignment?.type !== 'AssignmentExpression' || assignment.operator !== '=' ||
-      !member(assignment.left) || !identifier(assignment.left.object, 'module') ||
-      !identifier(assignment.left.property, 'exports') || assignment.right.type !== 'ObjectExpression') return new Map();
+  const commonJs = assignment?.type === 'AssignmentExpression' && assignment.operator === '=' &&
+    member(assignment.left) && identifier(assignment.left.object, 'module') &&
+    identifier(assignment.left.property, 'exports') && assignment.right.type === 'ObjectExpression';
   const stores = new Map();
-  const exports = new Set(assignment.right.properties.filter(node => node.shorthand).map(node => node.key.name));
+  const functions = commonJs
+    ? program.body.filter(node => node.type === 'FunctionDeclaration' && assignment.right.properties.some(
+      property => property.shorthand && property.key.name === node.id.name))
+    : program.body.filter(node => node.type === 'ExportNamedDeclaration' && node.declaration?.type === 'FunctionDeclaration')
+      .map(node => node.declaration);
   for (const node of program.body) {
     if (node.type !== 'VariableDeclaration') continue;
     for (const { id, init } of node.declarations) {
@@ -46,9 +54,8 @@ function exportedMutators(program) {
     }
   }
   const approved = new Map();
-  for (const node of program.body) {
-    if (node.type !== 'FunctionDeclaration' || !exports.has(node.id.name) || node.async || node.generator ||
-        node.params.length > 1 || node.body.body.length !== 1) continue;
+  for (const node of functions) {
+    if (node.async || node.generator || node.params.length > 1 || node.body.body.length !== 1) continue;
     const expression = node.body.body[0].expression;
     if (expression?.type !== 'AssignmentExpression') continue;
     const { left, right, operator } = expression;
@@ -72,6 +79,27 @@ function exportedMutators(program) {
   return approved;
 }
 
+export function localTypeScriptSource(file, specifier) {
+  if (!/^\.\.?\//.test(specifier)) return null;
+  const base = resolve(dirname(file), specifier);
+  const paths = /\.[\w]+$/.test(base) ? [base] : [base, `${base}.ts`, `${base}.js`, `${base}.cjs`,
+    `${base}.json`, resolve(base, 'index.ts'), resolve(base, 'index.js')];
+  const existing = paths.filter(path => existsSync(path));
+  return existing.length === 1 && /\.(?:ts|c?js)$/.test(existing[0]) ? existing[0] : null;
+}
+
+// Only allow namespace uses as direct member objects; aliases, rebinding and shadowing fail closed.
+function namespaceReferencesAreDirect(node, name, binding, parent, grandparent) {
+  if (!node || typeof node !== 'object') return true;
+  if (node.type === 'Identifier' && node.name === name && node !== binding) {
+    return parent?.type === 'MemberExpression' && parent.object === node && !parent.computed &&
+      grandparent?.type === 'CallExpression' && grandparent.callee === parent;
+  }
+  return Object.entries(node).every(([key, value]) => key === 'loc' || (Array.isArray(value)
+    ? value.every(child => namespaceReferencesAreDirect(child, name, binding, node, parent))
+    : namespaceReferencesAreDirect(value, name, binding, node, parent)));
+}
+
 function fixtures(project, file, program) {
   const found = new Map();
   for (const declaration of program.body.filter(node => node.type === 'VariableDeclaration' && node.kind === 'const')) {
@@ -82,6 +110,19 @@ function fixtures(project, file, program) {
       const path = realpathSync(createRequire(file).resolve(init.arguments[0].value));
       if (within(project, path) && /\.c?js$/.test(path) && !relative(project, path).split(sep).includes('node_modules')) {
         found.set(id.name, exportedMutators(parseJs(readFileSync(path, 'utf8'))));
+      }
+    }
+  }
+  if (file.endsWith('.ts')) {
+    for (const node of program.body) {
+      if (node.type !== 'ImportDeclaration' || node.importKind === 'type' || node.specifiers.length !== 1 ||
+          node.specifiers[0].type !== 'ImportNamespaceSpecifier') continue;
+      const { local } = node.specifiers[0];
+      if (!namespaceReferencesAreDirect(program, local.name, local)) continue;
+      const path = localTypeScriptSource(file, node.source.value);
+      if (path && within(project, path) && realpathSync(path) === path && statSync(path).isFile() &&
+          !relative(project, path).split(sep).includes('node_modules')) {
+        found.set(local.name, exportedMutators(parseSource(readFileSync(path, 'utf8'), path)));
       }
     }
   }
@@ -110,7 +151,7 @@ function blocks(program) {
 }
 
 export function repairOptions(project, item) {
-  if (!/^(?![./])(?:[\w.-]+\/)*[\w.-]+\.c?js$/.test(item.file) ||
+  if (!/^(?![./])(?:[\w.-]+\/)*[\w.-]+\.(?:c?js|ts)$/.test(item.file) ||
       item.file.split('/').some(part => ['.', '..', 'node_modules'].includes(part))) {
     throw new Error('Unsupported test path.');
   }
@@ -119,7 +160,7 @@ export function repairOptions(project, item) {
   const [identityFile, ...names] = JSON.parse(item.id);
   if (identityFile !== item.file || names.join(' ') !== item.name) throw new Error('Detector test identity mismatch.');
   const source = readFileSync(file, 'utf8');
-  const program = parseJs(source);
+  const program = parseSource(source, file);
   const scopes = blocks(program);
   const sameNames = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const target = scopes.filter(scope => scope.kind === 'test' && sameNames(scope.names, names));
@@ -162,7 +203,7 @@ export function repairOptions(project, item) {
       if (!/^[ \t]+$/.test(indent)) throw new Error('Unsupported inline setup location.');
       const newline = source.includes('\r\n') ? '\r\n' : '\n';
       const patched = `${source.slice(0, first.start)}${plan.setup};${newline}${indent}${source.slice(first.start)}`;
-      parseJs(patched);
+      parseSource(patched, file);
       return patched;
     } };
 }

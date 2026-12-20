@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { parseSeeds } from './detect.mjs';
+import { executionIdentity } from './results.mjs';
 import { approvalToken } from './repair.mjs';
 import { within } from './repair-policy.mjs';
 import { engine, morningReport, readJson, writeJson } from './pipeline-engine.mjs';
@@ -133,6 +134,7 @@ function handlers(root, config) {
         const out = directory(`validator-${number}`);
         const prior = previousReport('validator', number, 'validation-', 'validation-report.json', () => true);
         const args = ['--out', out, '--project', config.project, '--artifact-root', config.cached ? sample : root, '--allow-partial', ...repair.reports.flatMap(path => ['--repair', path])];
+        if (config.execution) args.push('--seeds', config.seeds);
         if (config.sonarAnalysis) args.push('--sonar-analysis', config.sonarAnalysis);
         const child = prior ? null : launch(root, 'validator', number, 'validate.mjs', args);
         const report = prior ?? findReport(out, 'validation-', 'validation-report.json');
@@ -186,6 +188,7 @@ async function main() {
     assertSafeOutputPath(requested);
     root = trustedDirectory(requested);
     config = readJson(join(root, 'workflow-config.json'));
+    if (config.execution !== executionIdentity()) throw new Error('Resume requires the original Jest execution configuration.');
     if (config.version !== 1) throw new Error('Unsupported workflow configuration version.');
   } else {
     if (values['cached-sample'] && (values.project || values.seeds || values['sonar-analysis'])) {
@@ -206,7 +209,7 @@ async function main() {
         throw new Error('Provider URL must be HTTP(S), with no embedded credentials, query or fragment.');
       }
     }
-    config = { version: 1, project, seeds, cached: Boolean(values['cached-sample']),
+    config = { version: 1, project, seeds, execution: executionIdentity(), cached: Boolean(values['cached-sample']),
       cachedRepairs: values['cached-repair']?.map(scopedPath),
       investigatorProvider: values['investigator-provider'] ?? 'chatgpt',
       investigatorModel: values['investigator-model'] ?? ((!values['investigator-provider'] || values['investigator-provider'] === 'chatgpt') ? 'gpt-6.2-sol' : undefined),

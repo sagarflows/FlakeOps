@@ -141,7 +141,9 @@ async function main() {
   const { report, flaky } = loadDetectionReport(detectorReport);
   const project = selectedProject(report.project, values.project);
   const jest = resolveJest(project);
-  if (jest.version !== report.jestVersion) throw new Error('Installed Jest version differs from the detector report.');
+  if (jest.version !== report.jestVersion || jest.execution !== report.execution) {
+    throw new Error('Jest version or execution mode differs from the detector report.');
+  }
   const out = assertSafeOutputPath(values.out ?? dirname(detectorReport));
   mkdirSync(out, { recursive: true });
   const path = childFile(trustedDirectory(out), 'investigation-report.json');
@@ -160,7 +162,7 @@ async function main() {
   const summary = { total: flaky.length,
     reproduced: investigations.filter(item => item.evidence.reproduction.reproduced).length,
     humanReview: investigations.filter(item => item.humanReview).length };
-  writeSafeJson(path, { schemaVersion: 1, detectorReport, project, jestVersion: jest.version,
+  writeSafeJson(path, { schemaVersion: 1, detectorReport, project, jestVersion: jest.version, execution: jest.execution,
     model: { runtime: values.provider === 'chatgpt' ? 'Tirion headless' : 'Omega', provider: values.provider, tag: model }, generatedAt: new Date().toISOString(),
     summary, investigations });
   console.log(`Investigation report: ${path} (${summary.reproduced}/${summary.total} reproduced; ${summary.humanReview} for review)`);

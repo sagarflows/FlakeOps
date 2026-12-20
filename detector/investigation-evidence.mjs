@@ -3,6 +3,7 @@ import { failureSignature, readRegularFile } from './safe-paths.mjs';
 import { createRequire } from 'node:module';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { runJest } from './results.mjs';
+import { localTypeScriptSource } from './repair-policy.mjs';
 
 const localImports = /\b(?:require\s*\(\s*|(?:import|export)[^;\n]*?\bfrom\s+|import\s*)(['"])(\.\.?\/[^'"\n]+)\1/g;
 const sourceExtension = /\.[cm]?[jt]sx?$/;
@@ -38,7 +39,9 @@ export function collectSources(project, file) {
       lines: excerpt.split(/\r?\n/).map((line, i) => `${i + 1}: ${line}`).join('\n') });
     const require = createRequire(path);
     for (const [, , specifier] of excerpt.matchAll(localImports)) {
-      try { queue.push(require.resolve(specifier)); } catch { /* aliases and transformed imports are not resolved here */ }
+      const typed = path.endsWith('.ts') ? localTypeScriptSource(path, specifier) : null;
+      if (typed) queue.push(typed);
+      else try { queue.push(require.resolve(specifier)); } catch { /* aliases and transformed imports are not resolved here */ }
     }
   }
   if (!sources.length) throw new Error(`No source found for ${file}`);

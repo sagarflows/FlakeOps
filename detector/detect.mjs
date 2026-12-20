@@ -33,7 +33,7 @@ async function detect({ project, seeds, out }) {
   out = assertSafeOutputPath(out);
   if (!existsSync(join(project, 'package.json'))) throw new Error(`No package.json in ${project}`);
   const jest = resolveJest(project);
-  const config = { schemaVersion: 1, project, jestVersion: jest.version, seeds };
+  const config = { schemaVersion: 1, project, jestVersion: jest.version, execution: jest.execution, seeds };
   mkdirSync(out, { recursive: true });
   out = trustedDirectory(out);
   const manifest = childFile(out, 'run.json');

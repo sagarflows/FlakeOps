@@ -9,7 +9,7 @@ import { parseSeeds } from './detect.mjs';
 import { collectSources, loadDetectionReport } from './investigation-evidence.mjs';
 import { approvalToken, copyProject } from './repair.mjs';
 import { within } from './repair-policy.mjs';
-import { resolveJest, runJest } from './results.mjs';
+import { executionIdentity, resolveJest, runJest } from './results.mjs';
 import { sonarGate } from './sonar-gate.mjs';
 import { applyVerifiedPatch, compareRuns } from './validation-policy.mjs';
 
@@ -31,14 +31,15 @@ export function readCampaign(paths, allowPartial = false, selected, artifactRoot
   }
   const { report: detector, flaky } = loadDetectionReport(reportReference(boundary, investigation.detectorReport));
   const project = selectedProject(detector.project, selected);
-  if (investigation.project !== project || investigation.jestVersion !== detector.jestVersion) {
+  if (investigation.project !== project || investigation.jestVersion !== detector.jestVersion ||
+      investigation.execution !== detector.execution || detector.execution !== executionIdentity()) {
     throw new Error('Investigation and detector project or Jest version do not match.');
   }
   const patches = [];
   const ids = new Set();
   const files = new Set();
   for (const { path, content } of repairs) {
-    if (content.project !== project || content.jestVersion !== detector.jestVersion ||
+    if (content.project !== project || content.jestVersion !== detector.jestVersion || content.execution !== detector.execution ||
         reportReference(boundary, content.investigationReport) !== investigationReport) {
       throw new Error('Repair reports do not share the same investigation, project and Jest version.');
     }
@@ -71,7 +72,7 @@ function runPair(baseline, patched, expectedVersion, seeds, outcome) {
   const paths = [baseline, patched];
   const jests = paths.map(project => {
     const jest = resolveJest(project);
-    if (!within(project, realpathSync(jest.bin)) || jest.version !== expectedVersion) throw new Error('Copied Jest does not match detector.');
+    if ((!jest.execution && !within(project, realpathSync(jest.bin))) || jest.version !== expectedVersion) throw new Error('Copied Jest does not match detector.');
     return jest.bin;
   });
   const before = [];

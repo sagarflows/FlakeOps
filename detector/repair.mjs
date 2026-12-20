@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { collectSources, loadDetectionReport } from './investigation-evidence.mjs';
 import { repairOptions, within } from './repair-policy.mjs';
-import { resolveJest, runJest } from './results.mjs';
+import { executionIdentity, resolveJest, runJest } from './results.mjs';
 
 const excluded = new Set(['.git', '.tirion', '.agents', '.env', 'tirion-settings.toml']);
 export function parseProposal(text) {
@@ -101,7 +101,7 @@ function saveDiff(temp, file, original, patched, out) {
 
 export function smoke(copy, item, expectedVersion) {
   const jest = resolveJest(copy);
-  if (!within(copy, realpathSync(jest.bin)) || jest.version !== expectedVersion) throw new Error('Copied Jest does not match detector.');
+  if ((!jest.execution && !within(copy, realpathSync(jest.bin))) || jest.version !== expectedVersion) throw new Error('Copied Jest does not match detector.');
   return [...new Set(item.evidence.reproduction.attempts.map(attempt => attempt.seed))].map(seed => {
     if (!Number.isInteger(seed) || seed < -2147483648 || seed > 2147483647) throw new Error('Invalid replay seed.');
     const result = runJest(copy, jest.bin, seed);
@@ -156,7 +156,8 @@ function loadCampaign(path, selected, artifactRoot) {
   }
   const { report: detected, flaky } = loadDetectionReport(reportReference(artifactRoot, report.detectorReport));
   const project = selectedProject(detected.project, selected);
-  if (report.project !== project || report.jestVersion !== detected.jestVersion) throw new Error('Investigator and detector project mismatch.');
+  if (report.project !== project || report.jestVersion !== detected.jestVersion ||
+      report.execution !== detected.execution || detected.execution !== executionIdentity()) throw new Error('Investigator and detector project mismatch.');
   const ids = new Set();
   const entries = report.investigations.map(item => {
     const test = flaky.find(entry => entry.id === item?.id);
@@ -222,7 +223,7 @@ async function main() {
   }
   const reportPath = join(output, 'repair-report.json');
   const temp = `${reportPath}.tmp`;
-  writeFileSync(temp, `${JSON.stringify({ schemaVersion: 1, investigationReport, project, jestVersion,
+  writeFileSync(temp, `${JSON.stringify({ schemaVersion: 1, investigationReport, project, jestVersion, execution: executionIdentity(),
     generator: 'Tirion headless', provider: values.provider ?? null, model: values.model ?? null,
     generatedAt: new Date().toISOString(), cases }, null, 2)}\n`, { mode: 0o600 });
   renameSync(temp, reportPath);

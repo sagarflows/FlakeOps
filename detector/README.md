@@ -77,6 +77,18 @@ CLI project and artifact paths are scoped to the FlakeOps checkout and system te
 
 Run `npm run test:coverage` from the repository root to generate `coverage/lcov.info` from actual test execution, including child processes. CI uploads the report from the tests job and downloads the same revision's artifact before Sonar analysis. A missing report fails verification.
 
+## Isolated Docker execution and TypeScript repairs
+
+Only use the default local Jest executor for trusted source. For third-party cases, set `FLAKEOPS_DOCKER_SPEC` to an absolute path to a **controller-owned** JSON file outside the project before starting any stage. Supply:
+
+- `docker`: absolute path to a trusted Docker CLI; `socket`: local Unix socket of the dedicated Linux Docker engine.
+- `image`: a locally prepared immutable image ID (`sha256:…`, all 64 hex digits), with the Debian-style `sh`, `tar`, `sha256sum`, `cp`, `timeout`, and Node on `PATH`. The image must contain no secrets or image-declared volumes. Prepare `/opt/flakeops/node_modules` from the original lockfile in a separate registry-only environment with lifecycle scripts disabled; put the original lockfile's lowercase SHA-256 alone in `/opt/flakeops/lock.sha256`. Do not bake the candidate source or evaluator results into this image.
+- `lock`: the same original SHA-256; `jestVersion`: the version in `package-lock.json`; `files`: explicit project-relative allowlist of reviewed regular source files, including both npm manifests, Jest configuration and required fixtures. Do not include secrets, evaluator data, Git metadata or dependencies. The list is the exact input boundary, not an automatic secret scanner.
+
+The adapter transfers only these files as an archive and never mounts the host checkout or Docker socket. Each Jest invocation uses a fresh non-root, offline container with fixed CPU, memory, PID, scratch and time budgets; host, model and Sonar credentials are not passed through. An error does not fall back to local execution. Keep the specification unchanged across stages and on resume. For a full Docker campaign, pass exactly 20 seeds; Validator uses the same seeds for the full-suite before/after comparisons. Existing trusted local workflows can continue without this setting.
+
+Repair and Validator share a conservative `.ts` setup-only policy. It supports typed test bodies and direct calls to reviewed local fixtures (including TypeScript namespace imports of exported fixture mutators). Test declarations must still be literal, uniquely identified, ordinary block callbacks. Unsupported import indirections, shadowed fixture namespaces, and edits other than the single independently derived insertion are rejected. This is not general TypeScript refactoring or a guarantee every TypeScript flake is repairable.
+
 ## Run the full Omega workflow
 
 Run from the detector directory. Explicitly choose the Investigator route and model and the configured Tirion profile and model for Repair:

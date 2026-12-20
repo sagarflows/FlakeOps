@@ -4,7 +4,15 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 
+import { loadDockerSpec, runDockerJest } from './docker-execution.mjs';
+
+export function executionIdentity() {
+  return loadDockerSpec()?.identity;
+}
+
 export function resolveJest(project) {
+  const docker = loadDockerSpec();
+  if (docker) return { version: docker.jestVersion, bin: null, execution: docker.identity };
   const require = createRequire(join(project, 'package.json'));
   const manifestPath = require.resolve('jest/package.json');
   const { version } = require(manifestPath);
@@ -20,10 +28,13 @@ export function runJest(project, bin, seed, env = process.env) {
   const output = join(temp, 'jest.json');
   const startedAt = new Date().toISOString();
   try {
-    const { status: exitCode, signal, error: failure, stdout, stderr } = spawnSync(
-      process.execPath, [bin, '--runInBand', '--randomize', `--seed=${seed}`, '--showSeed',
-        '--json', `--outputFile=${output}`, '--ci', '--bail=0', '--watch=false',
-        '--watchAll=false', '--no-colors'], {
+    const args = ['--runInBand', '--randomize', `--seed=${seed}`, '--showSeed', '--ci', '--bail=0',
+      '--watch=false', '--watchAll=false', '--no-colors'];
+    const docker = loadDockerSpec();
+    if (Boolean(docker) !== (bin === null)) throw new Error('Jest execution mode changed.');
+    const { status: exitCode, signal, error: failure, stdout, stderr } = docker
+      ? runDockerJest(project, docker, args)
+      : spawnSync(process.execPath, [bin, ...args, '--json', `--outputFile=${output}`], {
         cwd: project, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
         timeout: 300_000, killSignal: 'SIGKILL', maxBuffer: 16 * 1024 * 1024,
       });
@@ -31,7 +42,7 @@ export function runJest(project, bin, seed, env = process.env) {
     try {
       if (failure) throw failure;
       if (signal) throw new Error(`Jest terminated with ${signal}`);
-      result = JSON.parse(readFileSync(output, 'utf8'));
+      result = JSON.parse(docker ? stdout : readFileSync(output, 'utf8'));
       if (!Array.isArray(result.testResults) || !result.testResults.length || result.wasInterrupted) {
         throw new Error('Jest did not finish any suites');
       }
@@ -40,7 +51,7 @@ export function runJest(project, bin, seed, env = process.env) {
     }
     const ids = new Set();
     const suites = result.testResults.map(suite => {
-      const file = relative(project, suite.name);
+      const file = relative(docker ? '/tmp/project' : project, suite.name);
       const tests = suite.assertionResults.map(test => {
         const id = JSON.stringify([file, ...test.ancestorTitles, test.title]);
         if (ids.has(id)) throw new Error(`Seed ${seed} has ambiguous duplicate Jest test identity: ${id}`);
@@ -49,7 +60,7 @@ export function runJest(project, bin, seed, env = process.env) {
       });
       return { file, status: suite.status, errorLog: suite.message || null, tests };
     });
-    return { seed, startedAt, finishedAt: new Date().toISOString(), exitCode, stdout, stderr, suites };
+    return { seed, startedAt, finishedAt: new Date().toISOString(), exitCode, stdout: docker ? '' : stdout, stderr, suites };
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }

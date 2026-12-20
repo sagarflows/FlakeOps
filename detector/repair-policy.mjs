@@ -1,0 +1,168 @@
+import { parse } from 'acorn';
+import { readFileSync, realpathSync } from 'node:fs';
+import { dirname, relative, resolve, sep } from 'node:path';
+import { createRequire } from 'node:module';
+
+export function within(root, path) {
+  return path === root || path.startsWith(`${root}${sep}`);
+}
+
+const parseJs = source => parse(source, { ecmaVersion: 'latest', sourceType: 'script', locations: true });
+const call = node => node.type === 'ExpressionStatement' && node.expression.type === 'CallExpression' && node.expression;
+const identifier = (node, name) => node?.type === 'Identifier' && node.name === name;
+const literal = node => node?.type === 'Literal' &&
+  (node.value === null || ['string', 'number', 'boolean'].includes(typeof node.value));
+const callback = node => ['ArrowFunctionExpression', 'FunctionExpression'].includes(node?.type) &&
+  node.params.length === 0 && !node.async && !node.generator && node.body.type === 'BlockStatement';
+const member = node => node?.type === 'MemberExpression' && !node.computed && !node.optional &&
+  node.object.type === 'Identifier' && node.property.type === 'Identifier';
+
+function literalFields(node) {
+  if (node?.type !== 'ObjectExpression' || !node.properties.length) return null;
+  const fields = new Map();
+  for (const property of node.properties) {
+    if (property.type !== 'Property' || property.computed || property.method || property.kind !== 'init' ||
+        property.key.type !== 'Identifier' || property.key.name === '__proto__' || !literal(property.value) ||
+        fields.has(property.key.name)) return null;
+    fields.set(property.key.name, property.value.value);
+  }
+  return fields;
+}
+
+function exportedMutators(program) {
+  const assignment = program.body.at(-1)?.expression;
+  if (assignment?.type !== 'AssignmentExpression' || assignment.operator !== '=' ||
+      !member(assignment.left) || !identifier(assignment.left.object, 'module') ||
+      !identifier(assignment.left.property, 'exports') || assignment.right.type !== 'ObjectExpression') return new Map();
+  const stores = new Map();
+  const exports = new Set(assignment.right.properties.filter(node => node.shorthand).map(node => node.key.name));
+  for (const node of program.body) {
+    if (node.type !== 'VariableDeclaration') continue;
+    for (const { id, init } of node.declarations) {
+      if (id.type === 'Identifier' && node.kind === 'let') {
+        const fields = literalFields(init);
+        if (fields) stores.set(id.name, fields);
+      }
+    }
+  }
+  const approved = new Map();
+  for (const node of program.body) {
+    if (node.type !== 'FunctionDeclaration' || !exports.has(node.id.name) || node.async || node.generator ||
+        node.params.length > 1 || node.body.body.length !== 1) continue;
+    const expression = node.body.body[0].expression;
+    if (expression?.type !== 'AssignmentExpression') continue;
+    const { left, right, operator } = expression;
+    const [param] = node.params;
+    if (!param && operator === '=' && left.type === 'Identifier' && stores.has(left.name)) {
+      const original = stores.get(left.name);
+      const restored = literalFields(right);
+      if (restored?.size === original.size && [...original].every(([key, value]) => Object.is(value, restored.get(key)))) {
+        approved.set(node.id.name, { arity: 0, kind: 'reset', store: left.name });
+      }
+    }
+    if (!member(left) || !stores.get(left.object.name)?.has(left.property.name)) continue;
+    const store = left.object.name;
+    if (!param && ['=', '+='].includes(operator) && literal(right)) {
+      approved.set(node.id.name, { arity: 0, kind: operator === '+=' ? 'increment' : 'assign', store });
+    }
+    if (param && operator === '=' && param.type === 'Identifier' && !stores.has(param.name) && identifier(right, param.name)) {
+      approved.set(node.id.name, { arity: 1, kind: 'assign', store });
+    }
+  }
+  return approved;
+}
+
+function fixtures(project, file, program) {
+  const found = new Map();
+  for (const declaration of program.body.filter(node => node.type === 'VariableDeclaration' && node.kind === 'const')) {
+    for (const { id, init } of declaration.declarations) {
+      if (id.type !== 'Identifier' || init?.type !== 'CallExpression' || !identifier(init.callee, 'require') ||
+          init.arguments.length !== 1 || !literal(init.arguments[0]) ||
+          typeof init.arguments[0].value !== 'string' || !/^\.\.?\//.test(init.arguments[0].value)) continue;
+      const path = realpathSync(createRequire(file).resolve(init.arguments[0].value));
+      if (within(project, path) && /\.c?js$/.test(path) && !relative(project, path).split(sep).includes('node_modules')) {
+        found.set(id.name, exportedMutators(parseJs(readFileSync(path, 'utf8'))));
+      }
+    }
+  }
+  return found;
+}
+
+function blocks(program) {
+  const found = [];
+  function visit(body, owners) {
+    for (const statement of body) {
+      const expression = call(statement);
+      if (!expression || expression.callee.type !== 'Identifier') continue;
+      const kind = expression.callee.name;
+      const [title, fn] = expression.arguments;
+      if (['describe', 'test', 'it'].includes(kind) && expression.arguments.length === 2 && literal(title) &&
+          typeof title.value === 'string' && callback(fn)) {
+        if (kind === 'describe') visit(fn.body.body, [...owners, title.value]);
+        else found.push({ kind: 'test', names: [...owners, title.value], body: fn.body });
+      } else if (kind === 'beforeAll' && expression.arguments.length === 1 && callback(title)) {
+        found.push({ kind, names: owners, body: title.body });
+      }
+    }
+  }
+  visit(program.body, []);
+  return found;
+}
+
+export function repairOptions(project, item) {
+  if (!/^(?![./])(?:[\w.-]+\/)*[\w.-]+\.c?js$/.test(item.file) ||
+      item.file.split('/').some(part => ['.', '..', 'node_modules'].includes(part))) {
+    throw new Error('Unsupported test path.');
+  }
+  const file = resolve(project, item.file);
+  if (realpathSync(file) !== file || !within(project, file)) throw new Error('Test path must be a regular in-project path.');
+  const [identityFile, ...names] = JSON.parse(item.id);
+  if (identityFile !== item.file || names.join(' ') !== item.name) throw new Error('Detector test identity mismatch.');
+  const source = readFileSync(file, 'utf8');
+  const program = parseJs(source);
+  const scopes = blocks(program);
+  const sameNames = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const target = scopes.filter(scope => scope.kind === 'test' && sameNames(scope.names, names));
+  if (target.length !== 1 || !target[0].body.body.length) throw new Error('No unique supported target test body.');
+  const hooks = scopes.filter(scope => scope.kind === 'beforeAll' && sameNames(scope.names, names.slice(0, -1)));
+  const escapedFile = item.file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const stackLine = new RegExp(`(?:^|[\\s(/])${escapedFile}:(\\d+):\\d+`, 'm');
+  const failedReplay = item.evidence?.reproduction?.attempts.find(attempt => attempt.status === 'failed');
+  const failureLines = (failedReplay?.errors ?? []).map(error => Number(stackLine.exec(error)?.[1])).filter(Boolean);
+  const hook = hooks.length === 1 && names.length > 1 ? hooks[0] : null;
+  const hookFailed = hook?.body.body.length && failureLines.length && failureLines.every(line =>
+    line >= hook.body.loc.start.line && line <= hook.body.loc.end.line);
+  const destinations = hookFailed ? [{ id: 'beforeAll', scope: hook }] : [{ id: 'test', scope: target[0] }];
+  const mutators = fixtures(project, file, program);
+  const calls = new Map();
+  for (const { body } of scopes.filter(scope => scope !== target[0] && !hooks.includes(scope))) {
+    for (const statement of body.body) {
+      const expression = call(statement);
+      if (!expression || expression.optional || !member(expression.callee) || !expression.arguments.every(literal)) continue;
+      const { object, property } = expression.callee;
+      const methods = mutators.get(object.name);
+      const mutator = methods?.get(property.name);
+      if (mutator?.arity !== expression.arguments.length || mutator.kind === 'reset') continue;
+      let setup = source.slice(expression.start, expression.end);
+      if (mutator.kind === 'increment') {
+        const reset = [...methods].find(([, method]) => method.kind === 'reset' && method.store === mutator.store);
+        if (!reset) continue;
+        setup = `${object.name}.${reset[0]}(); ${setup}`;
+      }
+      if (/^[^\r\n]+$/.test(setup)) calls.set(setup, { setup, donorLine: statement.loc.start.line });
+    }
+  }
+  if (!calls.size) throw new Error('No existing, supported fixture setup call to transplant.');
+  return { file, source, choices: [...calls.values()], destinations: destinations.map(({ id }) => id),
+    apply(plan) {
+      const destination = destinations.find(({ id }) => id === plan?.destination);
+      if (!destination || !calls.has(plan?.setup)) throw new Error('Plan is not an allowed setup-only insertion.');
+      const first = destination.scope.body.body[0];
+      const indent = source.slice(source.lastIndexOf('\n', first.start - 1) + 1, first.start);
+      if (!/^[ \t]+$/.test(indent)) throw new Error('Unsupported inline setup location.');
+      const newline = source.includes('\r\n') ? '\r\n' : '\n';
+      const patched = `${source.slice(0, first.start)}${plan.setup};${newline}${indent}${source.slice(first.start)}`;
+      parseJs(patched);
+      return patched;
+    } };
+}

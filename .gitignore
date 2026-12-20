@@ -1,0 +1,11 @@
+node_modules/
+runs/
+coverage/
+.scannerwork/
+*.log
+.env
+.env.*
+.npmrc
+.tirion/
+.DS_Store
+evaluator-only/

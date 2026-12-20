@@ -8,11 +8,12 @@ const digest = data => createHash('sha256').update(data).digest('hex');
 const safeRelative = path => typeof path === 'string' && /^[\w@.+-]+(?:\/[\w@.+-]+)*$/.test(path) &&
   path.split('/').every(part => !/^(?:\.|\.\.|\.git|node_modules|\.env(?:\..*)?|\.npmrc|\.netrc|\.ssh|\.aws)$/i.test(part)) && !path.startsWith('-');
 const fixedEnv = { PATH: '/usr/bin:/bin', COPYFILE_DISABLE: '1' };
+export const dockerProjectRoot = '/workspace/project';
 const guest = `
 set -eu
 umask 077
-mkdir /tmp/project
-cd /tmp/project
+mkdir ${dockerProjectRoot}
+cd ${dockerProjectRoot}
 unset OLDPWD
 tar -xf -
 lock=$(sha256sum package-lock.json)
@@ -73,6 +74,8 @@ export function runDockerJest(project, spec, args, launch = spawnSync) {
   const execute = (program, argv, overrides = {}) => launch(program, argv, { ...options, ...overrides, env: { ...fixedEnv } });
   let started = false;
   let fd;
+  let run;
+  let failure;
   try {
     const engine = execute(spec.docker, [...dockerArgs, 'info', '--format', '{{.OSType}}'], { timeout: 10_000 });
     if (engine.status !== 0 || engine.stdout?.trim() !== 'linux') throw new Error('A local Linux Docker engine is required.');
@@ -86,23 +89,34 @@ export function runDockerJest(project, spec, args, launch = spawnSync) {
     if (pack.status !== 0) throw new Error(`Cannot stage reviewed Docker inputs: ${pack.error?.message ?? pack.stderr}`);
     fd = openSync(archive, 'r');
     started = true;
-    const run = execute(spec.docker, [...dockerArgs, 'run', '--name', name, '--rm', '--pull=never', '-i',
+    run = execute(spec.docker, [...dockerArgs, 'run', '--name', name, '--rm', '--pull=never', '-i',
       '--network=none', '--read-only', '--cap-drop=ALL', '--security-opt=no-new-privileges', '--user=65534:65534',
-      '--cpus=2', '--pids-limit=128', '--memory=5g', '--tmpfs', '/tmp:rw,exec,nosuid,nodev,mode=1777,size=4g',
+      '--cpus=2', '--pids-limit=128', '--memory=5g',
+      '--tmpfs', '/workspace:rw,exec,nosuid,nodev,uid=65534,gid=65534,mode=0700,size=4g',
+      '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,uid=65534,gid=65534,mode=0700,size=256m',
       '--entrypoint=/usr/bin/env', spec.image, '-i', 'PATH=/usr/local/bin:/usr/bin:/bin', 'HOME=/tmp', 'TMPDIR=/tmp', 'CI=true',
       '/usr/bin/timeout', '--kill-after=5s', '285s', '/bin/sh', '-c', guest, 'flakeops', spec.lock, spec.jestVersion, ...args],
       { stdio: [fd, 'pipe', 'pipe'] });
     if (run.error || ![0, 1].includes(run.status)) throw new Error(`Docker Jest failed: ${run.error?.message ?? run.stderr?.slice(-2000) ?? run.status}`);
-    return run;
-  } finally {
-    try {
-      if (started) {
-        const cleanup = execute(spec.docker, [...dockerArgs, 'rm', '-f', name], { timeout: 10_000 });
-        if (cleanup.status !== 0 && !cleanup.stderr?.includes('No such container')) throw new Error('Docker runner cleanup could not be confirmed.');
-      }
-    } finally {
-      if (fd !== undefined) closeSync(fd);
-      rmSync(temp, { recursive: true, force: true });
-    }
+  } catch (error) {
+    failure = error;
   }
+  let cleanupFailure;
+  try {
+    if (started) {
+      const cleanup = execute(spec.docker, [...dockerArgs, 'rm', '-f', name], { timeout: 10_000 });
+      if (cleanup.status !== 0 && !cleanup.stderr?.includes('No such container')) cleanupFailure = new Error('Docker runner cleanup could not be confirmed.');
+    }
+  } catch (error) {
+    cleanupFailure = error;
+  }
+  try {
+    if (fd !== undefined) closeSync(fd);
+    rmSync(temp, { recursive: true, force: true });
+  } catch (error) {
+    cleanupFailure = cleanupFailure ? new AggregateError([cleanupFailure, error], 'Docker cleanup failed.') : error;
+  }
+  if (failure && cleanupFailure) throw new AggregateError([failure, cleanupFailure], `${failure.message}; ${cleanupFailure.message}`);
+  if (failure || cleanupFailure) throw failure ?? cleanupFailure;
+  return run;
 }

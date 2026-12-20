@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 
-import { loadDockerSpec, runDockerJest } from './docker-execution.mjs';
+import { dockerProjectRoot, loadDockerSpec, runDockerJest } from './docker-execution.mjs';
 
 export function executionIdentity() {
   return loadDockerSpec()?.identity;
@@ -51,7 +51,7 @@ export function runJest(project, bin, seed, env = process.env) {
     }
     const ids = new Set();
     const suites = result.testResults.map(suite => {
-      const file = relative(docker ? '/tmp/project' : project, suite.name);
+      const file = relative(docker ? dockerProjectRoot : project, suite.name);
       const tests = suite.assertionResults.map(test => {
         const id = JSON.stringify([file, ...test.ancestorTitles, test.title]);
         if (ids.has(id)) throw new Error(`Seed ${seed} has ambiguous duplicate Jest test identity: ${id}`);

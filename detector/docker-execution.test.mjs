@@ -63,6 +63,17 @@ test('Docker failure never falls back to a host Jest process', t => {
   }), /local Linux/);
 });
 
+test('a Docker cleanup failure preserves the original execution error', t => {
+  const { project, spec } = fixture(t);
+  assert.throws(() => runDockerJest(project, spec, [], (program, args, options) => {
+    if (program === '/usr/bin/tar') return spawnSync(program, args, options);
+    if (args.includes('info')) return { status: 0, stdout: 'linux\n' };
+    if (args.includes('inspect')) return { status: 0, stdout: 'null\n' };
+    if (args.includes('rm')) return { status: 1, stderr: 'daemon unavailable' };
+    return { status: 125, stderr: 'runner did not start' };
+  }), error => error instanceof AggregateError && /runner did not start.*cleanup could not be confirmed/.test(error.message));
+});
+
 const liveSpec = process.env.FLAKEOPS_TEST_DOCKER_SPEC;
 test('controlled guest executes without controller credentials or network access', { skip: !liveSpec }, async t => {
   const { loadDockerSpec } = await import('./docker-execution.mjs');

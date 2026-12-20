@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { delimiter, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { engine, morningReport, readJson } from './pipeline-engine.mjs';
 
@@ -11,6 +12,30 @@ function workspace(t) {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return dir;
 }
+
+test('workflow CLI records uncertain diagnoses without launching Repair or granting eligibility', t => {
+  const root = workspace(t);
+  const cli = fileURLToPath(new URL('./flakeops.mjs', import.meta.url));
+  writeFileSync(join(root, 'tirion'), `#!${process.execPath}
+const fs = require('node:fs');
+const args = process.argv.slice(2);
+const evidence = fs.readFileSync(0, 'utf8');
+if (!evidence.includes('replay-failed')) process.exit(2);
+fs.writeFileSync(args[args.indexOf('--output-last-message') + 1], JSON.stringify({
+  rootCause: 'A test depends on shared setup order.', recommendedFix: 'Set up independent state.', confidence: 'medium',
+  evidenceIds: ['source-1', 'replay-passed', 'replay-failed'],
+}));\n`, { mode: 0o700 });
+  const execution = spawnSync(process.execPath, [cli, '--out', root, '--seeds', '1,2'], {
+    env: { ...process.env, PATH: `${root}${delimiter}${process.env.PATH}` }, encoding: 'utf8', timeout: 60_000,
+  });
+  assert.equal(execution.status, 0, `${execution.stdout}\n${execution.stderr}`);
+  const path = /^FlakeOps run: (.+)$/m.exec(execution.stdout)[1];
+  const report = readJson(join(path, 'morning-report.json'));
+  assert.equal(report.stages.investigator.diagnosticsWithModelOutput, 2);
+  assert.equal(report.humanReview.length, 2);
+  assert.equal(report.stages.validator.status, 'skipped');
+  assert.deepEqual(report.merge, { eligible: false, performed: false });
+});
 
 const worker = `
 import assert from 'node:assert/strict';

@@ -2,7 +2,22 @@
   "name": "flakeops-detector",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.18.0" },
-  "scripts": { "detect": "node detect.mjs", "investigate": "node investigate.mjs", "repair": "node repair.mjs", "validate": "node validate.mjs", "flakeops": "node flakeops.mjs", "test": "node --test --test-concurrency=1" },
-  "dependencies": { "@future-agi/omega-core": "1.0.1", "acorn": "8.15.0" }
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "detect": "node detect.mjs",
+    "investigate": "node investigate.mjs",
+    "repair": "node repair.mjs",
+    "validate": "node validate.mjs",
+    "flakeops": "node flakeops.mjs",
+    "test": "node --test --test-concurrency=1"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.0.1",
+    "acorn": "8.15.0"
+  },
+  "devDependencies": {
+    "c8": "10.1.3"
+  }
 }

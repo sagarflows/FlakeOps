@@ -33,7 +33,13 @@ jobs:
           npm ci --ignore-scripts --prefix js-tod-sample
       - name: Automated tests
         id: tests
-        run: npm test
+        run: npm run test:coverage
+      - name: Upload measured LCOV
+        uses: actions/upload-artifact@v4
+        with:
+          name: flakeops-lcov-${{ env.REVISION }}
+          path: coverage/lcov.info
+          if-no-files-found: error
   verify:
     name: Exact revision tests and SonarQube
     needs: tests
@@ -53,6 +59,15 @@ jobs:
         if: ${{ needs.tests.result == 'success' }}
         with:
           node-version: '22'
+      - name: Download coverage from this run
+        if: ${{ needs.tests.result == 'success' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: flakeops-lcov-${{ env.REVISION }}
+          path: coverage
+      - name: Check coverage input
+        if: ${{ needs.tests.result == 'success' }}
+        run: test -s coverage/lcov.info
       - name: Scan the checked-out revision
         if: ${{ needs.tests.result == 'success' }}
         id: scan

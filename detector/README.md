@@ -75,6 +75,8 @@ For standalone Investigator, Repair or Validator runs against a non-sample check
 
 CLI project and artifact paths are scoped to the FlakeOps checkout and system temporary directory by default. To use an external project or artifact directory, explicitly authorize its existing absolute path through `FLAKEOPS_TRUSTED_ROOTS` (colon-separated on macOS and Linux). Do not set that variable from untrusted report or model output. Symlink components underneath trusted roots are rejected.
 
+Run `npm run test:coverage` from the repository root to generate `coverage/lcov.info` from actual test execution, including child processes. CI uploads the report from the tests job and downloads the same revision's artifact before Sonar analysis. A missing report fails verification.
+
 ## Run the full Omega workflow
 
 Run from the detector directory. Explicitly choose the Investigator route and model and the configured Tirion profile and model for Repair:

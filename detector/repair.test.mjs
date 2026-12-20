@@ -115,6 +115,18 @@ fs.writeFileSync(args[args.indexOf('--output-last-message') + 1], JSON.stringify
     const check = spawnSync('git', ['apply', '--check', join(dir, item.diff)], { cwd: project, encoding: 'utf8' });
     assert.equal(check.status, 0, check.stderr);
   }
+  const validator = fileURLToPath(new URL('./validate.mjs', import.meta.url));
+  const validated = spawnSync(process.execPath, [validator, '--repair', join(dir, 'repair-report.json'), '--out', temp],
+    { env, encoding: 'utf8', timeout: 150_000 });
+  assert.equal(validated.status, 0, `${validated.stderr}\n${validated.stdout}`);
+  const validationPath = /^Validation report: (.+?) \(Jest:/m.exec(validated.stdout)[1];
+  const validation = JSON.parse(readFileSync(validationPath, 'utf8'));
+  assert.equal(validation.completedRuns.length, 40);
+  assert.equal(validation.summary.repairedTargets.length, 2);
+  assert.equal(validation.summary.stillConsistentlyFailing.length, 1);
+  assert.deepEqual(validation.summary.regressedTests, []);
+  assert.equal(validation.sonarQualityGate.status, 'pending');
+  assert.equal(validation.overallStatus, 'pending');
   const token = approvalToken(raw, flaky[0]);
   const retry = spawnSync(process.execPath, [...invocation, '--case', token, '--approve', token],
     { env, encoding: 'utf8', timeout: 60_000 });

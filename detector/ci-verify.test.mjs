@@ -1,6 +1,24 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { verifyRevision } from './ci-verify.mjs';
+
+test('CI entry point emits a pending artifact and fails closed without scan credentials', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'flakeops-ci-test-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const cli = fileURLToPath(new URL('./ci-verify.mjs', import.meta.url));
+  const child = spawnSync(process.execPath, [cli], { encoding: 'utf8', env: {
+    ...process.env, RUNNER_TEMP: dir, REVISION: 'a'.repeat(40), TEST_OUTCOME: 'success', SCAN_OUTCOME: 'skipped', SONAR_TOKEN: '',
+  } });
+  assert.equal(child.status, 1, child.stderr);
+  const artifact = JSON.parse(readFileSync(join(dir, 'flakeops-ci-validation.json'), 'utf8'));
+  assert.equal(artifact.mergeEligible, false);
+  assert.equal(artifact.sonarQualityGate.status, 'pending');
+});
 
 const revision = 'a'.repeat(40);
 const inputs = { revision, checkout: revision, tests: 'success', scan: 'success',

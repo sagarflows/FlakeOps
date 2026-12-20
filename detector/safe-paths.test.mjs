@@ -19,10 +19,14 @@ test('artifact paths reject traversal, sibling roots, and symlinks without touch
   symlinkSync(outside, join(root, 'redirect'));
   assert.throws(() => childFile(root, '../report.json'), /safe file name/);
   assert.throws(() => readRegularFile(link));
-  assert.throws(() => writeSafeJson(link, {}), /regular file/);
+  assert.throws(() => writeSafeJson(link, {}), /symbolic links/);
   assert.throws(() => reportReference(root, secret), /trusted artifact directory/);
-  assert.throws(() => reportReference(root, join(root, 'redirect', 'report.json')), /trusted artifact directory/);
-  assert.throws(() => assertSafeOutputPath(join(root, 'redirect', 'new')), /real directories/);
+  assert.throws(() => reportReference(root, join(root, 'redirect', 'report.json')), /symbolic links/);
+  assert.throws(() => assertSafeOutputPath(join(root, 'redirect', 'new')), /symbolic links/);
+  assert.throws(() => readRegularFile(join(root, 'redirect', 'report.json')), /symbolic links/);
+  assert.throws(() => assertSafeOutputPath('/etc/flakeops-output'), /outside the trusted workspace roots/);
+  assert.throws(() => readRegularFile('/etc/flakeops-report.json'), /outside the trusted workspace roots/);
+  assert.throws(() => writeSafeJson('/etc/flakeops-report.json', {}), /outside the trusted workspace roots/);
   assert.throws(() => selectedProject(outside, root), /selected project/);
   assert.equal(readFileSync(secret, 'utf8'), 'unchanged');
   const safe = join(root, 'safe.json');

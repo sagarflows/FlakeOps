@@ -1,7 +1,7 @@
 import {
   AgentWorkflowRunner, OmegaRuntime, ToolRegistry, defineWorkflow, inputStep, tool, toolStep,
 } from '@future-agi/omega-core';
-import { existsSync, mkdirSync, realpathSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { assertSafeOutputPath, childFile, readRegularFile, trustedDirectory, writeSafeJson } from './safe-paths.mjs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,10 +28,9 @@ export function parseSeeds(text) {
 const readJson = path => JSON.parse(readRegularFile(path));
 
 async function detect({ project, seeds, out }) {
-  project = realpathSync(project);
+  project = trustedDirectory(project);
   seeds = parseSeeds(seeds);
-  out = resolve(out);
-  assertSafeOutputPath(out);
+  out = assertSafeOutputPath(out);
   if (!existsSync(join(project, 'package.json'))) throw new Error(`No package.json in ${project}`);
   const jest = resolveJest(project);
   const config = { schemaVersion: 1, project, jestVersion: jest.version, seeds };

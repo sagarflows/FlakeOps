@@ -1,13 +1,13 @@
 import { OmegaRuntime, ProviderRegistry, createOllamaChatProvider, createOpenAIAdaptiveProvider } from '@future-agi/omega-core';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { collectReproduction, collectSources, loadDetectionReport, runCache } from './investigation-evidence.mjs';
 import { resolveJest } from './results.mjs';
-import { assertSafeOutputPath, childFile, selectedProject, trustedDirectory, unframeJson, writeSafeJson } from './safe-paths.mjs';
+import { assertSafeOutputPath, childFile, scopedPath, selectedProject, trustedDirectory, unframeJson, writeSafeJson } from './safe-paths.mjs';
 
 const levels = ['low', 'medium', 'high'];
 const diagnosisSchema = {
@@ -137,13 +137,12 @@ async function main() {
     console.log('Usage: npm run investigate -- [--report DETECTION_JSON] [--out DIRECTORY] [--provider chatgpt|ollama|openai-compatible] [--model MODEL]');
     return;
   }
-  const detectorReport = realpathSync(values.report);
+  const detectorReport = scopedPath(values.report);
   const { report, flaky } = loadDetectionReport(detectorReport);
   const project = selectedProject(report.project, values.project);
   const jest = resolveJest(project);
   if (jest.version !== report.jestVersion) throw new Error('Installed Jest version differs from the detector report.');
-  const out = resolve(values.out ?? dirname(detectorReport));
-  assertSafeOutputPath(out);
+  const out = assertSafeOutputPath(values.out ?? dirname(detectorReport));
   mkdirSync(out, { recursive: true });
   const path = childFile(trustedDirectory(out), 'investigation-report.json');
   if (path === detectorReport) throw new Error('Investigation output must not overwrite the detector report.');

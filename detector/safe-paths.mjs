@@ -1,10 +1,45 @@
 import { existsSync, constants, lstatSync, openSync, closeSync, fstatSync, readFileSync, realpathSync, renameSync, statSync, writeFileSync } from 'node:fs';
-import { basename, dirname, isAbsolute, join, normalize, relative, sep } from 'node:path';
-import { homedir } from 'node:os';
+import { basename, delimiter, dirname, isAbsolute, join, normalize, relative, resolve, sep } from 'node:path';
+import { homedir, tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 
+const contains = (root, path) => {
+  const offset = relative(root, path);
+  return offset !== '..' && !offset.startsWith(`..${sep}`) && !isAbsolute(offset);
+};
+const roots = [fileURLToPath(new URL('..', import.meta.url)), tmpdir(),
+  ...(process.env.FLAKEOPS_TRUSTED_ROOTS ?? '').split(delimiter).filter(Boolean)]
+  .map(path => {
+    if (!isAbsolute(path)) throw new Error('Trusted roots must be absolute.');
+    const canonical = realpathSync(path);
+    if (dirname(canonical) === canonical || !statSync(canonical).isDirectory()) throw new Error('Invalid trusted root.');
+    return [resolve(path), canonical];
+  });
+
+export function scopedPath(input) {
+  const path = input instanceof URL ? fileURLToPath(input) : input;
+  if (typeof path !== 'string' || !path || path.includes('\0')) {
+    throw new Error('Invalid filesystem path.');
+  }
+  const absolute = resolve(path);
+  const candidates = roots.flatMap(([alias, canonical]) => [
+    { alias, canonical }, { alias: canonical, canonical },
+  ]).sort((a, b) => b.alias.length - a.alias.length);
+  const match = candidates.find(({ alias }) => contains(alias, absolute));
+  if (!match) throw new Error('Path is outside the trusted workspace roots.');
+  const segments = relative(match.alias, absolute).split(sep).filter(Boolean);
+  let current = match.canonical;
+  for (const segment of segments) {
+    current = join(current, segment);
+    const info = lstatSync(current, { throwIfNoEntry: false });
+    if (info?.isSymbolicLink()) throw new Error('Trusted paths may not traverse symbolic links.');
+  }
+  return current;
+}
+
 export function trustedDirectory(path) {
-  const root = realpathSync(path);
+  const root = scopedPath(path);
   if (!statSync(root).isDirectory()) throw new Error('Expected an existing directory.');
   return root;
 }
@@ -13,15 +48,14 @@ export function childFile(root, name) {
   if (typeof name !== 'string' || name !== basename(name) || !/^[\w.-]+$/.test(name) || name === '.' || name === '..') {
     throw new Error('Expected a single safe file name.');
   }
-  if (trustedDirectory(root) !== root) throw new Error('Directory boundary changed.');
-  const file = join(root, name);
+  const file = join(trustedDirectory(root), name);
   const info = lstatSync(file, { throwIfNoEntry: false });
   if (info && !info.isFile()) throw new Error('Expected a regular file inside the trusted directory.');
   return file;
 }
 
 export function readRegularFile(path) {
-  const fd = openSync(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+  const fd = openSync(scopedPath(path), constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
   try {
     if (!fstatSync(fd).isFile()) throw new Error('Expected a regular file.');
     return readFileSync(fd, 'utf8');
@@ -32,12 +66,11 @@ export function reportReference(root, path) {
   if (typeof path !== 'string' || !isAbsolute(path) || normalize(path) !== path || !path.endsWith('.json')) {
     throw new Error('Expected an absolute JSON report reference.');
   }
-  const directory = trustedDirectory(dirname(path));
-  const offset = relative(trustedDirectory(root), directory);
-  if (isAbsolute(offset) || offset === '..' || offset.startsWith(`..${sep}`)) {
+  const boundary = trustedDirectory(root);
+  if (!contains(resolve(root), path) && !contains(boundary, path)) {
     throw new Error('Report reference leaves the trusted artifact directory.');
   }
-  return childFile(directory, basename(path));
+  return childFile(trustedDirectory(dirname(path)), basename(path));
 }
 
 export function selectedProject(reported, selected = new URL('../js-tod-sample', import.meta.url)) {
@@ -47,7 +80,7 @@ export function selectedProject(reported, selected = new URL('../js-tod-sample',
 }
 
 export function writeSafeJson(path, data) {
-  const root = trustedDirectory(dirname(path));
+  const root = trustedDirectory(dirname(scopedPath(path)));
   const target = childFile(root, basename(path));
   const temp = childFile(root, `.flakeops-${randomUUID()}.tmp`);
   writeFileSync(temp, `${JSON.stringify(data, null, 2)}\n`, { flag: 'wx', mode: 0o600, flush: true });
@@ -75,14 +108,10 @@ export function trustedTirion(path = process.env.FLAKEOPS_TIRION_BIN) {
 
 export function assertSafeOutputPath(path) {
   // Reject links in existing output components before recursive mkdir can follow them.
-  let current = path;
-  while (dirname(current) !== current) {
-    const info = lstatSync(current, { throwIfNoEntry: false });
-    const systemAlias = process.platform === 'darwin' && ['/tmp', '/var'].includes(current) &&
-      info?.isSymbolicLink() && realpathSync(current) === `/private${current}`;
-    if (info && !info.isDirectory() && !systemAlias) throw new Error('Output path must contain only real directories.');
-    current = dirname(current);
-  }
+  const output = scopedPath(path);
+  const info = lstatSync(output, { throwIfNoEntry: false });
+  if (info && !info.isDirectory()) throw new Error('Output path must contain only real directories.');
+  return output;
 }
 
 export function failureSignature(error) {

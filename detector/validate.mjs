@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readRegularFile, reportReference, selectedProject, trustedDirectory } from './safe-paths.mjs';
+import { readRegularFile, reportReference, scopedPath, selectedProject, trustedDirectory } from './safe-paths.mjs';
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -19,7 +19,7 @@ const json = path => JSON.parse(readRegularFile(path));
 const digest = input => createHash('sha256').update(input).digest('hex');
 
 export function readCampaign(paths, allowPartial = false, selected, artifactRoot) {
-  const repairs = paths.map(path => ({ path: realpathSync(path), content: json(path) }));
+  const repairs = paths.map(path => ({ path: scopedPath(path), content: json(path) }));
   if (repairs.some(({ content }) => content?.schemaVersion !== 1 || typeof content.investigationReport !== 'string' ||
       !Array.isArray(content.cases))) throw new Error('Expected FlakeOps repair reports with schemaVersion 1.');
   const boundary = artifactRoot ?? dirname(dirname(repairs[0].path));

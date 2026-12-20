@@ -69,6 +69,8 @@ Scan the **same combined patched candidate** in your CI analysis job. Pass that 
 
 For standalone Investigator, Repair or Validator runs against a non-sample checkout, pass `--project DIR`. Linked reports must stay within the artifact directory; pass `--artifact-root DIR` to Repair or Validator when their reports are in sibling directories. The full workflow supplies these boundaries automatically. Repair resolves Tirion from fixed installation locations; set `FLAKEOPS_TIRION_BIN` to an absolute path for another trusted installation.
 
+CLI project and artifact paths are scoped to the FlakeOps checkout and system temporary directory by default. To use an external project or artifact directory, explicitly authorize its existing absolute path through `FLAKEOPS_TRUSTED_ROOTS` (colon-separated on macOS and Linux). Do not set that variable from untrusted report or model output. Symlink components underneath trusted roots are rejected.
+
 ## Run the full Omega workflow
 
 Run from the detector directory. Explicitly choose the Investigator route and model and the configured Tirion profile and model for Repair:

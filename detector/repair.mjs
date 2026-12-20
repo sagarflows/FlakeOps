@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { fixedGit, readRegularFile, reportReference, selectedProject, trustedDirectory, trustedTirion, unframeJson } from './safe-paths.mjs';
+import { fixedGit, readRegularFile, reportReference, scopedPath, selectedProject, trustedDirectory, trustedTirion, unframeJson } from './safe-paths.mjs';
 import { createHash } from 'node:crypto';
 import { cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -191,7 +191,7 @@ async function main() {
     values.provider = 'ollama';
     values.model ??= 'qwen3:4b';
   }
-  const investigationReport = realpathSync(values.report);
+  const investigationReport = scopedPath(values.report);
   const { project, entries, jestVersion } = loadCampaign(investigationReport, values.project, values['artifact-root'] ?? dirname(investigationReport));
   if (values.list) {
     console.log(JSON.stringify(entries.map(({ item, token }) => ({ name: item.name, file: item.file,

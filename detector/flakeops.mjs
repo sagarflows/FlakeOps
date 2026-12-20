@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
-import { assertSafeOutputPath, childFile, trustedDirectory } from './safe-paths.mjs';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, unlinkSync, writeFileSync } from 'node:fs';
+import { assertSafeOutputPath, childFile, scopedPath, trustedDirectory } from './safe-paths.mjs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -194,9 +194,8 @@ async function main() {
     if (Boolean(values['cached-sample']) !== Boolean(values['cached-repair']?.length)) {
       throw new Error('--cached-sample and --cached-repair REPORT must be supplied together.');
     }
-    const project = realpathSync(values.project ?? join(home, '../js-tod-sample'));
-    const output = resolve(values.out ?? join(home, 'runs'));
-    assertSafeOutputPath(output);
+    const project = trustedDirectory(values.project ?? join(home, '../js-tod-sample'));
+    const output = assertSafeOutputPath(values.out ?? join(home, 'runs'));
     if (!values.out) mkdirSync(output, { recursive: true, mode: 0o700 });
     const parent = trustedDirectory(output);
     if (within(project, parent)) throw new Error('Workflow output must be outside the target project.');
@@ -208,7 +207,7 @@ async function main() {
       }
     }
     config = { version: 1, project, seeds, cached: Boolean(values['cached-sample']),
-      cachedRepairs: values['cached-repair']?.map(path => realpathSync(path)),
+      cachedRepairs: values['cached-repair']?.map(scopedPath),
       investigatorProvider: values['investigator-provider'] ?? 'chatgpt',
       investigatorModel: values['investigator-model'] ?? ((!values['investigator-provider'] || values['investigator-provider'] === 'chatgpt') ? 'gpt-6.2-sol' : undefined),
       investigatorBaseUrl: values['investigator-base-url'], repairProvider: values['repair-provider'],

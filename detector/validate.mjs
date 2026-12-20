@@ -3,7 +3,7 @@ import { readRegularFile, reportReference, scopedPath, selectedProject, trustedD
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { parseSeeds } from './detect.mjs';
 import { collectSources, loadDetectionReport } from './investigation-evidence.mjs';
@@ -133,7 +133,10 @@ async function validate(values) {
     const { before, after } = runPair(baseline, patched, campaign.jestVersion, seeds, outcome);
     Object.assign(outcome, compareRuns(before, after, campaign.ids));
     if (outcome.status === 'passed') {
-      outcome.sonarQualityGate = await sonarGate({ analysisId: values['sonar-analysis'], token: process.env.SONAR_TOKEN });
+      outcome.sonarQualityGate = { status: 'pending', reason: 'Exact revision verification runs in GitHub Actions.' };
+      if (values['sonar-analysis']) outcome.unboundSonarResult = await sonarGate({
+        analysisId: values['sonar-analysis'], token: process.env.SONAR_TOKEN,
+      });
     }
   } catch (error) {
     outcome.error = error.message;
@@ -152,9 +155,11 @@ async function validate(values) {
       (values['require-sonar'] && outcome.sonarQualityGate.status !== 'passed')) process.exitCode = 1;
 }
 
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 const { values } = parseArgs({ options: {
   repair: { type: 'string', multiple: true }, out: { type: 'string' }, seeds: { type: 'string', default: defaultSeeds },
   project: { type: 'string' }, 'artifact-root': { type: 'string' }, 'allow-partial': { type: 'boolean' }, 'sonar-analysis': { type: 'string' }, 'require-sonar': { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
 } });
 if (values.help) console.log('Usage: npm run validate -- [--repair REPORT ...] [--out EXISTING_DIR] [--seeds TWENTY_SEEDS] [--sonar-analysis ID] [--require-sonar]');
 else validate(values).catch(error => { console.error(`FlakeOps: ${error.message}`); process.exitCode = 1; });
+}

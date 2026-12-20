@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { verifyRevision } from './ci-verify.mjs';
+
+const revision = 'a'.repeat(40);
+const inputs = { revision, checkout: revision, tests: 'success', scan: 'success',
+  metadata: 'projectKey=sagarflows_FlakeOps\nceTaskId=task-1\nceTaskUrl=https://unused.invalid\n', token: 'fixture' };
+
+test('CI Validator polls the scanner task and queries only its exact analysis', async () => {
+  const urls = [];
+  const result = await verifyRevision({ ...inputs, wait: async () => {}, request: async (url, options) => {
+    assert.equal(url.origin, 'https://sonarcloud.io');
+    assert.equal(options.redirect, 'error');
+    urls.push(url.pathname + url.search);
+    return { ok: true, json: async () => url.pathname.endsWith('/task') ? {
+      task: { id: 'task-1', componentKey: 'sagarflows_FlakeOps',
+        status: urls.length === 1 ? 'IN_PROGRESS' : 'SUCCESS', analysisId: 'repair-analysis' },
+    } : { projectStatus: { status: 'OK' } } };
+  } });
+  assert.equal(result.revision, revision);
+  assert.equal(result.mergeEligible, true);
+  assert.deepEqual(urls, ['/api/ce/task?id=task-1', '/api/ce/task?id=task-1',
+    '/api/qualitygates/project_status?analysisId=repair-analysis']);
+});
+
+test('CI Validator blocks wrong revisions, failed tests, missing credentials, pending and failed gates', async () => {
+  for (const overrides of [{ checkout: 'b'.repeat(40) }, { tests: 'failure' }, { scan: 'failure' },
+    { token: '' }, { metadata: 'projectKey=other\nceTaskId=task-1' }]) {
+    let calls = 0;
+    const result = await verifyRevision({ ...inputs, ...overrides, request: async () => { calls++; } });
+    assert.equal(result.mergeEligible, false);
+    assert.equal(result.sonarQualityGate.status, 'pending');
+    assert.equal(calls, 0);
+  }
+  for (const [taskStatus, gate, expected] of [['PENDING', null, 'pending'], ['SUCCESS', 'ERROR', 'failed']]) {
+    const result = await verifyRevision({ ...inputs, attempts: 1, request: async url => ({ ok: true,
+      json: async () => url.pathname.endsWith('/task') ? { task: { id: 'task-1',
+        componentKey: 'sagarflows_FlakeOps', status: taskStatus, analysisId: 'repair-analysis' } }
+        : { projectStatus: { status: gate } },
+    }) });
+    assert.equal(result.mergeEligible, false);
+    assert.equal(result.sonarQualityGate.status, expected);
+  }
+});

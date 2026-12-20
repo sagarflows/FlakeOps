@@ -4,6 +4,7 @@
   "engines": { "node": ">=22.18.0" },
   "scripts": {
     "test": "npm --prefix detector test",
-    "flakeops": "npm --prefix detector run flakeops --"
+    "flakeops": "npm --prefix detector run flakeops --",
+    "propose-repair": "node detector/propose-pr.mjs"
   }
 }

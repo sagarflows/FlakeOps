@@ -1,0 +1,85 @@
+name: FlakeOps verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  tests:
+    name: Exact revision automated tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+      TRUSTED_SOURCE: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
+    steps:
+      - name: Require a trusted source
+        run: test "$TRUSTED_SOURCE" = true
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.REVISION }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify checkout and install dependencies
+        run: |
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          npm ci --ignore-scripts --prefix detector
+          npm ci --ignore-scripts --prefix js-tod-sample
+      - name: Automated tests
+        id: tests
+        run: npm test
+  verify:
+    name: Exact revision tests and SonarQube
+    needs: tests
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        if: ${{ needs.tests.result == 'success' }}
+        with:
+          ref: ${{ env.REVISION }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: ${{ needs.tests.result == 'success' }}
+        with:
+          node-version: '22'
+      - name: Scan the checked-out revision
+        if: ${{ needs.tests.result == 'success' }}
+        id: scan
+        uses: SonarSource/sonarqube-scan-action@v7
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.host.url=https://sonarcloud.io
+            -Dsonar.projectKey=sagarflows_FlakeOps
+            -Dsonar.organization=sagarflows
+            -Dsonar.scm.revision=${{ env.REVISION }}
+            -Dsonar.scanner.metadataFilePath=${{ runner.temp }}/flakeops-sonar-task.txt
+      - name: Validator quality gate
+        if: ${{ !cancelled() && needs.tests.result == 'success' }}
+        run: node detector/ci-verify.mjs
+        env:
+          TEST_OUTCOME: ${{ needs.tests.result }}
+          SCAN_OUTCOME: ${{ steps.scan.outcome }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      - name: Block eligibility when tests did not pass
+        if: ${{ needs.tests.result != 'success' }}
+        run: exit 1
+      - name: Save Validator report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flakeops-validation-${{ env.REVISION }}
+          path: ${{ runner.temp }}/flakeops-ci-validation.json
+          if-no-files-found: ignore

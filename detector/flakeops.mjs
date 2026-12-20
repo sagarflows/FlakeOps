@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { assertSafeOutputPath, childFile, trustedDirectory } from './safe-paths.mjs';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +24,8 @@ function launch(root, key, attempt, file, args) {
   const child = spawnSync(process.execPath, [join(home, file), ...args], { cwd: home, env, encoding: 'utf8',
     timeout: 30 * 60_000, maxBuffer: 32 * 1024 * 1024 });
   for (const stream of ['stdout', 'stderr']) {
-    writeFileSync(join(root, `${key}-${attempt}.${stream}.log`), child[stream] ?? '', { mode: 0o600 });
+    const log = childFile(root, `${key}-${attempt}.${stream}.log`);
+    writeFileSync(log, child[stream] ?? '', { mode: 0o600, flag: 'wx' });
   }
   return child;
 }
@@ -50,8 +52,9 @@ function handlers(root, config) {
   };
   const directory = key => {
     const path = join(root, key);
+    assertSafeOutputPath(path);
     mkdirSync(path, { recursive: true, mode: 0o700 });
-    return path;
+    return trustedDirectory(path);
   };
   const reviewFor = investigation => investigation.investigations.filter(item => item.humanReview !== false)
     .map(({ id, name, file, reviewReasons }) => ({ id, name, file, reasons: reviewReasons ?? [], status: 'approvalRequired' }));
@@ -71,7 +74,7 @@ function handlers(root, config) {
         const out = config.cached ? sample : directory('investigator');
         const report = config.cached ? cached.investigation : join(out, 'investigation-report.json');
         if (!config.cached && !existsSync(report)) {
-          const args = ['--report', detector.report, '--out', out];
+          const args = ['--report', detector.report, '--project', config.project, '--out', out];
           if (readJson(detector.report).summary.flaky && (!config.investigatorProvider || !config.investigatorModel)) {
             throw new Error('Set --investigator-provider and --investigator-model for live diagnoses.');
           }
@@ -112,7 +115,7 @@ function handlers(root, config) {
           const prior = previousReport(key, number, 'repair-', 'repair-report.json', data =>
             data.cases.some(entry => entry.id === item.id && entry.status === 'proposed'));
           if (!prior) ensureExit(launch(root, key, number, 'repair.mjs', ['--report', investigator.report,
-            '--out', out, '--case', token, '--provider', config.repairProvider, '--model', config.repairModel]), 'Repair');
+            '--out', out, '--project', config.project, '--artifact-root', root, '--case', token, '--provider', config.repairProvider, '--model', config.repairModel]), 'Repair');
           const report = prior ?? findReport(out, 'repair-', 'repair-report.json');
           const generated = report && readJson(report).cases.find(entry => entry.id === item.id);
           if (generated?.status !== 'proposed') throw new Error(generated?.reason ?? 'No proposed patch.');
@@ -129,7 +132,7 @@ function handlers(root, config) {
       : attempt('validator', number => {
         const out = directory(`validator-${number}`);
         const prior = previousReport('validator', number, 'validation-', 'validation-report.json', () => true);
-        const args = ['--out', out, '--allow-partial', ...repair.reports.flatMap(path => ['--repair', path])];
+        const args = ['--out', out, '--project', config.project, '--artifact-root', config.cached ? sample : root, '--allow-partial', ...repair.reports.flatMap(path => ['--repair', path])];
         if (config.sonarAnalysis) args.push('--sonar-analysis', config.sonarAnalysis);
         const child = prior ? null : launch(root, 'validator', number, 'validate.mjs', args);
         const report = prior ?? findReport(out, 'validation-', 'validation-report.json');
@@ -145,7 +148,7 @@ function handlers(root, config) {
 }
 
 function lock(root) {
-  const path = join(root, 'workflow.pid');
+  const path = childFile(root, 'workflow.pid');
   const acquire = () => writeFileSync(path, `${process.pid}\n`, { flag: 'wx', mode: 0o600, flush: true });
   try { acquire(); }
   catch (error) {
@@ -179,7 +182,9 @@ async function main() {
   let config;
   if (values.resume) {
     if (Object.keys(values).length !== 1) throw new Error('--resume uses the saved run configuration.');
-    root = realpathSync(values.resume);
+    const requested = resolve(values.resume);
+    assertSafeOutputPath(requested);
+    root = trustedDirectory(requested);
     config = readJson(join(root, 'workflow-config.json'));
     if (config.version !== 1) throw new Error('Unsupported workflow configuration version.');
   } else {
@@ -190,9 +195,10 @@ async function main() {
       throw new Error('--cached-sample and --cached-repair REPORT must be supplied together.');
     }
     const project = realpathSync(values.project ?? join(home, '../js-tod-sample'));
-    const output = values.out ?? join(home, 'runs');
+    const output = resolve(values.out ?? join(home, 'runs'));
+    assertSafeOutputPath(output);
     if (!values.out) mkdirSync(output, { recursive: true, mode: 0o700 });
-    const parent = realpathSync(output);
+    const parent = trustedDirectory(output);
     if (within(project, parent)) throw new Error('Workflow output must be outside the target project.');
     const seeds = parseSeeds(values.seeds ?? '1,2,3,4,5').join(',');
     if (values['investigator-base-url']) {

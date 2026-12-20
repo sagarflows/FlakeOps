@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { assertSafeOutputPath, childFile, readRegularFile, reportReference, selectedProject, writeSafeJson } from './safe-paths.mjs';
+
+test('artifact paths reject traversal, sibling roots, and symlinks without touching their targets', t => {
+  const temp = mkdtempSync(join(realpathSync(tmpdir()), 'flakeops-boundaries-'));
+  t.after(() => rmSync(temp, { recursive: true, force: true }));
+  const root = join(temp, 'run');
+  const outside = join(temp, 'run-other');
+  mkdirSync(root);
+  mkdirSync(outside);
+  const secret = join(outside, 'report.json');
+  writeFileSync(secret, 'unchanged');
+  const link = join(root, 'report.json');
+  symlinkSync(secret, link);
+  symlinkSync(outside, join(root, 'redirect'));
+  assert.throws(() => childFile(root, '../report.json'), /safe file name/);
+  assert.throws(() => readRegularFile(link));
+  assert.throws(() => writeSafeJson(link, {}), /regular file/);
+  assert.throws(() => reportReference(root, secret), /trusted artifact directory/);
+  assert.throws(() => reportReference(root, join(root, 'redirect', 'report.json')), /trusted artifact directory/);
+  assert.throws(() => assertSafeOutputPath(join(root, 'redirect', 'new')), /real directories/);
+  assert.throws(() => selectedProject(outside, root), /selected project/);
+  assert.equal(readFileSync(secret, 'utf8'), 'unchanged');
+  const safe = join(root, 'safe.json');
+  writeSafeJson(safe, { ok: true });
+  assert.deepEqual(JSON.parse(readRegularFile(reportReference(root, safe))), { ok: true });
+});

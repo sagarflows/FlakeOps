@@ -67,6 +67,8 @@ The entire Jest suite runs in a baseline copy and in a second copy with both pat
 
 Scan the **same combined patched candidate** in your CI analysis job. Pass that analysis ID as `--sonar-analysis ID` and provide `SONAR_TOKEN` through the CI secret store. The validator queries the [SonarQube Cloud project-status API](https://api-docs.sonarsource.com/content/cloud/v1/openapi/apiqualitygates/api_qualitygates_project_status) by exact analysis ID; it does not run the scanner, guess the latest analysis, or establish that the supplied ID belongs to these diffs. Only Sonar's `OK` counts as passed. Missing configuration, absent gates, and unavailable results stay pending. The JSON separates the local Jest verdict (`status`) from `sonarQualityGate` and `overallStatus`. Use `--require-sonar` in CI to return a nonzero exit status unless the gate also passes; an explicitly failed gate always returns nonzero.
 
+For standalone Investigator, Repair or Validator runs against a non-sample checkout, pass `--project DIR`. Linked reports must stay within the artifact directory; pass `--artifact-root DIR` to Repair or Validator when their reports are in sibling directories. The full workflow supplies these boundaries automatically. Repair resolves Tirion from fixed installation locations; set `FLAKEOPS_TIRION_BIN` to an absolute path for another trusted installation.
+
 ## Run the full Omega workflow
 
 Run from the detector directory. Explicitly choose the Investigator route and model and the configured Tirion profile and model for Repair:

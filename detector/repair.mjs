@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { fixedGit, readRegularFile, reportReference, selectedProject, trustedDirectory, trustedTirion, unframeJson } from './safe-paths.mjs';
 import { createHash } from 'node:crypto';
 import { cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -11,9 +12,7 @@ import { resolveJest, runJest } from './results.mjs';
 
 const excluded = new Set(['.git', '.tirion', '.agents', '.env', 'tirion-settings.toml']);
 export function parseProposal(text) {
-  const trimmed = text.trim();
-  const fenced = /^```(?:json)?\s*\n([\s\S]+?)\n```$/i.exec(trimmed);
-  const plan = JSON.parse(fenced?.[1] ?? trimmed);
+  const plan = JSON.parse(unframeJson(text));
   if (!plan || typeof plan !== 'object' || Object.keys(plan).length !== 2 ||
       !['test', 'beforeAll'].includes(plan.destination) || typeof plan.setup !== 'string' || !plan.setup.trim()) {
     throw new Error('Tirion did not return a setup-only JSON proposal.');
@@ -75,7 +74,7 @@ function propose({ cwd, temp, provider, model, isolatedLocal, item, options }) {
       errors: attempt.errors?.map(error => error.slice(0, 1100)).slice(0, 2),
     })),
   })}`;
-  const result = spawnSync('tirion', args, { cwd, env, input: prompt, encoding: 'utf8', timeout: 195_000,
+  const result = spawnSync(trustedTirion(), args, { cwd, env, input: prompt, encoding: 'utf8', timeout: 195_000,
     killSignal: 'SIGKILL', maxBuffer: 4 * 1024 * 1024 });
   if (result.error || result.status !== 0) throw new Error(`Tirion headless failed: ${result.error?.message ||
     result.stderr?.trim().slice(-1800) || `exit ${result.status ?? result.signal}`}`);
@@ -87,7 +86,7 @@ function saveDiff(temp, file, original, patched, out) {
   const after = join(temp, 'after', file);
   mkdirSync(dirname(before), { recursive: true });
   writeFileSync(before, original);
-  const result = spawnSync('git', ['diff', '--no-index', '--no-ext-diff', '--no-textconv', '--no-color', '--no-prefix',
+  const result = spawnSync(fixedGit(), ['diff', '--no-index', '--no-ext-diff', '--no-textconv', '--no-color', '--no-prefix',
     '--', `before/${file}`, `after/${file}`], { cwd: temp, encoding: 'utf8' });
   if (result.status !== 1 || !result.stdout) throw new Error(`Could not generate diff: ${result.stderr ?? ''}`);
   const lines = result.stdout.split('\n');
@@ -149,14 +148,14 @@ function runCase(project, item, jestVersion, values, output, result) {
   }
 }
 
-function loadCampaign(path) {
-  const raw = readFileSync(path, 'utf8');
+function loadCampaign(path, selected, artifactRoot) {
+  const raw = readRegularFile(path);
   const report = JSON.parse(raw);
   if (report?.schemaVersion !== 1 || typeof report.detectorReport !== 'string' || !Array.isArray(report.investigations)) {
     throw new Error('Expected a FlakeOps investigator report with schemaVersion 1.');
   }
-  const { report: detected, flaky } = loadDetectionReport(report.detectorReport);
-  const project = realpathSync(detected.project);
+  const { report: detected, flaky } = loadDetectionReport(reportReference(artifactRoot, report.detectorReport));
+  const project = selectedProject(detected.project, selected);
   if (report.project !== project || report.jestVersion !== detected.jestVersion) throw new Error('Investigator and detector project mismatch.');
   const ids = new Set();
   const entries = report.investigations.map(item => {
@@ -179,7 +178,7 @@ async function main() {
   const { values } = parseArgs({ options: {
     report: { type: 'string', default: fileURLToPath(new URL('./runs/sample/investigation-report.json', import.meta.url)) },
     approve: { type: 'string', multiple: true, default: [] }, case: { type: 'string', multiple: true, default: [] },
-    out: { type: 'string' },
+    out: { type: 'string' }, project: { type: 'string' }, 'artifact-root': { type: 'string' },
     provider: { type: 'string' }, model: { type: 'string' }, 'planner-dir': { type: 'string' }, list: { type: 'boolean' },
     'isolated-local': { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
   } });
@@ -193,7 +192,7 @@ async function main() {
     values.model ??= 'qwen3:4b';
   }
   const investigationReport = realpathSync(values.report);
-  const { project, entries, jestVersion } = loadCampaign(investigationReport);
+  const { project, entries, jestVersion } = loadCampaign(investigationReport, values.project, values['artifact-root'] ?? dirname(investigationReport));
   if (values.list) {
     console.log(JSON.stringify(entries.map(({ item, token }) => ({ name: item.name, file: item.file,
       humanReview: item.humanReview, reviewReasons: item.reviewReasons, approvalToken: token })), null, 2));
@@ -202,10 +201,10 @@ async function main() {
   if (values.approve.some(token => !entries.some(entry => entry.token === token))) throw new Error('Unknown or stale approval token.');
   if (values.case.some(token => !entries.some(entry => entry.token === token))) throw new Error('Unknown or stale case token.');
   const selected = values.case.length ? entries.filter(({ token }) => values.case.includes(token)) : entries;
-  const parent = realpathSync(values.out ?? dirname(investigationReport));
+  const parent = trustedDirectory(values.out ?? dirname(investigationReport));
   if (within(project, parent) || within(project, realpathSync(tmpdir()))) throw new Error('Repair output and temporary copies must be outside the target project.');
   if (values['planner-dir']) {
-    values['planner-dir'] = realpathSync(values['planner-dir']);
+    values['planner-dir'] = trustedDirectory(values['planner-dir']);
     if (within(project, values['planner-dir']) || within(values['planner-dir'], project) || readdirSync(values['planner-dir']).length) {
       throw new Error('The planner directory must be empty and separate from the target project.');
     }

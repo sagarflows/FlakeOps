@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { delimiter, join } from 'node:path';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { approvalToken, mayRepair, parseProposal } from './repair.mjs';
@@ -97,7 +97,7 @@ const plan = prompt.includes('counter observed as 1')
 fs.writeFileSync(args[args.indexOf('--output-last-message') + 1], JSON.stringify(plan));\n`, { mode: 0o700 });
   const cli = fileURLToPath(new URL('./repair.mjs', import.meta.url));
   const invocation = [cli, '--report', investigation, '--out', temp];
-  const env = { ...process.env, PATH: `${temp}${delimiter}${process.env.PATH}` };
+  const env = { ...process.env, FLAKEOPS_TIRION_BIN: join(temp, 'tirion') };
   const blocked = spawnSync(process.execPath, invocation, { env, encoding: 'utf8', timeout: 15_000 });
   assert.equal(blocked.status, 1, blocked.stderr);
   const blockedDir = readdirSync(temp).find(file => file.startsWith('repair-'));

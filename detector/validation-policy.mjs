@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { fixedGit } from './safe-paths.mjs';
 import { readFileSync } from 'node:fs';
 import { repairOptions } from './repair-policy.mjs';
 
@@ -18,7 +19,7 @@ export function applyVerifiedPatch(copy, item, plan, patch) {
       body.filter(line => line.startsWith('+')).length !== 1) {
     throw new Error('Patch must contain one setup insertion and no deletions or replacements.');
   }
-  const apply = spawnSync('git', ['apply', '--whitespace=error', '-'], {
+  const apply = spawnSync(fixedGit(), ['apply', '--whitespace=error', '-'], {
     cwd: copy, input: patch, encoding: 'utf8', timeout: 10_000,
   });
   if (apply.status !== 0) throw new Error(`Patch did not apply cleanly: ${apply.error?.message ?? apply.stderr?.trim()}`);
@@ -38,7 +39,7 @@ export function compareRuns(before, after, targetIds) {
   const indexed = before.map((run, i) => [run.seed, testsInRun(run), testsInRun(after[i])]);
   const ids = new Set([...targetIds, ...indexed.flatMap(([, a, b]) => [...a.keys(), ...b.keys()])]);
   const tests = [];
-  for (const id of [...ids].sort()) {
+  for (const id of [...ids].sort((a, b) => (a < b ? -1 : Number(a > b)))) {
     const first = indexed.map(([, a, b]) => a.get(id) ?? b.get(id)).find(Boolean);
     const target = targetIds.has(id);
     const observations = indexed.map(([seed, a, b]) => ({ seed,

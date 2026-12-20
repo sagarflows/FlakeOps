@@ -1,7 +1,8 @@
 import {
   AgentWorkflowRunner, OmegaRuntime, ToolRegistry, defineWorkflow, inputStep, tool, toolStep,
 } from '@future-agi/omega-core';
-import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, realpathSync } from 'node:fs';
+import { assertSafeOutputPath, childFile, readRegularFile, trustedDirectory, writeSafeJson } from './safe-paths.mjs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -24,30 +25,26 @@ export function parseSeeds(text) {
   return seeds;
 }
 
-function saveJson(path, data) {
-  const temp = `${path}.${process.pid}.tmp`;
-  writeFileSync(temp, `${JSON.stringify(data, null, 2)}\n`, { mode: 0o600 });
-  renameSync(temp, path);
-}
-
-const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
+const readJson = path => JSON.parse(readRegularFile(path));
 
 async function detect({ project, seeds, out }) {
   project = realpathSync(project);
   seeds = parseSeeds(seeds);
   out = resolve(out);
+  assertSafeOutputPath(out);
   if (!existsSync(join(project, 'package.json'))) throw new Error(`No package.json in ${project}`);
   const jest = resolveJest(project);
   const config = { schemaVersion: 1, project, jestVersion: jest.version, seeds };
   mkdirSync(out, { recursive: true });
-  const manifest = join(out, 'run.json');
-  if (!existsSync(manifest)) saveJson(manifest, config);
+  out = trustedDirectory(out);
+  const manifest = childFile(out, 'run.json');
+  if (!existsSync(manifest)) writeSafeJson(manifest, config);
   else if (JSON.stringify(readJson(manifest)) !== JSON.stringify(config)) {
     throw new Error('Saved run configuration differs; use a new --out directory.');
   }
 
-  const pathForSeed = seed => join(out, `seed-${seed}.json`);
-  const reportPath = join(out, 'detection-report.json');
+  const pathForSeed = seed => childFile(out, `seed-${seed}.json`);
+  const reportPath = childFile(out, 'detection-report.json');
   const pending = seeds.filter(seed => !existsSync(pathForSeed(seed)));
   console.log(`Resuming with ${seeds.length - pending.length}/${seeds.length} seeds saved.`);
   const tools = new ToolRegistry();
@@ -66,7 +63,7 @@ async function detect({ project, seeds, out }) {
   register('run_seed', 'Run seeded Jest and checkpoint the result', { seed: 'number' }, ({ seed }) => {
     if (stepError) throw stepError;
     const run = runJest(project, jest.bin, seed);
-    saveJson(pathForSeed(seed), run);
+    writeSafeJson(pathForSeed(seed), run);
     console.log(`Saved seed ${seed} (Jest exit ${run.exitCode}).`);
     return { seed, exitCode: run.exitCode };
   });
@@ -74,7 +71,7 @@ async function detect({ project, seeds, out }) {
     if (stepError) throw stepError;
     const runs = seeds.map(seed => readJson(pathForSeed(seed)));
     const report = buildReport(config, runs);
-    saveJson(reportPath, report);
+    writeSafeJson(reportPath, report);
     return report.summary;
   });
   const { workflow } = defineWorkflow({

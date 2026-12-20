@@ -1,12 +1,13 @@
 import { OmegaRuntime, ProviderRegistry, createOllamaChatProvider, createOpenAIAdaptiveProvider } from '@future-agi/omega-core';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { collectReproduction, collectSources, loadDetectionReport, runCache } from './investigation-evidence.mjs';
 import { resolveJest } from './results.mjs';
+import { assertSafeOutputPath, childFile, selectedProject, trustedDirectory, unframeJson, writeSafeJson } from './safe-paths.mjs';
 
 const levels = ['low', 'medium', 'high'];
 const diagnosisSchema = {
@@ -45,7 +46,7 @@ export function diagnoseWithChatGPT(model, evidence, launch = spawnSync) {
       throw new Error(`Tirion ChatGPT diagnosis failed: ${result.error?.message ?? (result.stderr?.trim().slice(-800) || `exit ${result.status}`)}`);
     }
     const text = readFileSync(answer, 'utf8').trim();
-    return JSON.parse(/^```(?:json)?\s*\n([\s\S]+?)\n```$/i.exec(text)?.[1] ?? text);
+    return JSON.parse(unframeJson(text));
   } finally { rmSync(temp, { recursive: true, force: true }); }
 }
 
@@ -128,7 +129,7 @@ export async function investigateCase(project, test, runSeed, diagnose) {
 async function main() {
   const { values } = parseArgs({ options: {
     report: { type: 'string', default: fileURLToPath(new URL('./runs/sample/detection-report.json', import.meta.url)) },
-    out: { type: 'string' }, model: { type: 'string' },
+    project: { type: 'string' }, out: { type: 'string' }, model: { type: 'string' },
     provider: { type: 'string', default: 'chatgpt' }, 'base-url': { type: 'string' },
     help: { type: 'boolean', short: 'h' },
   } });
@@ -138,12 +139,13 @@ async function main() {
   }
   const detectorReport = realpathSync(values.report);
   const { report, flaky } = loadDetectionReport(detectorReport);
-  const project = realpathSync(report.project);
+  const project = selectedProject(report.project, values.project);
   const jest = resolveJest(project);
   if (jest.version !== report.jestVersion) throw new Error('Installed Jest version differs from the detector report.');
   const out = resolve(values.out ?? dirname(detectorReport));
+  assertSafeOutputPath(out);
   mkdirSync(out, { recursive: true });
-  const path = join(realpathSync(out), 'investigation-report.json');
+  const path = childFile(trustedDirectory(out), 'investigation-report.json');
   if (path === detectorReport) throw new Error('Investigation output must not overwrite the detector report.');
   const runSeed = runCache(project, jest);
   if (!['chatgpt', 'ollama', 'openai-compatible'].includes(values.provider)) throw new Error('Unknown investigator provider.');
@@ -159,11 +161,9 @@ async function main() {
   const summary = { total: flaky.length,
     reproduced: investigations.filter(item => item.evidence.reproduction.reproduced).length,
     humanReview: investigations.filter(item => item.humanReview).length };
-  const temp = `${path}.${process.pid}.tmp`;
-  writeFileSync(temp, `${JSON.stringify({ schemaVersion: 1, detectorReport, project, jestVersion: jest.version,
+  writeSafeJson(path, { schemaVersion: 1, detectorReport, project, jestVersion: jest.version,
     model: { runtime: values.provider === 'chatgpt' ? 'Tirion headless' : 'Omega', provider: values.provider, tag: model }, generatedAt: new Date().toISOString(),
-    summary, investigations }, null, 2)}\n`, { mode: 0o600, flag: 'wx' });
-  renameSync(temp, path);
+    summary, investigations });
   console.log(`Investigation report: ${path} (${summary.reproduced}/${summary.total} reproduced; ${summary.humanReview} for review)`);
 }
 

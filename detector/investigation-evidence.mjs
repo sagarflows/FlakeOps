@@ -1,4 +1,5 @@
 import { readFileSync, realpathSync, statSync } from 'node:fs';
+import { failureSignature, readRegularFile } from './safe-paths.mjs';
 import { createRequire } from 'node:module';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { runJest } from './results.mjs';
@@ -7,7 +8,12 @@ const localImports = /\b(?:require\s*\(\s*|(?:import|export)[^;\n]*?\bfrom\s+|im
 const sourceExtension = /\.[cm]?[jt]sx?$/;
 
 export function collectSources(project, file) {
-  const queue = [resolve(project, file)];
+  const source = resolve(project, file);
+  const offset = relative(project, source);
+  if (isAbsolute(file) || isAbsolute(offset) || offset === '..' || offset.startsWith(`..${sep}`)) {
+    throw new Error(`Test source is not a supported local project file: ${file}`);
+  }
+  const queue = [source];
   const seen = new Set();
   const sources = [];
   let remaining = 6_000;
@@ -57,7 +63,7 @@ export function collectReproduction(test, runSeed) {
   });
   const failed = attempts[1];
   const recordedFailure = test.observations.find(item => item.seed === failed.seed && item.status === 'failed');
-  const signature = error => error?.split(/\n\s+at /, 1)[0].trim();
+  const signature = failureSignature;
   const original = recordedFailure?.errors?.map(signature).filter(Boolean);
   const replay = failed.errors?.map(signature).filter(Boolean);
   const failureMatchesDetector = original?.length && replay?.length
@@ -81,7 +87,7 @@ export function runCache(project, jest) {
 }
 
 export function loadDetectionReport(path) {
-  const report = JSON.parse(readFileSync(path, 'utf8'));
+  const report = JSON.parse(readRegularFile(path));
   if (report?.schemaVersion !== 1 || typeof report.project !== 'string' ||
       typeof report.jestVersion !== 'string' || !Array.isArray(report.tests) || !Array.isArray(report.seeds)) {
     throw new Error('Expected a FlakeOps detector report with schemaVersion 1.');

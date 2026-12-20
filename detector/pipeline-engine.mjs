@@ -1,20 +1,19 @@
-import { appendFileSync, existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { appendFileSync, constants, existsSync } from 'node:fs';
+import { childFile, readRegularFile, trustedDirectory, writeSafeJson } from './safe-paths.mjs';
 import { basename, join } from 'node:path';
 import { AgentWorkflowRunner, FileOmegaDurableTaskJournalStore, OmegaRuntime, ToolRegistry,
   defineWorkflow, inputStep, tool, toolStep } from '@future-agi/omega-core';
 
 export const stages = ['detector', 'investigator', 'repair', 'validator'];
-export const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
-export function writeJson(path, value) {
-  const temp = `${path}.${process.pid}.tmp`;
-  writeFileSync(temp, `${JSON.stringify(value, null, 2)}\n`, { mode: 0o600, flush: true });
-  renameSync(temp, path);
-}
+export const readJson = path => JSON.parse(readRegularFile(path));
+export const writeJson = writeSafeJson;
 
 export function engine(root) {
-  const file = (kind, key) => join(root, `${kind}-${key}.json`);
-  const log = (event, fields = {}) => appendFileSync(join(root, 'execution.jsonl'),
-    `${JSON.stringify({ time: new Date().toISOString(), event, ...fields })}\n`, { mode: 0o600 });
+  root = trustedDirectory(root);
+  const file = (kind, key) => childFile(root, `${kind}-${key}.json`);
+  const log = (event, fields = {}) => appendFileSync(childFile(root, 'execution.jsonl'),
+    `${JSON.stringify({ time: new Date().toISOString(), event, ...fields })}\n`,
+    { mode: 0o600, flag: constants.O_WRONLY | constants.O_CREAT | constants.O_APPEND | constants.O_NOFOLLOW });
   const resultFor = stage => existsSync(file('stage', stage)) ? readJson(file('stage', stage)) : null;
 
   async function attempt(key, fn) {
@@ -64,9 +63,9 @@ export function engine(root) {
     const { workflow } = defineWorkflow({ id: 'flakeops-v1', name: 'FlakeOps', steps: [inputStep(),
       ...stages.map(stage => toolStep(stage, `run_${stage}`, { arguments: {} })),
     ] });
-    const checkpointPath = join(root, 'omega-checkpoint.json');
+    const checkpointPath = childFile(root, 'omega-checkpoint.json');
     const runner = new AgentWorkflowRunner({ runtime: new OmegaRuntime({ tools }), durability: 'sync',
-      journal: { store: new FileOmegaDurableTaskJournalStore(join(root, 'omega-tool-journal.json')), runId: basename(root) },
+      journal: { store: new FileOmegaDurableTaskJournalStore(childFile(root, 'omega-tool-journal.json')), runId: basename(root) },
       onCheckpoint: async (checkpoint, { workflowRunId }) => {
         writeJson(checkpointPath, { checkpoint, runId: workflowRunId });
         log('omega.checkpoint', { runId: workflowRunId });

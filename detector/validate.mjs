@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { readRegularFile, reportReference, selectedProject, trustedDirectory } from './safe-paths.mjs';
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -14,21 +15,22 @@ import { applyVerifiedPatch, compareRuns } from './validation-policy.mjs';
 
 const sample = fileURLToPath(new URL('./runs/sample', import.meta.url));
 const defaultSeeds = Array.from({ length: 20 }, (_, i) => i + 1).join(',');
-const json = path => JSON.parse(readFileSync(path, 'utf8'));
+const json = path => JSON.parse(readRegularFile(path));
 const digest = input => createHash('sha256').update(input).digest('hex');
 
-export function readCampaign(paths, allowPartial = false) {
+export function readCampaign(paths, allowPartial = false, selected, artifactRoot) {
   const repairs = paths.map(path => ({ path: realpathSync(path), content: json(path) }));
   if (repairs.some(({ content }) => content?.schemaVersion !== 1 || typeof content.investigationReport !== 'string' ||
       !Array.isArray(content.cases))) throw new Error('Expected FlakeOps repair reports with schemaVersion 1.');
-  const investigationReport = realpathSync(repairs[0].content.investigationReport);
-  const raw = readFileSync(investigationReport, 'utf8');
+  const boundary = artifactRoot ?? dirname(dirname(repairs[0].path));
+  const investigationReport = reportReference(boundary, repairs[0].content.investigationReport);
+  const raw = readRegularFile(investigationReport);
   const investigation = JSON.parse(raw);
   if (investigation?.schemaVersion !== 1 || !Array.isArray(investigation.investigations)) {
     throw new Error('Expected a FlakeOps investigation report with schemaVersion 1.');
   }
-  const { report: detector, flaky } = loadDetectionReport(investigation.detectorReport);
-  const project = realpathSync(detector.project);
+  const { report: detector, flaky } = loadDetectionReport(reportReference(boundary, investigation.detectorReport));
+  const project = selectedProject(detector.project, selected);
   if (investigation.project !== project || investigation.jestVersion !== detector.jestVersion) {
     throw new Error('Investigation and detector project or Jest version do not match.');
   }
@@ -37,7 +39,7 @@ export function readCampaign(paths, allowPartial = false) {
   const files = new Set();
   for (const { path, content } of repairs) {
     if (content.project !== project || content.jestVersion !== detector.jestVersion ||
-        realpathSync(content.investigationReport) !== investigationReport) {
+        reportReference(boundary, content.investigationReport) !== investigationReport) {
       throw new Error('Repair reports do not share the same investigation, project and Jest version.');
     }
     for (const repair of content.cases.filter(entry => entry?.status === 'proposed')) {
@@ -97,7 +99,7 @@ async function validate(values) {
   const paths = values.repair;
   if (!paths?.length) throw new Error('Supply at least one --repair REPORT from this project.');
   if (!values.out) mkdirSync(sample, { recursive: true, mode: 0o700 });
-  const parent = realpathSync(values.out ?? sample);
+  const parent = trustedDirectory(values.out ?? sample);
   const outcome = { schemaVersion: 1, generatedAt: new Date().toISOString(), seeds, repairReports: paths.map(path => resolve(path)),
     status: 'rejected', sonarQualityGate: { status: 'pending', reason: 'No successful local validation to submit for a quality gate.' },
     completedRuns: [], patches: [] };
@@ -106,12 +108,12 @@ async function validate(values) {
   // Do not create output until the target paths in every input report are known.
   for (const path of paths) {
     const input = json(path);
-    const project = realpathSync(input.project);
+    const project = selectedProject(input.project, values.project);
     if (within(project, parent) || within(project, realpathSync(tmpdir()))) throw new Error('Validation output and copies must be outside the target project.');
   }
   const output = mkdtempSync(join(parent, 'validation-'));
   try {
-    campaign = readCampaign(paths, values['allow-partial']);
+    campaign = readCampaign(paths, values['allow-partial'], values.project, values['artifact-root']);
     outcome.unpatchedTargets = campaign.unpatchedTargets;
     Object.assign(outcome, { project: campaign.project, jestVersion: campaign.jestVersion, investigationReport: campaign.investigationReport });
     temp = mkdtempSync(join(tmpdir(), 'flakeops-validate-'));
@@ -152,7 +154,7 @@ async function validate(values) {
 
 const { values } = parseArgs({ options: {
   repair: { type: 'string', multiple: true }, out: { type: 'string' }, seeds: { type: 'string', default: defaultSeeds },
-  'allow-partial': { type: 'boolean' }, 'sonar-analysis': { type: 'string' }, 'require-sonar': { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
+  project: { type: 'string' }, 'artifact-root': { type: 'string' }, 'allow-partial': { type: 'boolean' }, 'sonar-analysis': { type: 'string' }, 'require-sonar': { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
 } });
 if (values.help) console.log('Usage: npm run validate -- [--repair REPORT ...] [--out EXISTING_DIR] [--seeds TWENTY_SEEDS] [--sonar-analysis ID] [--require-sonar]');
 else validate(values).catch(error => { console.error(`FlakeOps: ${error.message}`); process.exitCode = 1; });

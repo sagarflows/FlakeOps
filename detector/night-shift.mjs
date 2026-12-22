@@ -89,6 +89,7 @@ export function runDetectionCycle(root, config, cycleIndex) {
     const args = [join(home, 'flakeops.mjs'), '--project', config.project, '--seeds', seeds.join(','), '--out', pipelineOut];
     if (config.investigatorProvider) args.push('--investigator-provider', config.investigatorProvider);
     if (config.investigatorModel) args.push('--investigator-model', config.investigatorModel);
+    if (config.investigatorBaseUrl) args.push('--investigator-base-url', config.investigatorBaseUrl);
     if (config.repairProvider) args.push('--repair-provider', config.repairProvider);
     if (config.repairModel) args.push('--repair-model', config.repairModel);
     if (config.sonarAnalysis) args.push('--sonar-analysis', config.sonarAnalysis);
@@ -259,6 +260,7 @@ export async function main(argv = process.argv.slice(2)) {
       'deterministic-only': { type: 'boolean' },
       'investigator-provider': { type: 'string' },
       'investigator-model': { type: 'string' },
+      'investigator-base-url': { type: 'string' },
       'repair-provider': { type: 'string' },
       'repair-model': { type: 'string' },
       'sonar-analysis': { type: 'string' },
@@ -301,6 +303,7 @@ export async function main(argv = process.argv.slice(2)) {
       deterministicOnly: Boolean(values['deterministic-only']),
       investigatorProvider: values['investigator-provider'],
       investigatorModel: values['investigator-model'],
+      investigatorBaseUrl: values['investigator-base-url'],
       repairProvider: values['repair-provider'],
       repairModel: values['repair-model'],
       sonarAnalysis: values['sonar-analysis'],

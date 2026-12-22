@@ -58,9 +58,10 @@ test('TypeScript Repair proposes only a verified fixture call and Validator appl
   assert.equal(readFileSync(options.file, 'utf8'), patched);
 });
 
-test('controlled TypeScript flake passes paired seeded Jest regression checks after the verified insertion', t => {
+test('same-named TypeScript tests keep distinct identities under randomization and after a verified insertion', t => {
   const { project, item, source } = fixture(t);
-  const typedTest = source.replace("import * as Fixture from './counter';", "const Fixture = require('./counter.cjs');");
+  const typedTest = source.replace("import * as Fixture from './counter';", "const Fixture = require('./counter.cjs');")
+    .replace('can select a value', item.name);
   writeFileSync(join(project, item.file), typedTest);
   writeFileSync(join(project, 'counter.cjs'), `let state = { value: 0 };
 function select(value) { state.value = value; }
@@ -72,13 +73,18 @@ module.exports = { process(source) { return { code: stripTypeScriptTypes(source)
   symlinkSync(fileURLToPath(new URL('../js-tod-sample/node_modules', import.meta.url)), join(project, 'node_modules'), 'dir');
   const jest = resolveJest(project);
   const seeds = [1, 2, 3, 4];
-  const execute = () => seeds.map(seed => runJest(project, jest.bin, seed));
+  const execute = insertions => seeds.map(seed => runJest(project, jest.bin, seed, process.env, insertions));
   const before = execute();
-  const options = repairOptions(project, item);
+  const failed = before.flatMap(run => run.suites.flatMap(suite => suite.tests)).find(entry => entry.status === 'failed');
+  assert.ok(failed);
+  assert.ok(before.every(run => new Set(run.suites[0].tests.map(entry => entry.id)).size === 2));
+  assert.ok(new Set(before.map(run => run.suites[0].tests[0].id)).size === 2, 'randomized order changes');
+  assert.throws(() => repairOptions(project, item), /No unique supported/);
+  const options = repairOptions(project, { ...item, id: failed.id });
   writeFileSync(options.file, options.apply(plan));
-  const result = compareRuns(before, execute(), new Set([item.id]));
+  const result = compareRuns(before, execute(new Map([[item.file, options.insertionLine(plan)]])), new Set([failed.id]));
   assert.equal(result.status, 'passed', JSON.stringify(result.summary));
-  assert.deepEqual(result.summary.repairedTargets, [item.id]);
+  assert.deepEqual(result.summary.repairedTargets, [failed.id]);
   assert.deepEqual(result.summary.regressedTests, []);
 });
 

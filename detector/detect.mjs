@@ -7,6 +7,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { buildReport, resolveJest, runJest } from './results.mjs';
+import { identityVersion } from './test-identity.mjs';
 
 const usage = 'Usage: npm run detect -- --project PATH --seeds 1,2,3,4,5 --out RUN_DIR';
 const defaults = {
@@ -33,7 +34,7 @@ async function detect({ project, seeds, out }) {
   out = assertSafeOutputPath(out);
   if (!existsSync(join(project, 'package.json'))) throw new Error(`No package.json in ${project}`);
   const jest = resolveJest(project);
-  const config = { schemaVersion: 1, project, jestVersion: jest.version, execution: jest.execution, seeds };
+  const config = { schemaVersion: 1, identityVersion, project, jestVersion: jest.version, execution: jest.execution, seeds };
   mkdirSync(out, { recursive: true });
   out = trustedDirectory(out);
   const manifest = childFile(out, 'run.json');

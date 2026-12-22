@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { accessSync, constants, mkdtempSync, rmSync } from 'node:fs';
+import { accessSync, constants, mkdtempSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -34,7 +34,7 @@ export function main(args = process.argv.slice(2), { load = readCampaign, gitCom
   }
   if (!values.repair?.length) throw new Error('Supply approved repair reports with --repair.');
   const campaign = load(values.repair, false, undefined, values['artifact-root']);
-  const temp = mkdtempSync(join(tmpdir(), 'flakeops-proposal-'));
+  const temp = realpathSync(mkdtempSync(join(tmpdir(), 'flakeops-proposal-')));
   try {
     const expectedRemote = `https://github.com/${repository}.git`;
     if (gitCommand(root, 'remote', 'get-url', 'origin') !== expectedRemote) throw new Error('Unexpected origin repository.');

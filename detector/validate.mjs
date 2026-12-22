@@ -65,10 +65,11 @@ export function readCampaign(paths, allowPartial = false, selected, artifactRoot
   }
   const unpatchedTargets = flaky.filter(item => !ids.has(item.id)).map(item => item.id);
   if (!patches.length || (!allowPartial && unpatchedTargets.length)) throw new Error('Supply successful proposals for every detected flaky test.');
-  return { investigationReport, project, jestVersion: detector.jestVersion, ids, patches, unpatchedTargets };
+  const expectedRevisions = new Map(flaky.filter(test => ids.has(test.id)).map(test => [test.id, test.revision]));
+  return { investigationReport, project, jestVersion: detector.jestVersion, ids, patches, unpatchedTargets, expectedRevisions };
 }
 
-function runPair(baseline, patched, expectedVersion, seeds, outcome) {
+function runPair(baseline, patched, expectedVersion, seeds, outcome, insertions, project) {
   const paths = [baseline, patched];
   const jests = paths.map(project => {
     const jest = resolveJest(project);
@@ -83,7 +84,7 @@ function runPair(baseline, patched, expectedVersion, seeds, outcome) {
     for (const [index, runs] of [[0, before], [1, after]]) {
       const phase = index === 0 ? 'before' : 'after';
       try {
-        const run = runJest(paths[index], jests[index], seed, env);
+        const run = runJest(paths[index], jests[index], seed, env, index ? insertions : undefined, project);
         runs.push(run);
         outcome.completedRuns.push({ phase, seed, exitCode: run.exitCode, suiteCount: run.suites.length });
       } catch (error) {
@@ -117,22 +118,23 @@ async function validate(values) {
     campaign = readCampaign(paths, values['allow-partial'], values.project, values['artifact-root']);
     outcome.unpatchedTargets = campaign.unpatchedTargets;
     Object.assign(outcome, { project: campaign.project, jestVersion: campaign.jestVersion, investigationReport: campaign.investigationReport });
-    temp = mkdtempSync(join(tmpdir(), 'flakeops-validate-'));
+    temp = realpathSync(mkdtempSync(join(tmpdir(), 'flakeops-validate-')));
     const baseline = join(temp, 'baseline');
     const patched = join(temp, 'patched');
     copyProject(campaign.project, baseline);
     copyProject(baseline, patched);
+    const insertions = new Map();
     for (const { item, plan, patch, patchPath, sha256, repairReport } of campaign.patches) {
       const result = { id: item.id, file: item.file, patchPath, sha256, repairReport, status: 'rejected' };
       outcome.patches.push(result);
       if (JSON.stringify(collectSources(baseline, item.file)) !== JSON.stringify(item.evidence.sources)) {
         throw new Error(`Stale investigation source: ${item.file}`);
       }
-      applyVerifiedPatch(patched, item, plan, patch);
+      insertions.set(item.file, applyVerifiedPatch(patched, item, plan, patch));
       result.status = 'applied';
     }
-    const { before, after } = runPair(baseline, patched, campaign.jestVersion, seeds, outcome);
-    Object.assign(outcome, compareRuns(before, after, campaign.ids));
+    const { before, after } = runPair(baseline, patched, campaign.jestVersion, seeds, outcome, insertions, campaign.project);
+    Object.assign(outcome, compareRuns(before, after, campaign.ids, campaign.expectedRevisions));
     if (outcome.status === 'passed') {
       outcome.sonarQualityGate = { status: 'pending', reason: 'Exact revision verification runs in GitHub Actions.' };
       if (values['sonar-analysis']) outcome.unboundSonarResult = await sonarGate({

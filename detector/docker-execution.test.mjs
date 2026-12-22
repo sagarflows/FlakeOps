@@ -30,7 +30,7 @@ test('Docker uses only reviewed input, a clean environment, a local socket and b
     assert.equal(program, spec.docker);
     assert.equal(args[3], 'unix:///local/docker.sock');
     if (args.includes('info')) return { status: 0, stdout: 'linux\n' };
-    if (args.includes('inspect')) return { status: 0, stdout: 'null\n' };
+    if (args.includes('inspect')) return { status: 0, stdout: '{}\n' };
     if (args.includes('rm')) return { status: 1, stderr: 'No such container' };
     for (const flag of ['--network=none', '--read-only', '--cap-drop=ALL', '--security-opt=no-new-privileges',
       '--user=65534:65534', '--cpus=2', '--memory=5g', '--pids-limit=128', '--pull=never', '--seed=2']) assert.ok(args.includes(flag));
@@ -43,6 +43,18 @@ test('Docker uses only reviewed input, a clean environment, a local socket and b
   });
   assert.equal(result.status, 1);
   assert.ok(calls.at(-1).includes(calls.at(-2)[calls.at(-2).indexOf('--name') + 1]));
+});
+
+test('Docker rejects declared volumes and unverified image configuration', t => {
+  const { project, spec } = fixture(t);
+  for (const stdout of ['{"Volumes":{"/data":{}}}', 'null', 'not JSON']) {
+    assert.throws(() => runDockerJest(project, spec, [], (program, args) => {
+      assert.equal(program, spec.docker);
+      if (args.includes('info')) return { status: 0, stdout: 'linux\n' };
+      assert.ok(args.includes('inspect'));
+      return { status: 0, stdout };
+    }), /without declared volumes/);
+  }
 });
 
 test('Docker rejects a changed lockfile and symlinks before invoking the engine', t => {
@@ -68,7 +80,7 @@ test('a Docker cleanup failure preserves the original execution error', t => {
   assert.throws(() => runDockerJest(project, spec, [], (program, args, options) => {
     if (program === '/usr/bin/tar') return spawnSync(program, args, options);
     if (args.includes('info')) return { status: 0, stdout: 'linux\n' };
-    if (args.includes('inspect')) return { status: 0, stdout: 'null\n' };
+    if (args.includes('inspect')) return { status: 0, stdout: '{}\n' };
     if (args.includes('rm')) return { status: 1, stderr: 'daemon unavailable' };
     return { status: 125, stderr: 'runner did not start' };
   }), error => error instanceof AggregateError && /runner did not start.*cleanup could not be confirmed/.test(error.message));

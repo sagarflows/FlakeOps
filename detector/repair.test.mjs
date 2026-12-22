@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -52,6 +52,21 @@ test('only transplants an existing fixture mutation into the owning test or hook
   }
 });
 
+test('a shadowed CommonJS donor cannot authorize a fixture mutation', t => {
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'flakeops-shadowed-donor-')));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const folder of ['src', 'tests']) cpSync(join(project, folder), join(dir, folder), { recursive: true });
+  const item = caseFor(name);
+  const path = join(dir, item.file);
+  const original = readFileSync(path, 'utf8');
+  const shadowed = original.replace('S.setName("alpha");', 'const S = { setName() {} }; S.setName("alpha");');
+  assert.notEqual(shadowed, original);
+  writeFileSync(path, shadowed);
+  assert.throws(() => repairOptions(dir, item), /No existing, supported fixture/);
+  writeFileSync(path, original);
+  assert.ok(repairOptions(dir, item).choices.some(choice => choice.setup === 'S.setName("alpha")'));
+});
+
 test('rejects order forcing, assertion edits, deletion, skips and arbitrary statements', () => {
   const options = repairOptions(project, caseFor(name));
   assert.throws(() => repairOptions(project, caseFor(counter)).apply({ destination: 'test', setup: 'S.reset(); S.inc()' }), /allowed setup-only/);
@@ -65,7 +80,7 @@ test('rejects order forcing, assertion edits, deletion, skips and arbitrary stat
 });
 
 test('approved CLI fixture proposals produce applicable diffs without changing original files', t => {
-  const temp = mkdtempSync(join(tmpdir(), 'flakeops-repair-test-'));
+  const temp = realpathSync(mkdtempSync(join(tmpdir(), 'flakeops-repair-test-')));
   t.after(() => rmSync(temp, { recursive: true, force: true }));
   const jest = resolveJest(project);
   const seeds = [1, 2];

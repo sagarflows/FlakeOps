@@ -1,7 +1,10 @@
 import { spawnSync } from 'node:child_process';
-import { fixedGit } from './safe-paths.mjs';
+import { failureSignature, fixedGit } from './safe-paths.mjs';
+
+const signatures = errors => new Set(errors.map(failureSignature));
 import { readFileSync } from 'node:fs';
 import { repairOptions } from './repair-policy.mjs';
+import { indexTests } from './test-identity.mjs';
 
 export function applyVerifiedPatch(copy, item, plan, patch) {
   const options = repairOptions(copy, item);
@@ -26,38 +29,61 @@ export function applyVerifiedPatch(copy, item, plan, patch) {
   if (readFileSync(options.file, 'utf8') !== expected) {
     throw new Error('Patch content differs from the verified setup-only insertion.');
   }
+  return options.insertionLine(plan);
 }
 
 const executable = new Set(['passed', 'failed']);
 const active = new Set(['passed', 'failed', 'pending', 'skipped', 'todo', 'disabled']);
-const testsInRun = run => new Map(run.suites.flatMap(suite => suite.tests.map(test => [test.id, { ...test, file: suite.file }])));
 const suiteErrors = run => run.suites.filter(suite => !suite.tests.length && suite.status === 'failed');
 
-export function compareRuns(before, after, targetIds) {
+export function compareRuns(before, after, targetIds, expectedRevisions = new Map()) {
   if (!before.length || before.length !== after.length || before.some((run, i) => run.seed !== after[i].seed) ||
       new Set(before.map(run => run.seed)).size !== before.length) throw new Error('Runs must have aligned distinct seeds.');
-  const indexed = before.map((run, i) => [run.seed, testsInRun(run), testsInRun(after[i])]);
+  const ambiguities = [];
+  const revisions = new Map();
+  const index = (run, phase) => {
+    for (const { file, revision } of run.suites) {
+      if (!revisions.has(file)) revisions.set(file, new Set());
+      revisions.get(file).add(revision);
+    }
+    const { identified, ambiguous } = indexTests(run);
+    for (const test of ambiguous) ambiguities.push({ ...test, seed: run.seed, phase });
+    return identified;
+  };
+  const indexed = before.map((run, i) => [run.seed, index(run, 'before'), index(after[i], 'after')]);
   const ids = new Set([...targetIds, ...indexed.flatMap(([, a, b]) => [...a.keys(), ...b.keys()])]);
   const tests = [];
   for (const id of [...ids].sort((a, b) => (a < b ? -1 : Number(a > b)))) {
     const first = indexed.map(([, a, b]) => a.get(id) ?? b.get(id)).find(Boolean);
     const target = targetIds.has(id);
+    const observation = test => ({ status: test?.status ?? 'missing', errors: test?.errors ?? [],
+      executionId: test?.executionId, revision: test?.revision });
     const observations = indexed.map(([seed, a, b]) => ({ seed,
-      before: { status: a.get(id)?.status ?? 'missing', errors: a.get(id)?.errors ?? [] },
-      after: { status: b.get(id)?.status ?? 'missing', errors: b.get(id)?.errors ?? [] },
+      before: observation(a.get(id)), after: observation(b.get(id)),
     }));
     const all = (phase, status) => observations.every(observation => observation[phase].status === status);
     const preexistingConsistentlyFailing = all('before', 'failed');
     const regressions = observations.flatMap(({ seed, before: prior, after: next }) => {
       if (!active.has(prior.status) || !active.has(next.status)) return [{ seed, reason: 'missing-or-unknown-test' }];
       if (next.status === 'failed' && prior.status !== 'failed') return [{ seed, reason: 'new-failure' }];
+      if (prior.status === 'failed' && next.status === 'failed') {
+        const previous = signatures(prior.errors);
+        const current = signatures(next.errors);
+        if (previous.size !== current.size || [...current].some(error => !previous.has(error))) {
+          return [{ seed, reason: 'changed-failure' }];
+        }
+      }
       if (executable.has(prior.status) && !executable.has(next.status)) return [{ seed, reason: 'new-skip' }];
       return [];
     });
+    const changed = revisions.get(first?.file)?.size > 1 ||
+      (expectedRevisions.has(id) && first?.revision !== expectedRevisions.get(id));
+    if (changed) regressions.push({ reason: 'source-changed' });
     tests.push({ id, file: first?.file ?? null, name: first?.name ?? null, target, preexistingConsistentlyFailing,
-      stillConsistentlyFailing: preexistingConsistentlyFailing && all('after', 'failed'),
-      targetPassesAllSeeds: target ? all('after', 'passed') : null,
-      baselineFlakeReproduced: target ? ['passed', 'failed'].every(status =>
+      stillConsistentlyFailing: preexistingConsistentlyFailing && all('after', 'failed') &&
+        !regressions.some(({ reason }) => reason === 'changed-failure'),
+      targetPassesAllSeeds: target ? !changed && all('after', 'passed') : null,
+      baselineFlakeReproduced: target ? !changed && observations.every(({ before }) => executable.has(before.status)) && ['passed', 'failed'].every(status =>
         observations.some(observation => observation.before.status === status)) : null,
       observations, regressions });
   }
@@ -77,7 +103,7 @@ export function compareRuns(before, after, targetIds) {
       ...patched.map(suite => ({ phase: 'after', seed: run.seed, file: suite.file, error: suite.errorLog }))];
   });
   const status = tests.length && !summary.unresolvedTargets.length && !summary.unconfirmedBaselineTargets.length &&
-      !summary.regressedTests.length && !runErrors.length
+      !summary.regressedTests.length && !runErrors.length && !ambiguities.length
     ? 'passed' : 'rejected';
-  return { status, summary, tests, runErrors };
+  return { status, summary, tests, runErrors, ambiguities };
 }

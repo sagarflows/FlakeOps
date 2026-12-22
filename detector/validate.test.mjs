@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -23,7 +23,7 @@ index 649d949..31c7fde 100644
 `;
 
 function fixture(t) {
-  const dir = mkdtempSync(join(tmpdir(), 'flakeops-validator-test-'));
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'flakeops-validator-test-')));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   for (const subdir of ['tests', 'src']) cpSync(join(project, subdir), join(dir, subdir), { recursive: true });
   return dir;
@@ -71,6 +71,18 @@ test('compares every seed and distinguishes legacy failures from regressions', (
   const noFlake = compareRuns(good, good, new Set(['flaky']));
   assert.deepEqual(noFlake.summary.unconfirmedBaselineTargets, ['flaky']);
   assert.equal(noFlake.status, 'rejected');
+});
+
+test('rejects changed legacy failures but tolerates shifted stack locations', () => {
+  const before = [suite(1, { legacy: 'failed', flaky: 'failed' }), suite(2, { legacy: 'failed', flaky: 'passed' })];
+  const after = [suite(1, { legacy: 'failed', flaky: 'passed' }), suite(2, { legacy: 'failed', flaky: 'passed' })];
+  for (const run of before) run.suites[0].tests[0].errors = ['Original assertion\n    at legacy (test.js:2:1)'];
+  for (const run of after) run.suites[0].tests[0].errors = ['Original assertion\n    at legacy (test.js:3:1)'];
+  assert.equal(compareRuns(before, after, new Set(['flaky'])).status, 'passed');
+  after[0].suites[0].tests[0].errors = ['Unexpected TypeError'];
+  const result = compareRuns(before, after, new Set(['flaky']));
+  assert.equal(result.status, 'rejected');
+  assert.deepEqual(result.tests.find(item => item.id === 'legacy').regressions, [{ seed: 1, reason: 'changed-failure' }]);
 });
 
 test('SonarQube Cloud gate is pending unless configured and actually OK', async () => {

@@ -3,6 +3,7 @@ import { failureSignature, readRegularFile } from './safe-paths.mjs';
 import { createRequire } from 'node:module';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { runJest } from './results.mjs';
+import { findTest, identityVersion, keyParts } from './test-identity.mjs';
 import { localTypeScriptSource } from './repair-policy.mjs';
 
 const localImports = /\b(?:require\s*\(\s*|(?:import|export)[^;\n]*?\bfrom\s+|import\s*)(['"])(\.\.?\/[^'"\n]+)\1/g;
@@ -45,6 +46,7 @@ export function collectSources(project, file) {
     }
   }
   if (!sources.length) throw new Error(`No source found for ${file}`);
+  if (queue.some(path => !seen.has(path))) sources.at(-1).budgetExhausted = true;
   return sources;
 }
 
@@ -56,7 +58,8 @@ export function collectReproduction(test, runSeed) {
     try {
       const run = runSeed(seed);
       const suite = run.suites.find(suite => suite.file === test.file);
-      const target = suite?.tests.find(result => result.id === test.id);
+      const candidate = findTest(run, test.id);
+      const target = candidate?.revision === test.revision ? candidate : undefined;
       return { id: `replay-${expected}`, seed, expected, status: target?.status ?? 'missing',
         exitCode: run.exitCode, errors: target?.errors ?? [], suiteError: target ? null : suite?.errorLog ?? null,
         reportedOrder: suite?.tests.map(({ name }) => name) ?? [] };
@@ -95,15 +98,23 @@ export function loadDetectionReport(path) {
       typeof report.jestVersion !== 'string' || !Array.isArray(report.tests) || !Array.isArray(report.seeds)) {
     throw new Error('Expected a FlakeOps detector report with schemaVersion 1.');
   }
+  if (report.identityVersion !== identityVersion || !Array.isArray(report.ambiguities)) {
+    throw new Error('Unsupported detector identity version; rerun detection in a fresh output directory.');
+  }
+  const blockedGroups = new Set(report.ambiguities.map(test => test.group));
   const flaky = report.tests.filter(test => test?.classification === 'flaky');
   const ids = new Set();
   for (const test of flaky) {
-    if (typeof test.id !== 'string' || ids.has(test.id) || typeof test.file !== 'string' ||
+    const key = typeof test.id === 'string' && keyParts(test.id);
+    if (!key || key.project !== report.project || key.file !== test.file || test.ambiguity || blockedGroups.has(test.group) ||
+        !/^[a-f0-9]{64}$/.test(test.revision) || ids.has(test.id) || typeof test.file !== 'string' ||
         typeof test.name !== 'string' || !Array.isArray(test.observations) ||
         !test.observations.every(item => item && report.seeds.includes(item.seed) && Number.isInteger(item.seed) &&
           item.seed >= -2147483648 && item.seed <= 2147483647 && typeof item.status === 'string' &&
           Array.isArray(item.errors) && item.errors.every(error => typeof error === 'string')) ||
-        new Set(test.observations.map(item => item.seed)).size !== test.observations.length ||
+        new Set(test.observations.map(item => item.seed)).size !== new Set(report.seeds).size ||
+        test.observations.length !== report.seeds.length ||
+        test.observations.some(({ status }) => status !== 'passed' && status !== 'failed') ||
         !['passed', 'failed'].every(status => test.observations.some(item => item.status === status))) {
       throw new Error('Detector report contains an invalid flaky test or its observations.');
     }

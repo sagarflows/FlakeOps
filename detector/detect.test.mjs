@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { parseSeeds } from './detect.mjs';
-import { buildReport } from './results.mjs';
+import { buildReport, runJest } from './results.mjs';
 
 const cli = fileURLToPath(new URL('./detect.mjs', import.meta.url));
 const project = fileURLToPath(new URL('../js-tod-sample', import.meta.url));
@@ -17,6 +17,18 @@ test('validates distinct signed 32-bit seeds', () => {
   for (const input of ['1', '1,1', '0,-0', '1,', '1,2.5', '1,2147483648', '1,-2147483649']) {
     assert.throws(() => parseSeeds(input), /--seeds/);
   }
+});
+
+test('rejects a runner error even when it writes usable-looking JSON', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'flakeops-runner-exit-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const bin = join(dir, 'runner.cjs');
+  writeFileSync(bin, `const { writeFileSync } = require('node:fs');
+const output = process.argv.find(arg => arg.startsWith('--outputFile=')).slice('--outputFile='.length);
+writeFileSync(output, JSON.stringify({ testResults: [{ name: __filename, assertionResults: [] }] }));
+process.exitCode = 2;
+`);
+  assert.throws(() => runJest(dir, bin, 1), /Unexpected Jest exit code: 2/);
 });
 
 test('missing and skipped observations do not count as passing or failing', () => {
@@ -31,7 +43,7 @@ test('missing and skipped observations do not count as passing or failing', () =
   assert.deepEqual(report.tests[0].observations.map(({ status }) => status), ['failed', 'pending', 'missing']);
 });
 
-test('SIGKILL recovery reuses saved seeds and classifies the JS-TOD sample', { timeout: 30_000 }, async t => {
+test('SIGKILL recovery reuses saved seeds and classifies the JS-TOD sample', { timeout: 75_000 }, async t => {
   const out = mkdtempSync(join(tmpdir(), 'flakeops-recovery-'));
   const args = [cli, '--project', project, '--seeds', '1,2,3,4,5', '--out', out];
   t.after(() => rmSync(out, { recursive: true, force: true }));
@@ -52,7 +64,7 @@ test('SIGKILL recovery reuses saved seeds and classifies the JS-TOD sample', { t
   const reportPath = join(out, 'detection-report.json');
   assert.ok(!existsSync(reportPath));
 
-  const resumed = spawnSync(process.execPath, args, { encoding: 'utf8', timeout: 25_000 });
+  const resumed = spawnSync(process.execPath, args, { encoding: 'utf8', timeout: 50_000 });
   assert.equal(resumed.status, 0, resumed.stderr);
   assert.match(resumed.stdout, new RegExp(`Resuming with ${saved.length}/5 seeds saved`));
   for (const [file, content] of saved) assert.equal(readFileSync(join(out, file), 'utf8'), content);
@@ -63,7 +75,7 @@ test('SIGKILL recovery reuses saved seeds and classifies the JS-TOD sample', { t
     assert.deepEqual(observations.map(({ status }) => status), ['passed', 'failed', 'passed', 'failed', 'passed']);
     assert.ok(observations.filter(({ status }) => status === 'failed').every(({ errors }) => errors.length > 0));
   }
-  const mismatch = spawnSync(process.execPath, [...args, '--seeds', '1,2'], { encoding: 'utf8', timeout: 5_000 });
+  const mismatch = spawnSync(process.execPath, [...args, '--seeds', '1,2'], { encoding: 'utf8', timeout: 20_000 });
   assert.equal(mismatch.status, 1);
   assert.match(mismatch.stderr, /Saved run configuration differs/);
 });

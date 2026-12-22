@@ -9,6 +9,7 @@ import { parseArgs } from 'node:util';
 import { collectSources, loadDetectionReport } from './investigation-evidence.mjs';
 import { repairOptions, within } from './repair-policy.mjs';
 import { executionIdentity, resolveJest, runJest } from './results.mjs';
+import { findTest, keyParts } from './test-identity.mjs';
 
 const excluded = new Set(['.git', '.tirion', '.agents', '.env', 'tirion-settings.toml']);
 export function parseProposal(text) {
@@ -99,13 +100,14 @@ function saveDiff(temp, file, original, patched, out) {
   writeFileSync(out, diff, { flag: 'wx', mode: 0o600 });
 }
 
-export function smoke(copy, item, expectedVersion) {
+export function smoke(copy, item, expectedVersion, insertions) {
   const jest = resolveJest(copy);
   if ((!jest.execution && !within(copy, realpathSync(jest.bin))) || jest.version !== expectedVersion) throw new Error('Copied Jest does not match detector.');
   return [...new Set(item.evidence.reproduction.attempts.map(attempt => attempt.seed))].map(seed => {
     if (!Number.isInteger(seed) || seed < -2147483648 || seed > 2147483647) throw new Error('Invalid replay seed.');
-    const result = runJest(copy, jest.bin, seed);
-    const test = result.suites.find(suite => suite.file === item.file)?.tests.find(test => test.id === item.id);
+    const result = runJest(copy, jest.bin, seed, process.env, insertions, keyParts(item.id)?.project ?? copy);
+    const candidate = findTest(result, item.id);
+    const test = candidate?.revision === item.revision ? candidate : undefined;
     return { seed, status: test?.status ?? 'missing', errors: test?.errors ?? [], jestExitCode: result.exitCode };
   });
 }
@@ -117,7 +119,7 @@ function runCase(project, item, jestVersion, values, output, result) {
   if (JSON.stringify(collectSources(project, item.file)) !== JSON.stringify(item.evidence.sources)) {
     throw new Error('Source has changed since investigation; rerun detection and investigation first.');
   }
-  const temp = mkdtempSync(join(tmpdir(), 'flakeops-repair-'));
+  const temp = realpathSync(mkdtempSync(join(tmpdir(), 'flakeops-repair-')));
   try {
     const copy = join(temp, 'after');
     const cwd = values['planner-dir'] ?? join(temp, 'planner');
@@ -135,7 +137,7 @@ function runCase(project, item, jestVersion, values, output, result) {
       isolatedLocal: values['isolated-local'], item, options });
     const patched = options.apply(result.plan);
     writeFileSync(options.file, patched);
-    result.smokeReplay = smoke(copy, item, jestVersion);
+    result.smokeReplay = smoke(copy, item, jestVersion, new Map([[item.file, options.insertionLine(result.plan)]]));
     if (result.smokeReplay.length < 2 || result.smokeReplay.some(test => test.status !== 'passed')) {
       throw new Error('Target failed the post-change seeded smoke checks.');
     }
@@ -170,7 +172,7 @@ function loadCampaign(path, selected, artifactRoot) {
       throw new Error('Investigation case does not match detector evidence.');
     }
     ids.add(test.id);
-    return { item, token: approvalToken(raw, item) };
+    return { item: { ...item, revision: test.revision, ambiguity: test.ambiguity }, token: approvalToken(raw, item) };
   });
   return { project, entries, jestVersion: report.jestVersion };
 }

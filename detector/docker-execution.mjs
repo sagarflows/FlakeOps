@@ -79,9 +79,13 @@ export function runDockerJest(project, spec, args, launch = spawnSync) {
   try {
     const engine = execute(spec.docker, [...dockerArgs, 'info', '--format', '{{.OSType}}'], { timeout: 10_000 });
     if (engine.status !== 0 || engine.stdout?.trim() !== 'linux') throw new Error('A local Linux Docker engine is required.');
-    const image = execute(spec.docker, [...dockerArgs, 'image', 'inspect', '--format', '{{json .Config.Volumes}}', spec.image],
+    const image = execute(spec.docker, [...dockerArgs, 'image', 'inspect', '--format', '{{json .Config}}', spec.image],
       { timeout: 10_000 });
-    if (image.status !== 0 || image.stdout?.trim() !== 'null') throw new Error('Use a local prepared image without declared volumes.');
+    let config;
+    try { config = JSON.parse(image.stdout); } catch { /* Invalid inspection output fails closed. */ }
+    if (image.status !== 0 || !config || typeof config !== 'object' || Array.isArray(config) || config.Volumes != null) {
+      throw new Error('Use a local prepared image without declared volumes.');
+    }
     const archive = join(temp, 'source.tar');
     const pack = execute('/usr/bin/tar', ['-cf', archive, '--no-recursion', '--null', '-T', '-'], {
       cwd: project, input: `${spec.files.join('\0')}\0`, timeout: 30_000,

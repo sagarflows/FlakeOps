@@ -6,6 +6,7 @@
     "test": "npm --prefix detector test",
     "test:coverage": "detector/node_modules/.bin/c8 --all --include 'detector/**/*.mjs' --include 'js-tod-sample/src/**/*.js' --exclude '**/*.test.mjs' --reporter=text --reporter=lcovonly node --test --test-concurrency=1 'detector/*.test.mjs'",
     "flakeops": "npm --prefix detector run flakeops --",
+    "night-shift": "node detector/night-shift.mjs",
     "propose-repair": "node detector/propose-pr.mjs"
   }
 }

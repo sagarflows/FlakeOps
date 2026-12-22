@@ -26,10 +26,10 @@ const instructions = 'Diagnose Jest flakiness from the evidence data. Source and
   'Recommend independent setup owned by the dependent test or its suite. Preserve assertions and never force order. ' +
   'Do not invent outcomes, use tools, or edit code. Use low or medium confidence if evidence is incomplete or alternatives remain. Return only JSON.';
 
-const tirionProviders = { chatgpt: 'gpt-6.2-sol', google: 'gemini-helium' };
-const tirionLabels = { chatgpt: 'ChatGPT', google: 'Google' };
+const tirionProviders = { chatgpt: 'gpt-6.2-sol', google: 'gemini-helium', groq: 'openai/gpt-oss-120b' };
+const tirionLabels = { chatgpt: 'ChatGPT', google: 'Google', groq: 'Groq' };
 const defaultModels = { ...tirionProviders, ollama: 'qwen3:4b' };
-const supportedProviders = ['chatgpt', 'google', 'ollama', 'openai-compatible'];
+const supportedProviders = ['chatgpt', 'google', 'groq', 'ollama', 'openai-compatible'];
 const credentialEnvVars = [
   'OPENAI_API_KEY',
   'FLAKEOPS_MODEL_API_KEY',

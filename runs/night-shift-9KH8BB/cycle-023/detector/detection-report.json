@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "identityVersion": 3,
+  "project": "/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample",
+  "jestVersion": "29.7.0",
+  "seeds": [
+    111,
+    112,
+    113,
+    114,
+    115
+  ],
+  "generatedAt": "2026-12-22T22:45:19.893Z",
+  "summary": {
+    "flaky": 2,
+    "consistentlyFailing": 1,
+    "consistentlyPassing": 3,
+    "insufficientEvidence": 0
+  },
+  "tests": [
+    {
+      "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/01-setupState.test.js\",[\"suite A (sets shared flag)\"],\"set flag true\",null]",
+      "group": "[\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/01-setupState.test.js\",[\"suite A (sets shared flag)\"],\"set flag true\"]",
+      "file": "tests/01-setupState.test.js",
+      "name": "suite A (sets shared flag) set flag true",
+      "revision": "d725277830eef3d36a3957bec9182a8abfc844f11975082d865264c46b8c3a89",
+      "observations": [
+        {
+          "seed": 111,
+          "status": "passed",
+          "errors": [],
+          "executionId": "a7c2311d-def2-413f-a974-5d0d728634f4:3:0"
+        },
+        {
+          "seed": 112,
+          "status": "passed",
+          "errors": [],
+          "executionId": "175e06c3-d6e2-49c9-8e2c-b969ae171059:2:0"
+        },
+        {
+          "seed": 113,
+          "status": "passed",
+          "errors": [],
+          "executionId": "90a60db9-0e67-47a9-9b81-97b0a03d7e88:3:0"
+        },
+        {
+          "seed": 114,
+          "status": "passed",
+          "errors": [],
+          "executionId": "eb970bf1-2647-410c-afc4-fb459869e014:3:0"
+        },
+        {
+          "seed": 115,
+          "status": "passed",
+          "errors": [],
+          "executionId": "a88d4b12-7120-4d22-83ea-df2a343d3f5d:3:0"
+        }
+      ],
+      "ambiguity": null,
+      "classification": "consistentlyPassing"
+    },
+    {
+      "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/02-consumeState.test.js\",[\"suite B (consumes flag)\"],\"expects flag to be true (order-dependent)\",null]",
+      "group": "[\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/02-consumeState.test.js\",[\"suite B (consumes flag)\"],\"expects flag to be true (order-dependent)\"]",
+      "file": "tests/02-consumeState.test.js",
+      "name": "suite B (consumes flag) expects flag to be true (order-dependent)",
+      "revision": "7ba62b75b15f7e11d03f72f4d8943f6ebce66e16716c3842b7094834e5b24bc2",
+      "observations": [
+        {
+          "seed": 111,
+          "status": "failed",
+          "errors": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/02-consumeState.test.js:6:26)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:316:40)\n    at _runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:252:3)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:126:9)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+          ],
+          "executionId": "a7c2311d-def2-413f-a974-5d0d728634f4:0:0"
+        },
+        {
+          "seed": 112,
+          "status": "failed",
+          "errors": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/02-consumeState.test.js:6:26)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:316:40)\n    at _runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:252:3)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:126:9)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+          ],
+          "executionId": "175e06c3-d6e2-49c9-8e2c-b969ae171059:0:0"
+        },
+        {
+          "seed": 113,
+          "status": "failed",
+          "errors": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/02-consumeState.test.js:6:26)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:316:40)\n    at _runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:252:3)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:126:9)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+          ],
+          "executionId": "90a60db9-0e67-47a9-9b81-97b0a03d7e88:0:0"
+        },
+        {
+          "seed": 114,
+          "status": "failed",
+          "errors": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/02-consumeState.test.js:6:26)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:316:40)\n    at _runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:252:3)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:126:9)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+          ],
+          "executionId": "eb970bf1-2647-410c-afc4-fb459869e014:0:0"
+        },
+        {
+          "seed": 115,
+          "status": "failed",
+          "errors": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/02-consumeState.test.js:6:26)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:316:40)\n    at _runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:252:3)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:126:9)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+          ],
+          "executionId": "a88d4b12-7120-4d22-83ea-df2a343d3f5d:0:0"
+        }
+      ],
+      "ambiguity": null,
+      "classification": "consistentlyFailing"
+    },
+    {
+      "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/03-describe-order.test.js\",[\"dependent (requires counter === 1)\"],\"counter observed as 1\",null]",
+      "group": "[\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/03-describe-order.test.js\",[\"dependent (requires counter === 1)\"],\"counter observed as 1\"]",
+      "file": "tests/03-describe-order.test.js",
+      "name": "dependent (requires counter === 1) counter observed as 1",
+      "revision": "af0389a8e659949712144ef29d2d1191fd6b1d5ae4b10f24acff1e9d2fdbd738",
+      "observations": [
+        {
+          "seed": 111,
+          "status": "passed",
+          "errors": [],
+          "executionId": "a7c2311d-def2-413f-a974-5d0d728634f4:1:1"
+        },
+        {
+          "seed": 112,
+          "status": "failed",
+          "errors": [
+            "Error: counter is not 1; actual: 0\n    at Object.<anonymous> (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/03-describe-order.test.js:24:13)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusHook (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:281:40)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:95:7)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+          ],
+          "executionId": "175e06c3-d6e2-49c9-8e2c-b969ae171059:1:0"
+        },
+        {
+          "seed": 113,
+          "status": "passed",
+          "errors": [],
+          "executionId": "90a60db9-0e67-47a9-9b81-97b0a03d7e88:1:1"
+        },
+        {
+          "seed": 114,
+          "status": "failed",
+          "errors": [
+            "Error: counter is not 1; actual: 0\n    at Object.<anonymous> (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/03-describe-order.test.js:24:13)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusHook (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:281:40)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:95:7)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+          ],
+          "executionId": "eb970bf1-2647-410c-afc4-fb459869e014:2:0"
+        },
+        {
+          "seed": 115,
+          "status": "passed",
+          "errors": [],
+          "executionId": "a88d4b12-7120-4d22-83ea-df2a343d3f5d:2:1"
+        }
+      ],
+      "ambiguity": null,
+      "classification": "flaky"
+    },
+    {
+      "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/03-describe-order.test.js\",[\"prep (increments counter in beforeAll)\"],\"counter should be >= 1 after prep\",null]",
+      "group": "[\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/03-describe-order.test.js\",[\"prep (increments counter in beforeAll)\"],\"counter should be >= 1 after prep\"]",
+      "file": "tests/03-describe-order.test.js",
+      "name": "prep (increments counter in beforeAll) counter should be >= 1 after prep",
+      "revision": "af0389a8e659949712144ef29d2d1191fd6b1d5ae4b10f24acff1e9d2fdbd738",
+      "observations": [
+        {
+          "seed": 111,
+          "status": "passed",
+          "errors": [],
+          "executionId": "a7c2311d-def2-413f-a974-5d0d728634f4:1:0"
+        },
+        {
+          "seed": 112,
+          "status": "passed",
+          "errors": [],
+          "executionId": "175e06c3-d6e2-49c9-8e2c-b969ae171059:1:1"
+        },
+        {
+          "seed": 113,
+          "status": "passed",
+          "errors": [],
+          "executionId": "90a60db9-0e67-47a9-9b81-97b0a03d7e88:1:0"
+        },
+        {
+          "seed": 114,
+          "status": "passed",
+          "errors": [],
+          "executionId": "eb970bf1-2647-410c-afc4-fb459869e014:2:1"
+        },
+        {
+          "seed": 115,
+          "status": "passed",
+          "errors": [],
+          "executionId": "a88d4b12-7120-4d22-83ea-df2a343d3f5d:2:0"
+        }
+      ],
+      "ambiguity": null,
+      "classification": "consistentlyPassing"
+    },
+    {
+      "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/04-test-order.test.js\",[\"test-level order dependency\"],\"prepare name\",null]",
+      "group": "[\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/04-test-order.test.js\",[\"test-level order dependency\"],\"prepare name\"]",
+      "file": "tests/04-test-order.test.js",
+      "name": "test-level order dependency prepare name",
+      "revision": "191de60fb260501312e23a8484b233bdf39e788129b5384496aace17a9fdbce5",
+      "observations": [
+        {
+          "seed": 111,
+          "status": "passed",
+          "errors": [],
+          "executionId": "a7c2311d-def2-413f-a974-5d0d728634f4:2:0"
+        },
+        {
+          "seed": 112,
+          "status": "passed",
+          "errors": [],
+          "executionId": "175e06c3-d6e2-49c9-8e2c-b969ae171059:3:1"
+        },
+        {
+          "seed": 113,
+          "status": "passed",
+          "errors": [],
+          "executionId": "90a60db9-0e67-47a9-9b81-97b0a03d7e88:2:0"
+        },
+        {
+          "seed": 114,
+          "status": "passed",
+          "errors": [],
+          "executionId": "eb970bf1-2647-410c-afc4-fb459869e014:1:1"
+        },
+        {
+          "seed": 115,
+          "status": "passed",
+          "errors": [],
+          "executionId": "a88d4b12-7120-4d22-83ea-df2a343d3f5d:1:0"
+        }
+      ],
+      "ambiguity": null,
+      "classification": "consistentlyPassing"
+    },
+    {
+      "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/04-test-order.test.js\",[\"test-level order dependency\"],\"use name (expects alpha)\",null]",
+      "group": "[\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/04-test-order.test.js\",[\"test-level order dependency\"],\"use name (expects alpha)\"]",
+      "file": "tests/04-test-order.test.js",
+      "name": "test-level order dependency use name (expects alpha)",
+      "revision": "191de60fb260501312e23a8484b233bdf39e788129b5384496aace17a9fdbce5",
+      "observations": [
+        {
+          "seed": 111,
+          "status": "passed",
+          "errors": [],
+          "executionId": "a7c2311d-def2-413f-a974-5d0d728634f4:2:1"
+        },
+        {
+          "seed": 112,
+          "status": "failed",
+          "errors": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"alpha\"\nReceived: null\n    at Object.toBe (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/04-test-order.test.js:10:26)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:316:40)\n    at _runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:252:3)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:126:9)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+          ],
+          "executionId": "175e06c3-d6e2-49c9-8e2c-b969ae171059:3:0"
+        },
+        {
+          "seed": 113,
+          "status": "passed",
+          "errors": [],
+          "executionId": "90a60db9-0e67-47a9-9b81-97b0a03d7e88:2:1"
+        },
+        {
+          "seed": 114,
+          "status": "failed",
+          "errors": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"alpha\"\nReceived: null\n    at Object.toBe (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/04-test-order.test.js:10:26)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:316:40)\n    at _runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:252:3)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:126:9)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+          ],
+          "executionId": "eb970bf1-2647-410c-afc4-fb459869e014:1:0"
+        },
+        {
+          "seed": 115,
+          "status": "passed",
+          "errors": [],
+          "executionId": "a88d4b12-7120-4d22-83ea-df2a343d3f5d:1:1"
+        }
+      ],
+      "ambiguity": null,
+      "classification": "flaky"
+    }
+  ],
+  "ambiguities": [],
+  "runs": [
+    {
+      "seed": 111,
+      "executionId": "a7c2311d-def2-413f-a974-5d0d728634f4",
+      "startedAt": "2026-12-22T22:45:17.444Z",
+      "finishedAt": "2026-12-22T22:45:18.057Z",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "FAIL tests/02-consumeState.test.js\n  ● suite B (consumes flag) › expects flag to be true (order-dependent)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      4 |   test(\"expects flag to be true (order-dependent)\", () => {\n      5 |     // This will fail if this file runs before 01-setupState.test.js in the same process.\n    > 6 |     expect(S.get().flag).toBe(true);\n        |                          ^\n      7 |   });\n      8 | });\n      9 |\n\n      at Object.toBe (tests/02-consumeState.test.js:6:26)\n\nPASS tests/03-describe-order.test.js\nPASS tests/04-test-order.test.js\nPASS tests/01-setupState.test.js\n\nSeed:        111\nTest Suites: 1 failed, 3 passed, 4 total\nTests:       1 failed, 5 passed, 6 total\nSnapshots:   0 total\nTime:        0.207 s, estimated 1 s\nRan all test suites.\nTest results written to: ../../../../../var/folders/f3/qfl7mfz15672345h9r4y2qyr0000gn/T/flakeops-jest-52oH7T/jest.json\n",
+      "suites": [
+        {
+          "file": "tests/02-consumeState.test.js",
+          "revision": "7ba62b75b15f7e11d03f72f4d8943f6ebce66e16716c3842b7094834e5b24bc2",
+          "status": "failed",
+          "errorLog": "  ● suite B (consumes flag) › expects flag to be true (order-dependent)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      4 |   test(\"expects flag to be true (order-dependent)\", () => {\n      5 |     // This will fail if this file runs before 01-setupState.test.js in the same process.\n    > 6 |     expect(S.get().flag).toBe(true);\n        |                          ^\n      7 |   });\n      8 | });\n      9 |\n\n      at Object.toBe (tests/02-consumeState.test.js:6:26)\n",
+          "testCount": 1
+        },
+        {
+          "file": "tests/03-describe-order.test.js",
+          "revision": "af0389a8e659949712144ef29d2d1191fd6b1d5ae4b10f24acff1e9d2fdbd738",
+          "status": "passed",
+          "errorLog": null,
+          "testCount": 2
+        },
+        {
+          "file": "tests/04-test-order.test.js",
+          "revision": "191de60fb260501312e23a8484b233bdf39e788129b5384496aace17a9fdbce5",
+          "status": "passed",
+          "errorLog": null,
+          "testCount": 2
+        },
+        {
+          "file": "tests/01-setupState.test.js",
+          "revision": "d725277830eef3d36a3957bec9182a8abfc844f11975082d865264c46b8c3a89",
+          "status": "passed",
+          "errorLog": null,
+          "testCount": 1
+        }
+      ]
+    },
+    {
+      "seed": 112,
+      "executionId": "175e06c3-d6e2-49c9-8e2c-b969ae171059",
+      "startedAt": "2026-12-22T22:45:18.064Z",
+      "finishedAt": "2026-12-22T22:45:18.511Z",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "FAIL tests/02-consumeState.test.js\n  ● suite B (consumes flag) › expects flag to be true (order-dependent)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      4 |   test(\"expects flag to be true (order-dependent)\", () => {\n      5 |     // This will fail if this file runs before 01-setupState.test.js in the same process.\n    > 6 |     expect(S.get().flag).toBe(true);\n        |                          ^\n      7 |   });\n      8 | });\n      9 |\n\n      at Object.toBe (tests/02-consumeState.test.js:6:26)\n\nFAIL tests/03-describe-order.test.js\n  ● dependent (requires counter === 1) › counter observed as 1\n\n    counter is not 1; actual: 0\n\n      22 |     if (S.get().counter !== 1) {\n      23 |       // Make it visible when it fails due to reordering\n    > 24 |       throw new Error(\"counter is not 1; actual: \" + S.get().counter);\n         |             ^\n      25 |     }\n      26 |   });\n      27 |\n\n      at Object.<anonymous> (tests/03-describe-order.test.js:24:13)\n\nPASS tests/01-setupState.test.js\nFAIL tests/04-test-order.test.js\n  ● test-level order dependency › use name (expects alpha)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: \"alpha\"\n    Received: null\n\n       8 |\n       9 |   test(\"use name (expects alpha)\", () => {\n    > 10 |     expect(S.get().name).toBe(\"alpha\"); // will fail if executed before 'prepare name'\n         |                          ^\n      11 |   });\n      12 | });\n      13 |\n\n      at Object.toBe (tests/04-test-order.test.js:10:26)\n\nSeed:        112\nTest Suites: 3 failed, 1 passed, 4 total\nTests:       3 failed, 3 passed, 6 total\nSnapshots:   0 total\nTime:        0.168 s, estimated 1 s\nRan all test suites.\nTest results written to: ../../../../../var/folders/f3/qfl7mfz15672345h9r4y2qyr0000gn/T/flakeops-jest-f4RcWL/jest.json\n",
+      "suites": [
+        {
+          "file": "tests/02-consumeState.test.js",
+          "revision": "7ba62b75b15f7e11d03f72f4d8943f6ebce66e16716c3842b7094834e5b24bc2",
+          "status": "failed",
+          "errorLog": "  ● suite B (consumes flag) › expects flag to be true (order-dependent)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      4 |   test(\"expects flag to be true (order-dependent)\", () => {\n      5 |     // This will fail if this file runs before 01-setupState.test.js in the same process.\n    > 6 |     expect(S.get().flag).toBe(true);\n        |                          ^\n      7 |   });\n      8 | });\n      9 |\n\n      at Object.toBe (tests/02-consumeState.test.js:6:26)\n",
+          "testCount": 1
+        },
+        {
+          "file": "tests/03-describe-order.test.js",
+          "revision": "af0389a8e659949712144ef29d2d1191fd6b1d5ae4b10f24acff1e9d2fdbd738",
+          "status": "failed",
+          "errorLog": "  ● dependent (requires counter === 1) › counter observed as 1\n\n    counter is not 1; actual: 0\n\n      22 |     if (S.get().counter !== 1) {\n      23 |       // Make it visible when it fails due to reordering\n    > 24 |       throw new Error(\"counter is not 1; actual: \" + S.get().counter);\n         |             ^\n      25 |     }\n      26 |   });\n      27 |\n\n      at Object.<anonymous> (tests/03-describe-order.test.js:24:13)\n",
+          "testCount": 2
+        },
+        {
+          "file": "tests/01-setupState.test.js",
+          "revision": "d725277830eef3d36a3957bec9182a8abfc844f11975082d865264c46b8c3a89",
+          "status": "passed",
+          "errorLog": null,
+          "testCount": 1
+        },
+        {
+          "file": "tests/04-test-order.test.js",
+          "revision": "191de60fb260501312e23a8484b233bdf39e788129b5384496aace17a9fdbce5",
+          "status": "failed",
+          "errorLog": "  ● test-level order dependency › use name (expects alpha)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: \"alpha\"\n    Received: null\n\n       8 |\n       9 |   test(\"use name (expects alpha)\", () => {\n    > 10 |     expect(S.get().name).toBe(\"alpha\"); // will fail if executed before 'prepare name'\n         |                          ^\n      11 |   });\n      12 | });\n      13 |\n\n      at Object.toBe (tests/04-test-order.test.js:10:26)\n",
+          "testCount": 2
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "executionId": "90a60db9-0e67-47a9-9b81-97b0a03d7e88",
+      "startedAt": "2026-12-22T22:45:18.517Z",
+      "finishedAt": "2026-12-22T22:45:18.968Z",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "FAIL tests/02-consumeState.test.js\n  ● suite B (consumes flag) › expects flag to be true (order-dependent)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      4 |   test(\"expects flag to be true (order-dependent)\", () => {\n      5 |     // This will fail if this file runs before 01-setupState.test.js in the same process.\n    > 6 |     expect(S.get().flag).toBe(true);\n        |                          ^\n      7 |   });\n      8 | });\n      9 |\n\n      at Object.toBe (tests/02-consumeState.test.js:6:26)\n\nPASS tests/03-describe-order.test.js\nPASS tests/04-test-order.test.js\nPASS tests/01-setupState.test.js\n\nSeed:        113\nTest Suites: 1 failed, 3 passed, 4 total\nTests:       1 failed, 5 passed, 6 total\nSnapshots:   0 total\nTime:        0.167 s, estimated 1 s\nRan all test suites.\nTest results written to: ../../../../../var/folders/f3/qfl7mfz15672345h9r4y2qyr0000gn/T/flakeops-jest-Ha5Uag/jest.json\n",
+      "suites": [
+        {
+          "file": "tests/02-consumeState.test.js",
+          "revision": "7ba62b75b15f7e11d03f72f4d8943f6ebce66e16716c3842b7094834e5b24bc2",
+          "status": "failed",
+          "errorLog": "  ● suite B (consumes flag) › expects flag to be true (order-dependent)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      4 |   test(\"expects flag to be true (order-dependent)\", () => {\n      5 |     // This will fail if this file runs before 01-setupState.test.js in the same process.\n    > 6 |     expect(S.get().flag).toBe(true);\n        |                          ^\n      7 |   });\n      8 | });\n      9 |\n\n      at Object.toBe (tests/02-consumeState.test.js:6:26)\n",
+          "testCount": 1
+        },
+        {
+          "file": "tests/03-describe-order.test.js",
+          "revision": "af0389a8e659949712144ef29d2d1191fd6b1d5ae4b10f24acff1e9d2fdbd738",
+          "status": "passed",
+          "errorLog": null,
+          "testCount": 2
+        },
+        {
+          "file": "tests/04-test-order.test.js",
+          "revision": "191de60fb260501312e23a8484b233bdf39e788129b5384496aace17a9fdbce5",
+          "status": "passed",
+          "errorLog": null,
+          "testCount": 2
+        },
+        {
+          "file": "tests/01-setupState.test.js",
+          "revision": "d725277830eef3d36a3957bec9182a8abfc844f11975082d865264c46b8c3a89",
+          "status": "passed",
+          "errorLog": null,
+          "testCount": 1
+        }
+      ]
+    },
+    {
+      "seed": 114,
+      "executionId": "eb970bf1-2647-410c-afc4-fb459869e014",
+      "startedAt": "2026-12-22T22:45:18.976Z",
+      "finishedAt": "2026-12-22T22:45:19.425Z",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "FAIL tests/02-consumeState.test.js\n  ● suite B (consumes flag) › expects flag to be true (order-dependent)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      4 |   test(\"expects flag to be true (order-dependent)\", () => {\n      5 |     // This will fail if this file runs before 01-setupState.test.js in the same process.\n    > 6 |     expect(S.get().flag).toBe(true);\n        |                          ^\n      7 |   });\n      8 | });\n      9 |\n\n      at Object.toBe (tests/02-consumeState.test.js:6:26)\n\nFAIL tests/04-test-order.test.js\n  ● test-level order dependency › use name (expects alpha)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: \"alpha\"\n    Received: null\n\n       8 |\n       9 |   test(\"use name (expects alpha)\", () => {\n    > 10 |     expect(S.get().name).toBe(\"alpha\"); // will fail if executed before 'prepare name'\n         |                          ^\n      11 |   });\n      12 | });\n      13 |\n\n      at Object.toBe (tests/04-test-order.test.js:10:26)\n\nFAIL tests/03-describe-order.test.js\n  ● dependent (requires counter === 1) › counter observed as 1\n\n    counter is not 1; actual: 0\n\n      22 |     if (S.get().counter !== 1) {\n      23 |       // Make it visible when it fails due to reordering\n    > 24 |       throw new Error(\"counter is not 1; actual: \" + S.get().counter);\n         |             ^\n      25 |     }\n      26 |   });\n      27 |\n\n      at Object.<anonymous> (tests/03-describe-order.test.js:24:13)\n\nPASS tests/01-setupState.test.js\n\nSeed:        114\nTest Suites: 3 failed, 1 passed, 4 total\nTests:       3 failed, 3 passed, 6 total\nSnapshots:   0 total\nTime:        0.169 s, estimated 1 s\nRan all test suites.\nTest results written to: ../../../../../var/folders/f3/qfl7mfz15672345h9r4y2qyr0000gn/T/flakeops-jest-U564Hl/jest.json\n",
+      "suites": [
+        {
+          "file": "tests/02-consumeState.test.js",
+          "revision": "7ba62b75b15f7e11d03f72f4d8943f6ebce66e16716c3842b7094834e5b24bc2",
+          "status": "failed",
+          "errorLog": "  ● suite B (consumes flag) › expects flag to be true (order-dependent)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      4 |   test(\"expects flag to be true (order-dependent)\", () => {\n      5 |     // This will fail if this file runs before 01-setupState.test.js in the same process.\n    > 6 |     expect(S.get().flag).toBe(true);\n        |                          ^\n      7 |   });\n      8 | });\n      9 |\n\n      at Object.toBe (tests/02-consumeState.test.js:6:26)\n",
+          "testCount": 1
+        },
+        {
+          "file": "tests/04-test-order.test.js",
+          "revision": "191de60fb260501312e23a8484b233bdf39e788129b5384496aace17a9fdbce5",
+          "status": "failed",
+          "errorLog": "  ● test-level order dependency › use name (expects alpha)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: \"alpha\"\n    Received: null\n\n       8 |\n       9 |   test(\"use name (expects alpha)\", () => {\n    > 10 |     expect(S.get().name).toBe(\"alpha\"); // will fail if executed before 'prepare name'\n         |                          ^\n      11 |   });\n      12 | });\n      13 |\n\n      at Object.toBe (tests/04-test-order.test.js:10:26)\n",
+          "testCount": 2
+        },
+        {
+          "file": "tests/03-describe-order.test.js",
+          "revision": "af0389a8e659949712144ef29d2d1191fd6b1d5ae4b10f24acff1e9d2fdbd738",
+          "status": "failed",
+          "errorLog": "  ● dependent (requires counter === 1) › counter observed as 1\n\n    counter is not 1; actual: 0\n\n      22 |     if (S.get().counter !== 1) {\n      23 |       // Make it visible when it fails due to reordering\n    > 24 |       throw new Error(\"counter is not 1; actual: \" + S.get().counter);\n         |             ^\n      25 |     }\n      26 |   });\n      27 |\n\n      at Object.<anonymous> (tests/03-describe-order.test.js:24:13)\n",
+          "testCount": 2
+        },
+        {
+          "file": "tests/01-setupState.test.js",
+          "revision": "d725277830eef3d36a3957bec9182a8abfc844f11975082d865264c46b8c3a89",
+          "status": "passed",
+          "errorLog": null,
+          "testCount": 1
+        }
+      ]
+    },
+    {
+      "seed": 115,
+      "executionId": "a88d4b12-7120-4d22-83ea-df2a343d3f5d",
+      "startedAt": "2026-12-22T22:45:19.432Z",
+      "finishedAt": "2026-12-22T22:45:19.877Z",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "FAIL tests/02-consumeState.test.js\n  ● suite B (consumes flag) › expects flag to be true (order-dependent)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      4 |   test(\"expects flag to be true (order-dependent)\", () => {\n      5 |     // This will fail if this file runs before 01-setupState.test.js in the same process.\n    > 6 |     expect(S.get().flag).toBe(true);\n        |                          ^\n      7 |   });\n      8 | });\n      9 |\n\n      at Object.toBe (tests/02-consumeState.test.js:6:26)\n\nPASS tests/04-test-order.test.js\nPASS tests/03-describe-order.test.js\nPASS tests/01-setupState.test.js\n\nSeed:        115\nTest Suites: 1 failed, 3 passed, 4 total\nTests:       1 failed, 5 passed, 6 total\nSnapshots:   0 total\nTime:        0.167 s, estimated 1 s\nRan all test suites.\nTest results written to: ../../../../../var/folders/f3/qfl7mfz15672345h9r4y2qyr0000gn/T/flakeops-jest-2c1VRQ/jest.json\n",
+      "suites": [
+        {
+          "file": "tests/02-consumeState.test.js",
+          "revision": "7ba62b75b15f7e11d03f72f4d8943f6ebce66e16716c3842b7094834e5b24bc2",
+          "status": "failed",
+          "errorLog": "  ● suite B (consumes flag) › expects flag to be true (order-dependent)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      4 |   test(\"expects flag to be true (order-dependent)\", () => {\n      5 |     // This will fail if this file runs before 01-setupState.test.js in the same process.\n    > 6 |     expect(S.get().flag).toBe(true);\n        |                          ^\n      7 |   });\n      8 | });\n      9 |\n\n      at Object.toBe (tests/02-consumeState.test.js:6:26)\n",
+          "testCount": 1
+        },
+        {
+          "file": "tests/04-test-order.test.js",
+          "revision": "191de60fb260501312e23a8484b233bdf39e788129b5384496aace17a9fdbce5",
+          "status": "passed",
+          "errorLog": null,
+          "testCount": 2
+        },
+        {
+          "file": "tests/03-describe-order.test.js",
+          "revision": "af0389a8e659949712144ef29d2d1191fd6b1d5ae4b10f24acff1e9d2fdbd738",
+          "status": "passed",
+          "errorLog": null,
+          "testCount": 2
+        },
+        {
+          "file": "tests/01-setupState.test.js",
+          "revision": "d725277830eef3d36a3957bec9182a8abfc844f11975082d865264c46b8c3a89",
+          "status": "passed",
+          "errorLog": null,
+          "testCount": 1
+        }
+      ]
+    }
+  ]
+}

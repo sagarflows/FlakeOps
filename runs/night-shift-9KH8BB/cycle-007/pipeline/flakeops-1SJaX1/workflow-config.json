@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "project": "/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample",
+  "seeds": "31,32,33,34,35",
+  "cached": false,
+  "investigatorProvider": "openai-compatible",
+  "investigatorModel": "openai/gpt-oss-120b",
+  "investigatorBaseUrl": "https://api.groq.com/openai/v1"
+}

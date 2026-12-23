@@ -1,0 +1,3695 @@
+{
+  "checkpoint": {
+    "id": "workflow_checkpoint_66373734-7cf3-4a40-bb03-28993bd5ef53",
+    "phase": "finished",
+    "superstep": 27,
+    "createdAt": "2026-12-22T23:30:38.294Z",
+    "completedNodeIds": [
+      "input",
+      "cycle_1",
+      "cycle_2",
+      "cycle_3",
+      "cycle_4",
+      "cycle_5",
+      "cycle_6",
+      "cycle_7",
+      "cycle_8",
+      "cycle_9",
+      "cycle_10",
+      "cycle_11",
+      "cycle_12",
+      "cycle_13",
+      "cycle_14",
+      "cycle_15",
+      "cycle_16",
+      "cycle_17",
+      "cycle_18",
+      "cycle_19",
+      "cycle_20",
+      "cycle_21",
+      "cycle_22",
+      "cycle_23",
+      "cycle_24",
+      "cycle_25",
+      "cycle_26",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "cycle_1",
+      "cycle_2",
+      "cycle_3",
+      "cycle_4",
+      "cycle_5",
+      "cycle_6",
+      "cycle_7",
+      "cycle_8",
+      "cycle_9",
+      "cycle_10",
+      "cycle_11",
+      "cycle_12",
+      "cycle_13",
+      "cycle_14",
+      "cycle_15",
+      "cycle_16",
+      "cycle_17",
+      "cycle_18",
+      "cycle_19",
+      "cycle_20",
+      "cycle_21",
+      "cycle_22",
+      "cycle_23",
+      "cycle_24",
+      "cycle_25",
+      "cycle_26",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-cycle-1",
+      "cycle-1-cycle-2",
+      "cycle-2-cycle-3",
+      "cycle-3-cycle-4",
+      "cycle-4-cycle-5",
+      "cycle-5-cycle-6",
+      "cycle-6-cycle-7",
+      "cycle-7-cycle-8",
+      "cycle-8-cycle-9",
+      "cycle-9-cycle-10",
+      "cycle-10-cycle-11",
+      "cycle-11-cycle-12",
+      "cycle-12-cycle-13",
+      "cycle-13-cycle-14",
+      "cycle-14-cycle-15",
+      "cycle-15-cycle-16",
+      "cycle-16-cycle-17",
+      "cycle-17-cycle-18",
+      "cycle-18-cycle-19",
+      "cycle-19-cycle-20",
+      "cycle-20-cycle-21",
+      "cycle-21-cycle-22",
+      "cycle-22-cycle-23",
+      "cycle-23-cycle-24",
+      "cycle-24-cycle-25",
+      "cycle-25-cycle-26",
+      "cycle-26-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {},
+      "nodes": {
+        "input": {},
+        "cycle_1": {
+          "id": "tool_call_725ce972-8969-4b5f-9070-ef9edecba75e",
+          "name": "run_cycle_1",
+          "ok": true,
+          "content": {
+            "cycle": 1,
+            "status": "completed",
+            "seeds": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "completedAt": "2026-12-22T17:13:21.614Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-001/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "completed",
+            "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+          },
+          "metadata": {
+            "durationMs": 10939,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_2": {
+          "id": "tool_call_ce00ef7f-72fd-49f6-9140-ffe86617bbe6",
+          "name": "run_cycle_2",
+          "ok": true,
+          "content": {
+            "cycle": 2,
+            "status": "completed",
+            "seeds": [
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "completedAt": "2026-12-22T17:28:34.516Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-002/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 905889,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_3": {
+          "id": "tool_call_a85a6e50-bfa0-4733-8f2d-0abba3f015c7",
+          "name": "run_cycle_3",
+          "ok": true,
+          "content": {
+            "cycle": 3,
+            "status": "completed",
+            "seeds": [
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "completedAt": "2026-12-22T17:43:38.597Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-003/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 904003,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_4": {
+          "id": "tool_call_008e753f-224f-481c-90f2-b066232a89be",
+          "name": "run_cycle_4",
+          "ok": true,
+          "content": {
+            "cycle": 4,
+            "status": "completed",
+            "seeds": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "completedAt": "2026-12-22T17:58:42.695Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-004/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 904033,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_5": {
+          "id": "tool_call_4db5db95-a1f1-4250-82d8-d3040adeb46f",
+          "name": "run_cycle_5",
+          "ok": true,
+          "content": {
+            "cycle": 5,
+            "status": "completed",
+            "seeds": [
+              21,
+              22,
+              23,
+              24,
+              25
+            ],
+            "completedAt": "2026-12-22T18:13:46.892Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-005/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 904202,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_6": {
+          "id": "tool_call_1d182cfd-f531-4979-803a-d8db0a0965f1",
+          "name": "run_cycle_6",
+          "ok": true,
+          "content": {
+            "cycle": 6,
+            "status": "completed",
+            "seeds": [
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "completedAt": "2026-12-22T18:28:50.951Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-006/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 903997,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_7": {
+          "id": "tool_call_6e6c72df-6f6b-41ef-9970-5c286c389ecb",
+          "name": "run_cycle_7",
+          "ok": true,
+          "content": {
+            "cycle": 7,
+            "status": "completed",
+            "seeds": [
+              31,
+              32,
+              33,
+              34,
+              35
+            ],
+            "completedAt": "2026-12-22T18:43:54.929Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-007/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "completed",
+            "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+          },
+          "metadata": {
+            "durationMs": 910598,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_8": {
+          "id": "tool_call_265175fb-2d01-4727-b8e8-bd2afa9d27ef",
+          "name": "run_cycle_8",
+          "ok": true,
+          "content": {
+            "cycle": 8,
+            "status": "completed",
+            "seeds": [
+              36,
+              37,
+              38,
+              39,
+              40
+            ],
+            "completedAt": "2026-12-22T18:59:07.279Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-008/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 905666,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_9": {
+          "id": "tool_call_0858da95-4862-4c0b-816f-bed381972bd1",
+          "name": "run_cycle_9",
+          "ok": true,
+          "content": {
+            "cycle": 9,
+            "status": "completed",
+            "seeds": [
+              41,
+              42,
+              43,
+              44,
+              45
+            ],
+            "completedAt": "2026-12-22T19:14:11.359Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-009/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 904017,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_10": {
+          "id": "tool_call_1f16601a-f75c-4e80-afd5-2ec81aa81df4",
+          "name": "run_cycle_10",
+          "ok": true,
+          "content": {
+            "cycle": 10,
+            "status": "completed",
+            "seeds": [
+              46,
+              47,
+              48,
+              49,
+              50
+            ],
+            "completedAt": "2026-12-22T19:29:15.354Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-010/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 903948,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_11": {
+          "id": "tool_call_8780db35-a616-4f1b-b1c3-4cf29877536f",
+          "name": "run_cycle_11",
+          "ok": true,
+          "content": {
+            "cycle": 11,
+            "status": "completed",
+            "seeds": [
+              51,
+              52,
+              53,
+              54,
+              55
+            ],
+            "completedAt": "2026-12-22T19:44:19.323Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-011/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 903955,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_12": {
+          "id": "tool_call_40ecd3d3-a573-4321-b225-488b6f908d05",
+          "name": "run_cycle_12",
+          "ok": true,
+          "content": {
+            "cycle": 12,
+            "status": "completed",
+            "seeds": [
+              56,
+              57,
+              58,
+              59,
+              60
+            ],
+            "completedAt": "2026-12-22T19:59:23.300Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-012/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 903918,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_13": {
+          "id": "tool_call_b25827b3-2321-4f3b-95f6-df86e65fefaf",
+          "name": "run_cycle_13",
+          "ok": true,
+          "content": {
+            "cycle": 13,
+            "status": "completed",
+            "seeds": [
+              61,
+              62,
+              63,
+              64,
+              65
+            ],
+            "completedAt": "2026-12-22T20:14:27.282Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-013/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "completed",
+            "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+          },
+          "metadata": {
+            "durationMs": 910563,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_14": {
+          "id": "tool_call_ca4e6e05-7d54-437d-8d35-514ef26aa3e1",
+          "name": "run_cycle_14",
+          "ok": true,
+          "content": {
+            "cycle": 14,
+            "status": "completed",
+            "seeds": [
+              66,
+              67,
+              68,
+              69,
+              70
+            ],
+            "completedAt": "2026-12-22T20:29:37.904Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-014/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 904002,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_15": {
+          "id": "tool_call_3904f68e-78b9-4eb3-afaf-b3c9b3e4ff07",
+          "name": "run_cycle_15",
+          "ok": true,
+          "content": {
+            "cycle": 15,
+            "status": "completed",
+            "seeds": [
+              71,
+              72,
+              73,
+              74,
+              75
+            ],
+            "completedAt": "2026-12-22T20:44:41.844Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-015/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 903915,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_16": {
+          "id": "tool_call_206d9c51-8135-4b3f-ac8f-5bc92d70f02c",
+          "name": "run_cycle_16",
+          "ok": true,
+          "content": {
+            "cycle": 16,
+            "status": "completed",
+            "seeds": [
+              76,
+              77,
+              78,
+              79,
+              80
+            ],
+            "completedAt": "2026-12-22T20:59:45.833Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-016/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 903968,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_17": {
+          "id": "tool_call_9b8382a9-c63d-4046-a17a-757d9f02e575",
+          "name": "run_cycle_17",
+          "ok": true,
+          "content": {
+            "cycle": 17,
+            "status": "completed",
+            "seeds": [
+              81,
+              82,
+              83,
+              84,
+              85
+            ],
+            "completedAt": "2026-12-22T21:14:49.834Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-017/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 903967,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_18": {
+          "id": "tool_call_67c1a7e2-93d9-4542-a932-8e769e4ad834",
+          "name": "run_cycle_18",
+          "ok": true,
+          "content": {
+            "cycle": 18,
+            "status": "completed",
+            "seeds": [
+              86,
+              87,
+              88,
+              89,
+              90
+            ],
+            "completedAt": "2026-12-22T21:29:53.785Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-018/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 903926,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_19": {
+          "id": "tool_call_77760ce9-49f5-4ec3-9b42-b672b8142a3b",
+          "name": "run_cycle_19",
+          "ok": true,
+          "content": {
+            "cycle": 19,
+            "status": "completed",
+            "seeds": [
+              91,
+              92,
+              93,
+              94,
+              95
+            ],
+            "completedAt": "2026-12-22T21:44:57.720Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "completed",
+            "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+          },
+          "metadata": {
+            "durationMs": 910418,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_20": {
+          "id": "tool_call_2d8a370d-b60e-46fd-ac94-94157f0af563",
+          "name": "run_cycle_20",
+          "ok": true,
+          "content": {
+            "cycle": 20,
+            "status": "completed",
+            "seeds": [
+              96,
+              97,
+              98,
+              99,
+              100
+            ],
+            "completedAt": "2026-12-22T22:00:08.149Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-020/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 903912,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_21": {
+          "id": "tool_call_3de4ad4f-0a11-46eb-bb84-64e44ed43e64",
+          "name": "run_cycle_21",
+          "ok": true,
+          "content": {
+            "cycle": 21,
+            "status": "completed",
+            "seeds": [
+              101,
+              102,
+              103,
+              104,
+              105
+            ],
+            "completedAt": "2026-12-22T22:15:12.073Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-021/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 903900,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_22": {
+          "id": "tool_call_7ed8fdf6-9402-4910-a311-f578339a9b00",
+          "name": "run_cycle_22",
+          "ok": true,
+          "content": {
+            "cycle": 22,
+            "status": "completed",
+            "seeds": [
+              106,
+              107,
+              108,
+              109,
+              110
+            ],
+            "completedAt": "2026-12-22T22:30:15.975Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-022/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 903872,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_23": {
+          "id": "tool_call_5a09acb8-a955-48fd-943a-7b5e0ec80872",
+          "name": "run_cycle_23",
+          "ok": true,
+          "content": {
+            "cycle": 23,
+            "status": "completed",
+            "seeds": [
+              111,
+              112,
+              113,
+              114,
+              115
+            ],
+            "completedAt": "2026-12-22T22:45:19.912Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-023/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 903914,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_24": {
+          "id": "tool_call_0acd1002-ba88-46cd-a4b7-14917c087f03",
+          "name": "run_cycle_24",
+          "ok": true,
+          "content": {
+            "cycle": 24,
+            "status": "completed",
+            "seeds": [
+              116,
+              117,
+              118,
+              119,
+              120
+            ],
+            "completedAt": "2026-12-22T23:00:23.828Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-024/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 903894,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_25": {
+          "id": "tool_call_cbd907be-ab87-4b96-bfa2-f7e52efde1d0",
+          "name": "run_cycle_25",
+          "ok": true,
+          "content": {
+            "cycle": 25,
+            "status": "completed",
+            "seeds": [
+              121,
+              122,
+              123,
+              124,
+              125
+            ],
+            "completedAt": "2026-12-22T23:15:27.696Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-025/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "completed",
+            "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+          },
+          "metadata": {
+            "durationMs": 910458,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "cycle_26": {
+          "id": "tool_call_375dc279-44b3-4f24-91b9-b68b84336749",
+          "name": "run_cycle_26",
+          "ok": true,
+          "content": {
+            "cycle": 26,
+            "status": "completed",
+            "seeds": [
+              126,
+              127,
+              128,
+              129,
+              130
+            ],
+            "completedAt": "2026-12-22T23:30:38.253Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-026/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "metadata": {
+            "durationMs": 903929,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "final": {
+          "cycle": 26,
+          "status": "completed",
+          "seeds": [
+            126,
+            127,
+            128,
+            129,
+            130
+          ],
+          "completedAt": "2026-12-22T23:30:38.253Z",
+          "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-026/detector/detection-report.json",
+          "summary": {
+            "flaky": 2,
+            "consistentlyFailing": 1,
+            "consistentlyPassing": 3,
+            "insufficientEvidence": 0
+          },
+          "aiStatus": "skipped",
+          "aiNote": null
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T17:13:17.651Z",
+          "endedAt": "2026-12-22T17:13:17.653Z",
+          "input": {},
+          "output": {}
+        },
+        {
+          "nodeId": "cycle_1",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T17:13:17.659Z",
+          "endedAt": "2026-12-22T17:13:28.617Z",
+          "input": {},
+          "output": {
+            "id": "tool_call_725ce972-8969-4b5f-9070-ef9edecba75e",
+            "name": "run_cycle_1",
+            "ok": true,
+            "content": {
+              "cycle": 1,
+              "status": "completed",
+              "seeds": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "completedAt": "2026-12-22T17:13:21.614Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-001/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "completed",
+              "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+            },
+            "metadata": {
+              "durationMs": 10939,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_725ce972-8969-4b5f-9070-ef9edecba75e",
+            "name": "run_cycle_1",
+            "ok": true,
+            "content": {
+              "cycle": 1,
+              "status": "completed",
+              "seeds": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "completedAt": "2026-12-22T17:13:21.614Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-001/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "completed",
+              "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+            },
+            "metadata": {
+              "durationMs": 10939,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_2",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-22T17:13:28.623Z",
+          "endedAt": "2026-12-22T17:28:34.572Z",
+          "input": {
+            "id": "tool_call_725ce972-8969-4b5f-9070-ef9edecba75e",
+            "name": "run_cycle_1",
+            "ok": true,
+            "content": {
+              "cycle": 1,
+              "status": "completed",
+              "seeds": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "completedAt": "2026-12-22T17:13:21.614Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-001/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "completed",
+              "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+            },
+            "metadata": {
+              "durationMs": 10939,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_ce00ef7f-72fd-49f6-9140-ffe86617bbe6",
+            "name": "run_cycle_2",
+            "ok": true,
+            "content": {
+              "cycle": 2,
+              "status": "completed",
+              "seeds": [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "completedAt": "2026-12-22T17:28:34.516Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-002/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 905889,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_ce00ef7f-72fd-49f6-9140-ffe86617bbe6",
+            "name": "run_cycle_2",
+            "ok": true,
+            "content": {
+              "cycle": 2,
+              "status": "completed",
+              "seeds": [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "completedAt": "2026-12-22T17:28:34.516Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-002/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 905889,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_3",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-22T17:28:34.586Z",
+          "endedAt": "2026-12-22T17:43:38.644Z",
+          "input": {
+            "id": "tool_call_ce00ef7f-72fd-49f6-9140-ffe86617bbe6",
+            "name": "run_cycle_2",
+            "ok": true,
+            "content": {
+              "cycle": 2,
+              "status": "completed",
+              "seeds": [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "completedAt": "2026-12-22T17:28:34.516Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-002/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 905889,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_a85a6e50-bfa0-4733-8f2d-0abba3f015c7",
+            "name": "run_cycle_3",
+            "ok": true,
+            "content": {
+              "cycle": 3,
+              "status": "completed",
+              "seeds": [
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "completedAt": "2026-12-22T17:43:38.597Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-003/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 904003,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_a85a6e50-bfa0-4733-8f2d-0abba3f015c7",
+            "name": "run_cycle_3",
+            "ok": true,
+            "content": {
+              "cycle": 3,
+              "status": "completed",
+              "seeds": [
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "completedAt": "2026-12-22T17:43:38.597Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-003/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 904003,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_4",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-22T17:43:38.652Z",
+          "endedAt": "2026-12-22T17:58:42.704Z",
+          "input": {
+            "id": "tool_call_a85a6e50-bfa0-4733-8f2d-0abba3f015c7",
+            "name": "run_cycle_3",
+            "ok": true,
+            "content": {
+              "cycle": 3,
+              "status": "completed",
+              "seeds": [
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "completedAt": "2026-12-22T17:43:38.597Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-003/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 904003,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_008e753f-224f-481c-90f2-b066232a89be",
+            "name": "run_cycle_4",
+            "ok": true,
+            "content": {
+              "cycle": 4,
+              "status": "completed",
+              "seeds": [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              "completedAt": "2026-12-22T17:58:42.695Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-004/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 904033,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_008e753f-224f-481c-90f2-b066232a89be",
+            "name": "run_cycle_4",
+            "ok": true,
+            "content": {
+              "cycle": 4,
+              "status": "completed",
+              "seeds": [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              "completedAt": "2026-12-22T17:58:42.695Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-004/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 904033,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_5",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-22T17:58:42.714Z",
+          "endedAt": "2026-12-22T18:13:46.935Z",
+          "input": {
+            "id": "tool_call_008e753f-224f-481c-90f2-b066232a89be",
+            "name": "run_cycle_4",
+            "ok": true,
+            "content": {
+              "cycle": 4,
+              "status": "completed",
+              "seeds": [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              "completedAt": "2026-12-22T17:58:42.695Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-004/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 904033,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_4db5db95-a1f1-4250-82d8-d3040adeb46f",
+            "name": "run_cycle_5",
+            "ok": true,
+            "content": {
+              "cycle": 5,
+              "status": "completed",
+              "seeds": [
+                21,
+                22,
+                23,
+                24,
+                25
+              ],
+              "completedAt": "2026-12-22T18:13:46.892Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-005/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 904202,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_4db5db95-a1f1-4250-82d8-d3040adeb46f",
+            "name": "run_cycle_5",
+            "ok": true,
+            "content": {
+              "cycle": 5,
+              "status": "completed",
+              "seeds": [
+                21,
+                22,
+                23,
+                24,
+                25
+              ],
+              "completedAt": "2026-12-22T18:13:46.892Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-005/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 904202,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_6",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-22T18:13:46.947Z",
+          "endedAt": "2026-12-22T18:28:50.978Z",
+          "input": {
+            "id": "tool_call_4db5db95-a1f1-4250-82d8-d3040adeb46f",
+            "name": "run_cycle_5",
+            "ok": true,
+            "content": {
+              "cycle": 5,
+              "status": "completed",
+              "seeds": [
+                21,
+                22,
+                23,
+                24,
+                25
+              ],
+              "completedAt": "2026-12-22T18:13:46.892Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-005/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 904202,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_1d182cfd-f531-4979-803a-d8db0a0965f1",
+            "name": "run_cycle_6",
+            "ok": true,
+            "content": {
+              "cycle": 6,
+              "status": "completed",
+              "seeds": [
+                26,
+                27,
+                28,
+                29,
+                30
+              ],
+              "completedAt": "2026-12-22T18:28:50.951Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-006/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903997,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_1d182cfd-f531-4979-803a-d8db0a0965f1",
+            "name": "run_cycle_6",
+            "ok": true,
+            "content": {
+              "cycle": 6,
+              "status": "completed",
+              "seeds": [
+                26,
+                27,
+                28,
+                29,
+                30
+              ],
+              "completedAt": "2026-12-22T18:28:50.951Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-006/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903997,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_7",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-22T18:28:50.985Z",
+          "endedAt": "2026-12-22T18:44:01.602Z",
+          "input": {
+            "id": "tool_call_1d182cfd-f531-4979-803a-d8db0a0965f1",
+            "name": "run_cycle_6",
+            "ok": true,
+            "content": {
+              "cycle": 6,
+              "status": "completed",
+              "seeds": [
+                26,
+                27,
+                28,
+                29,
+                30
+              ],
+              "completedAt": "2026-12-22T18:28:50.951Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-006/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903997,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_6e6c72df-6f6b-41ef-9970-5c286c389ecb",
+            "name": "run_cycle_7",
+            "ok": true,
+            "content": {
+              "cycle": 7,
+              "status": "completed",
+              "seeds": [
+                31,
+                32,
+                33,
+                34,
+                35
+              ],
+              "completedAt": "2026-12-22T18:43:54.929Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-007/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "completed",
+              "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+            },
+            "metadata": {
+              "durationMs": 910598,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_6e6c72df-6f6b-41ef-9970-5c286c389ecb",
+            "name": "run_cycle_7",
+            "ok": true,
+            "content": {
+              "cycle": 7,
+              "status": "completed",
+              "seeds": [
+                31,
+                32,
+                33,
+                34,
+                35
+              ],
+              "completedAt": "2026-12-22T18:43:54.929Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-007/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "completed",
+              "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+            },
+            "metadata": {
+              "durationMs": 910598,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_8",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-22T18:44:01.609Z",
+          "endedAt": "2026-12-22T18:59:07.322Z",
+          "input": {
+            "id": "tool_call_6e6c72df-6f6b-41ef-9970-5c286c389ecb",
+            "name": "run_cycle_7",
+            "ok": true,
+            "content": {
+              "cycle": 7,
+              "status": "completed",
+              "seeds": [
+                31,
+                32,
+                33,
+                34,
+                35
+              ],
+              "completedAt": "2026-12-22T18:43:54.929Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-007/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "completed",
+              "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+            },
+            "metadata": {
+              "durationMs": 910598,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_265175fb-2d01-4727-b8e8-bd2afa9d27ef",
+            "name": "run_cycle_8",
+            "ok": true,
+            "content": {
+              "cycle": 8,
+              "status": "completed",
+              "seeds": [
+                36,
+                37,
+                38,
+                39,
+                40
+              ],
+              "completedAt": "2026-12-22T18:59:07.279Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-008/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 905666,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_265175fb-2d01-4727-b8e8-bd2afa9d27ef",
+            "name": "run_cycle_8",
+            "ok": true,
+            "content": {
+              "cycle": 8,
+              "status": "completed",
+              "seeds": [
+                36,
+                37,
+                38,
+                39,
+                40
+              ],
+              "completedAt": "2026-12-22T18:59:07.279Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-008/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 905666,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_9",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 9,
+          "startedAt": "2026-12-22T18:59:07.334Z",
+          "endedAt": "2026-12-22T19:14:11.390Z",
+          "input": {
+            "id": "tool_call_265175fb-2d01-4727-b8e8-bd2afa9d27ef",
+            "name": "run_cycle_8",
+            "ok": true,
+            "content": {
+              "cycle": 8,
+              "status": "completed",
+              "seeds": [
+                36,
+                37,
+                38,
+                39,
+                40
+              ],
+              "completedAt": "2026-12-22T18:59:07.279Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-008/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 905666,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_0858da95-4862-4c0b-816f-bed381972bd1",
+            "name": "run_cycle_9",
+            "ok": true,
+            "content": {
+              "cycle": 9,
+              "status": "completed",
+              "seeds": [
+                41,
+                42,
+                43,
+                44,
+                45
+              ],
+              "completedAt": "2026-12-22T19:14:11.359Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-009/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 904017,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_0858da95-4862-4c0b-816f-bed381972bd1",
+            "name": "run_cycle_9",
+            "ok": true,
+            "content": {
+              "cycle": 9,
+              "status": "completed",
+              "seeds": [
+                41,
+                42,
+                43,
+                44,
+                45
+              ],
+              "completedAt": "2026-12-22T19:14:11.359Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-009/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 904017,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_10",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 10,
+          "startedAt": "2026-12-22T19:14:11.398Z",
+          "endedAt": "2026-12-22T19:29:15.365Z",
+          "input": {
+            "id": "tool_call_0858da95-4862-4c0b-816f-bed381972bd1",
+            "name": "run_cycle_9",
+            "ok": true,
+            "content": {
+              "cycle": 9,
+              "status": "completed",
+              "seeds": [
+                41,
+                42,
+                43,
+                44,
+                45
+              ],
+              "completedAt": "2026-12-22T19:14:11.359Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-009/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 904017,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_1f16601a-f75c-4e80-afd5-2ec81aa81df4",
+            "name": "run_cycle_10",
+            "ok": true,
+            "content": {
+              "cycle": 10,
+              "status": "completed",
+              "seeds": [
+                46,
+                47,
+                48,
+                49,
+                50
+              ],
+              "completedAt": "2026-12-22T19:29:15.354Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-010/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903948,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_1f16601a-f75c-4e80-afd5-2ec81aa81df4",
+            "name": "run_cycle_10",
+            "ok": true,
+            "content": {
+              "cycle": 10,
+              "status": "completed",
+              "seeds": [
+                46,
+                47,
+                48,
+                49,
+                50
+              ],
+              "completedAt": "2026-12-22T19:29:15.354Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-010/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903948,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_11",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 11,
+          "startedAt": "2026-12-22T19:29:15.370Z",
+          "endedAt": "2026-12-22T19:44:19.366Z",
+          "input": {
+            "id": "tool_call_1f16601a-f75c-4e80-afd5-2ec81aa81df4",
+            "name": "run_cycle_10",
+            "ok": true,
+            "content": {
+              "cycle": 10,
+              "status": "completed",
+              "seeds": [
+                46,
+                47,
+                48,
+                49,
+                50
+              ],
+              "completedAt": "2026-12-22T19:29:15.354Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-010/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903948,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_8780db35-a616-4f1b-b1c3-4cf29877536f",
+            "name": "run_cycle_11",
+            "ok": true,
+            "content": {
+              "cycle": 11,
+              "status": "completed",
+              "seeds": [
+                51,
+                52,
+                53,
+                54,
+                55
+              ],
+              "completedAt": "2026-12-22T19:44:19.323Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-011/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903955,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_8780db35-a616-4f1b-b1c3-4cf29877536f",
+            "name": "run_cycle_11",
+            "ok": true,
+            "content": {
+              "cycle": 11,
+              "status": "completed",
+              "seeds": [
+                51,
+                52,
+                53,
+                54,
+                55
+              ],
+              "completedAt": "2026-12-22T19:44:19.323Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-011/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903955,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_12",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 12,
+          "startedAt": "2026-12-22T19:44:19.376Z",
+          "endedAt": "2026-12-22T19:59:23.313Z",
+          "input": {
+            "id": "tool_call_8780db35-a616-4f1b-b1c3-4cf29877536f",
+            "name": "run_cycle_11",
+            "ok": true,
+            "content": {
+              "cycle": 11,
+              "status": "completed",
+              "seeds": [
+                51,
+                52,
+                53,
+                54,
+                55
+              ],
+              "completedAt": "2026-12-22T19:44:19.323Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-011/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903955,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_40ecd3d3-a573-4321-b225-488b6f908d05",
+            "name": "run_cycle_12",
+            "ok": true,
+            "content": {
+              "cycle": 12,
+              "status": "completed",
+              "seeds": [
+                56,
+                57,
+                58,
+                59,
+                60
+              ],
+              "completedAt": "2026-12-22T19:59:23.300Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-012/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903918,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_40ecd3d3-a573-4321-b225-488b6f908d05",
+            "name": "run_cycle_12",
+            "ok": true,
+            "content": {
+              "cycle": 12,
+              "status": "completed",
+              "seeds": [
+                56,
+                57,
+                58,
+                59,
+                60
+              ],
+              "completedAt": "2026-12-22T19:59:23.300Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-012/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903918,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_13",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 13,
+          "startedAt": "2026-12-22T19:59:23.317Z",
+          "endedAt": "2026-12-22T20:14:33.893Z",
+          "input": {
+            "id": "tool_call_40ecd3d3-a573-4321-b225-488b6f908d05",
+            "name": "run_cycle_12",
+            "ok": true,
+            "content": {
+              "cycle": 12,
+              "status": "completed",
+              "seeds": [
+                56,
+                57,
+                58,
+                59,
+                60
+              ],
+              "completedAt": "2026-12-22T19:59:23.300Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-012/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903918,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_b25827b3-2321-4f3b-95f6-df86e65fefaf",
+            "name": "run_cycle_13",
+            "ok": true,
+            "content": {
+              "cycle": 13,
+              "status": "completed",
+              "seeds": [
+                61,
+                62,
+                63,
+                64,
+                65
+              ],
+              "completedAt": "2026-12-22T20:14:27.282Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-013/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "completed",
+              "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+            },
+            "metadata": {
+              "durationMs": 910563,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b25827b3-2321-4f3b-95f6-df86e65fefaf",
+            "name": "run_cycle_13",
+            "ok": true,
+            "content": {
+              "cycle": 13,
+              "status": "completed",
+              "seeds": [
+                61,
+                62,
+                63,
+                64,
+                65
+              ],
+              "completedAt": "2026-12-22T20:14:27.282Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-013/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "completed",
+              "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+            },
+            "metadata": {
+              "durationMs": 910563,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_14",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 14,
+          "startedAt": "2026-12-22T20:14:33.900Z",
+          "endedAt": "2026-12-22T20:29:37.918Z",
+          "input": {
+            "id": "tool_call_b25827b3-2321-4f3b-95f6-df86e65fefaf",
+            "name": "run_cycle_13",
+            "ok": true,
+            "content": {
+              "cycle": 13,
+              "status": "completed",
+              "seeds": [
+                61,
+                62,
+                63,
+                64,
+                65
+              ],
+              "completedAt": "2026-12-22T20:14:27.282Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-013/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "completed",
+              "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+            },
+            "metadata": {
+              "durationMs": 910563,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_ca4e6e05-7d54-437d-8d35-514ef26aa3e1",
+            "name": "run_cycle_14",
+            "ok": true,
+            "content": {
+              "cycle": 14,
+              "status": "completed",
+              "seeds": [
+                66,
+                67,
+                68,
+                69,
+                70
+              ],
+              "completedAt": "2026-12-22T20:29:37.904Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-014/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 904002,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_ca4e6e05-7d54-437d-8d35-514ef26aa3e1",
+            "name": "run_cycle_14",
+            "ok": true,
+            "content": {
+              "cycle": 14,
+              "status": "completed",
+              "seeds": [
+                66,
+                67,
+                68,
+                69,
+                70
+              ],
+              "completedAt": "2026-12-22T20:29:37.904Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-014/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 904002,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_15",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 15,
+          "startedAt": "2026-12-22T20:29:37.924Z",
+          "endedAt": "2026-12-22T20:44:41.858Z",
+          "input": {
+            "id": "tool_call_ca4e6e05-7d54-437d-8d35-514ef26aa3e1",
+            "name": "run_cycle_14",
+            "ok": true,
+            "content": {
+              "cycle": 14,
+              "status": "completed",
+              "seeds": [
+                66,
+                67,
+                68,
+                69,
+                70
+              ],
+              "completedAt": "2026-12-22T20:29:37.904Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-014/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 904002,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_3904f68e-78b9-4eb3-afaf-b3c9b3e4ff07",
+            "name": "run_cycle_15",
+            "ok": true,
+            "content": {
+              "cycle": 15,
+              "status": "completed",
+              "seeds": [
+                71,
+                72,
+                73,
+                74,
+                75
+              ],
+              "completedAt": "2026-12-22T20:44:41.844Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-015/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903915,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_3904f68e-78b9-4eb3-afaf-b3c9b3e4ff07",
+            "name": "run_cycle_15",
+            "ok": true,
+            "content": {
+              "cycle": 15,
+              "status": "completed",
+              "seeds": [
+                71,
+                72,
+                73,
+                74,
+                75
+              ],
+              "completedAt": "2026-12-22T20:44:41.844Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-015/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903915,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_16",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 16,
+          "startedAt": "2026-12-22T20:44:41.863Z",
+          "endedAt": "2026-12-22T20:59:45.850Z",
+          "input": {
+            "id": "tool_call_3904f68e-78b9-4eb3-afaf-b3c9b3e4ff07",
+            "name": "run_cycle_15",
+            "ok": true,
+            "content": {
+              "cycle": 15,
+              "status": "completed",
+              "seeds": [
+                71,
+                72,
+                73,
+                74,
+                75
+              ],
+              "completedAt": "2026-12-22T20:44:41.844Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-015/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903915,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_206d9c51-8135-4b3f-ac8f-5bc92d70f02c",
+            "name": "run_cycle_16",
+            "ok": true,
+            "content": {
+              "cycle": 16,
+              "status": "completed",
+              "seeds": [
+                76,
+                77,
+                78,
+                79,
+                80
+              ],
+              "completedAt": "2026-12-22T20:59:45.833Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-016/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903968,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_206d9c51-8135-4b3f-ac8f-5bc92d70f02c",
+            "name": "run_cycle_16",
+            "ok": true,
+            "content": {
+              "cycle": 16,
+              "status": "completed",
+              "seeds": [
+                76,
+                77,
+                78,
+                79,
+                80
+              ],
+              "completedAt": "2026-12-22T20:59:45.833Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-016/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903968,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_17",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 17,
+          "startedAt": "2026-12-22T20:59:45.855Z",
+          "endedAt": "2026-12-22T21:14:49.845Z",
+          "input": {
+            "id": "tool_call_206d9c51-8135-4b3f-ac8f-5bc92d70f02c",
+            "name": "run_cycle_16",
+            "ok": true,
+            "content": {
+              "cycle": 16,
+              "status": "completed",
+              "seeds": [
+                76,
+                77,
+                78,
+                79,
+                80
+              ],
+              "completedAt": "2026-12-22T20:59:45.833Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-016/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903968,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_9b8382a9-c63d-4046-a17a-757d9f02e575",
+            "name": "run_cycle_17",
+            "ok": true,
+            "content": {
+              "cycle": 17,
+              "status": "completed",
+              "seeds": [
+                81,
+                82,
+                83,
+                84,
+                85
+              ],
+              "completedAt": "2026-12-22T21:14:49.834Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-017/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903967,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_9b8382a9-c63d-4046-a17a-757d9f02e575",
+            "name": "run_cycle_17",
+            "ok": true,
+            "content": {
+              "cycle": 17,
+              "status": "completed",
+              "seeds": [
+                81,
+                82,
+                83,
+                84,
+                85
+              ],
+              "completedAt": "2026-12-22T21:14:49.834Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-017/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903967,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_18",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 18,
+          "startedAt": "2026-12-22T21:14:49.851Z",
+          "endedAt": "2026-12-22T21:29:53.797Z",
+          "input": {
+            "id": "tool_call_9b8382a9-c63d-4046-a17a-757d9f02e575",
+            "name": "run_cycle_17",
+            "ok": true,
+            "content": {
+              "cycle": 17,
+              "status": "completed",
+              "seeds": [
+                81,
+                82,
+                83,
+                84,
+                85
+              ],
+              "completedAt": "2026-12-22T21:14:49.834Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-017/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903967,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_67c1a7e2-93d9-4542-a932-8e769e4ad834",
+            "name": "run_cycle_18",
+            "ok": true,
+            "content": {
+              "cycle": 18,
+              "status": "completed",
+              "seeds": [
+                86,
+                87,
+                88,
+                89,
+                90
+              ],
+              "completedAt": "2026-12-22T21:29:53.785Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-018/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903926,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_67c1a7e2-93d9-4542-a932-8e769e4ad834",
+            "name": "run_cycle_18",
+            "ok": true,
+            "content": {
+              "cycle": 18,
+              "status": "completed",
+              "seeds": [
+                86,
+                87,
+                88,
+                89,
+                90
+              ],
+              "completedAt": "2026-12-22T21:29:53.785Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-018/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903926,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_19",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 19,
+          "startedAt": "2026-12-22T21:29:53.802Z",
+          "endedAt": "2026-12-22T21:45:04.230Z",
+          "input": {
+            "id": "tool_call_67c1a7e2-93d9-4542-a932-8e769e4ad834",
+            "name": "run_cycle_18",
+            "ok": true,
+            "content": {
+              "cycle": 18,
+              "status": "completed",
+              "seeds": [
+                86,
+                87,
+                88,
+                89,
+                90
+              ],
+              "completedAt": "2026-12-22T21:29:53.785Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-018/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903926,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_77760ce9-49f5-4ec3-9b42-b672b8142a3b",
+            "name": "run_cycle_19",
+            "ok": true,
+            "content": {
+              "cycle": 19,
+              "status": "completed",
+              "seeds": [
+                91,
+                92,
+                93,
+                94,
+                95
+              ],
+              "completedAt": "2026-12-22T21:44:57.720Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "completed",
+              "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+            },
+            "metadata": {
+              "durationMs": 910418,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_77760ce9-49f5-4ec3-9b42-b672b8142a3b",
+            "name": "run_cycle_19",
+            "ok": true,
+            "content": {
+              "cycle": 19,
+              "status": "completed",
+              "seeds": [
+                91,
+                92,
+                93,
+                94,
+                95
+              ],
+              "completedAt": "2026-12-22T21:44:57.720Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "completed",
+              "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+            },
+            "metadata": {
+              "durationMs": 910418,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_20",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 20,
+          "startedAt": "2026-12-22T21:45:04.237Z",
+          "endedAt": "2026-12-22T22:00:08.164Z",
+          "input": {
+            "id": "tool_call_77760ce9-49f5-4ec3-9b42-b672b8142a3b",
+            "name": "run_cycle_19",
+            "ok": true,
+            "content": {
+              "cycle": 19,
+              "status": "completed",
+              "seeds": [
+                91,
+                92,
+                93,
+                94,
+                95
+              ],
+              "completedAt": "2026-12-22T21:44:57.720Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "completed",
+              "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+            },
+            "metadata": {
+              "durationMs": 910418,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_2d8a370d-b60e-46fd-ac94-94157f0af563",
+            "name": "run_cycle_20",
+            "ok": true,
+            "content": {
+              "cycle": 20,
+              "status": "completed",
+              "seeds": [
+                96,
+                97,
+                98,
+                99,
+                100
+              ],
+              "completedAt": "2026-12-22T22:00:08.149Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-020/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903912,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_2d8a370d-b60e-46fd-ac94-94157f0af563",
+            "name": "run_cycle_20",
+            "ok": true,
+            "content": {
+              "cycle": 20,
+              "status": "completed",
+              "seeds": [
+                96,
+                97,
+                98,
+                99,
+                100
+              ],
+              "completedAt": "2026-12-22T22:00:08.149Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-020/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903912,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_21",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 21,
+          "startedAt": "2026-12-22T22:00:08.170Z",
+          "endedAt": "2026-12-22T22:15:12.096Z",
+          "input": {
+            "id": "tool_call_2d8a370d-b60e-46fd-ac94-94157f0af563",
+            "name": "run_cycle_20",
+            "ok": true,
+            "content": {
+              "cycle": 20,
+              "status": "completed",
+              "seeds": [
+                96,
+                97,
+                98,
+                99,
+                100
+              ],
+              "completedAt": "2026-12-22T22:00:08.149Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-020/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903912,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_3de4ad4f-0a11-46eb-bb84-64e44ed43e64",
+            "name": "run_cycle_21",
+            "ok": true,
+            "content": {
+              "cycle": 21,
+              "status": "completed",
+              "seeds": [
+                101,
+                102,
+                103,
+                104,
+                105
+              ],
+              "completedAt": "2026-12-22T22:15:12.073Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-021/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903900,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_3de4ad4f-0a11-46eb-bb84-64e44ed43e64",
+            "name": "run_cycle_21",
+            "ok": true,
+            "content": {
+              "cycle": 21,
+              "status": "completed",
+              "seeds": [
+                101,
+                102,
+                103,
+                104,
+                105
+              ],
+              "completedAt": "2026-12-22T22:15:12.073Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-021/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903900,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_22",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 22,
+          "startedAt": "2026-12-22T22:15:12.102Z",
+          "endedAt": "2026-12-22T22:30:15.986Z",
+          "input": {
+            "id": "tool_call_3de4ad4f-0a11-46eb-bb84-64e44ed43e64",
+            "name": "run_cycle_21",
+            "ok": true,
+            "content": {
+              "cycle": 21,
+              "status": "completed",
+              "seeds": [
+                101,
+                102,
+                103,
+                104,
+                105
+              ],
+              "completedAt": "2026-12-22T22:15:12.073Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-021/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903900,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_7ed8fdf6-9402-4910-a311-f578339a9b00",
+            "name": "run_cycle_22",
+            "ok": true,
+            "content": {
+              "cycle": 22,
+              "status": "completed",
+              "seeds": [
+                106,
+                107,
+                108,
+                109,
+                110
+              ],
+              "completedAt": "2026-12-22T22:30:15.975Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-022/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903872,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_7ed8fdf6-9402-4910-a311-f578339a9b00",
+            "name": "run_cycle_22",
+            "ok": true,
+            "content": {
+              "cycle": 22,
+              "status": "completed",
+              "seeds": [
+                106,
+                107,
+                108,
+                109,
+                110
+              ],
+              "completedAt": "2026-12-22T22:30:15.975Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-022/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903872,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_23",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 23,
+          "startedAt": "2026-12-22T22:30:15.996Z",
+          "endedAt": "2026-12-22T22:45:19.925Z",
+          "input": {
+            "id": "tool_call_7ed8fdf6-9402-4910-a311-f578339a9b00",
+            "name": "run_cycle_22",
+            "ok": true,
+            "content": {
+              "cycle": 22,
+              "status": "completed",
+              "seeds": [
+                106,
+                107,
+                108,
+                109,
+                110
+              ],
+              "completedAt": "2026-12-22T22:30:15.975Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-022/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903872,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_5a09acb8-a955-48fd-943a-7b5e0ec80872",
+            "name": "run_cycle_23",
+            "ok": true,
+            "content": {
+              "cycle": 23,
+              "status": "completed",
+              "seeds": [
+                111,
+                112,
+                113,
+                114,
+                115
+              ],
+              "completedAt": "2026-12-22T22:45:19.912Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-023/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903914,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_5a09acb8-a955-48fd-943a-7b5e0ec80872",
+            "name": "run_cycle_23",
+            "ok": true,
+            "content": {
+              "cycle": 23,
+              "status": "completed",
+              "seeds": [
+                111,
+                112,
+                113,
+                114,
+                115
+              ],
+              "completedAt": "2026-12-22T22:45:19.912Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-023/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903914,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_24",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 24,
+          "startedAt": "2026-12-22T22:45:19.930Z",
+          "endedAt": "2026-12-22T23:00:23.839Z",
+          "input": {
+            "id": "tool_call_5a09acb8-a955-48fd-943a-7b5e0ec80872",
+            "name": "run_cycle_23",
+            "ok": true,
+            "content": {
+              "cycle": 23,
+              "status": "completed",
+              "seeds": [
+                111,
+                112,
+                113,
+                114,
+                115
+              ],
+              "completedAt": "2026-12-22T22:45:19.912Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-023/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903914,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_0acd1002-ba88-46cd-a4b7-14917c087f03",
+            "name": "run_cycle_24",
+            "ok": true,
+            "content": {
+              "cycle": 24,
+              "status": "completed",
+              "seeds": [
+                116,
+                117,
+                118,
+                119,
+                120
+              ],
+              "completedAt": "2026-12-22T23:00:23.828Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-024/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903894,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_0acd1002-ba88-46cd-a4b7-14917c087f03",
+            "name": "run_cycle_24",
+            "ok": true,
+            "content": {
+              "cycle": 24,
+              "status": "completed",
+              "seeds": [
+                116,
+                117,
+                118,
+                119,
+                120
+              ],
+              "completedAt": "2026-12-22T23:00:23.828Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-024/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903894,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_25",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 25,
+          "startedAt": "2026-12-22T23:00:23.846Z",
+          "endedAt": "2026-12-22T23:15:34.316Z",
+          "input": {
+            "id": "tool_call_0acd1002-ba88-46cd-a4b7-14917c087f03",
+            "name": "run_cycle_24",
+            "ok": true,
+            "content": {
+              "cycle": 24,
+              "status": "completed",
+              "seeds": [
+                116,
+                117,
+                118,
+                119,
+                120
+              ],
+              "completedAt": "2026-12-22T23:00:23.828Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-024/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903894,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_cbd907be-ab87-4b96-bfa2-f7e52efde1d0",
+            "name": "run_cycle_25",
+            "ok": true,
+            "content": {
+              "cycle": 25,
+              "status": "completed",
+              "seeds": [
+                121,
+                122,
+                123,
+                124,
+                125
+              ],
+              "completedAt": "2026-12-22T23:15:27.696Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-025/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "completed",
+              "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+            },
+            "metadata": {
+              "durationMs": 910458,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_cbd907be-ab87-4b96-bfa2-f7e52efde1d0",
+            "name": "run_cycle_25",
+            "ok": true,
+            "content": {
+              "cycle": 25,
+              "status": "completed",
+              "seeds": [
+                121,
+                122,
+                123,
+                124,
+                125
+              ],
+              "completedAt": "2026-12-22T23:15:27.696Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-025/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "completed",
+              "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+            },
+            "metadata": {
+              "durationMs": 910458,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "cycle_26",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 26,
+          "startedAt": "2026-12-22T23:15:34.322Z",
+          "endedAt": "2026-12-22T23:30:38.266Z",
+          "input": {
+            "id": "tool_call_cbd907be-ab87-4b96-bfa2-f7e52efde1d0",
+            "name": "run_cycle_25",
+            "ok": true,
+            "content": {
+              "cycle": 25,
+              "status": "completed",
+              "seeds": [
+                121,
+                122,
+                123,
+                124,
+                125
+              ],
+              "completedAt": "2026-12-22T23:15:27.696Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-025/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "completed",
+              "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+            },
+            "metadata": {
+              "durationMs": 910458,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_375dc279-44b3-4f24-91b9-b68b84336749",
+            "name": "run_cycle_26",
+            "ok": true,
+            "content": {
+              "cycle": 26,
+              "status": "completed",
+              "seeds": [
+                126,
+                127,
+                128,
+                129,
+                130
+              ],
+              "completedAt": "2026-12-22T23:30:38.253Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-026/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903929,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_375dc279-44b3-4f24-91b9-b68b84336749",
+            "name": "run_cycle_26",
+            "ok": true,
+            "content": {
+              "cycle": 26,
+              "status": "completed",
+              "seeds": [
+                126,
+                127,
+                128,
+                129,
+                130
+              ],
+              "completedAt": "2026-12-22T23:30:38.253Z",
+              "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-026/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              },
+              "aiStatus": "skipped",
+              "aiNote": null
+            },
+            "metadata": {
+              "durationMs": 903929,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 27,
+          "startedAt": "2026-12-22T23:30:38.272Z",
+          "endedAt": "2026-12-22T23:30:38.282Z",
+          "input": {
+            "cycle": 26,
+            "status": "completed",
+            "seeds": [
+              126,
+              127,
+              128,
+              129,
+              130
+            ],
+            "completedAt": "2026-12-22T23:30:38.253Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-026/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          },
+          "output": {
+            "cycle": 26,
+            "status": "completed",
+            "seeds": [
+              126,
+              127,
+              128,
+              129,
+              130
+            ],
+            "completedAt": "2026-12-22T23:30:38.253Z",
+            "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-026/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            },
+            "aiStatus": "skipped",
+            "aiNote": null
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225"
+    },
+    "graphFingerprint": "a7611bd15915b55e4ada1ee29384a01dcf21dc25ecd40d57b261461bfaa3779b"
+  },
+  "runId": "workflow_run_75dc5350-b502-4bc2-b6be-723d065886db"
+}

@@ -1,0 +1,123 @@
+{
+  "seed": 1,
+  "executionId": "aff4052f-1950-471d-930e-e9f1e5dc9c3d",
+  "startedAt": "2026-12-22T17:13:18.631Z",
+  "finishedAt": "2026-12-22T17:13:19.273Z",
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "FAIL tests/02-consumeState.test.js\n  ● suite B (consumes flag) › expects flag to be true (order-dependent)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      4 |   test(\"expects flag to be true (order-dependent)\", () => {\n      5 |     // This will fail if this file runs before 01-setupState.test.js in the same process.\n    > 6 |     expect(S.get().flag).toBe(true);\n        |                          ^\n      7 |   });\n      8 | });\n      9 |\n\n      at Object.toBe (tests/02-consumeState.test.js:6:26)\n\nPASS tests/03-describe-order.test.js\nPASS tests/04-test-order.test.js\nPASS tests/01-setupState.test.js\n\nSeed:        1\nTest Suites: 1 failed, 3 passed, 4 total\nTests:       1 failed, 5 passed, 6 total\nSnapshots:   0 total\nTime:        0.206 s, estimated 1 s\nRan all test suites.\nTest results written to: ../../../../../var/folders/f3/qfl7mfz15672345h9r4y2qyr0000gn/T/flakeops-jest-s3BrTQ/jest.json\n",
+  "suites": [
+    {
+      "file": "tests/02-consumeState.test.js",
+      "revision": "7ba62b75b15f7e11d03f72f4d8943f6ebce66e16716c3842b7094834e5b24bc2",
+      "status": "failed",
+      "errorLog": "  ● suite B (consumes flag) › expects flag to be true (order-dependent)\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: true\n    Received: false\n\n      4 |   test(\"expects flag to be true (order-dependent)\", () => {\n      5 |     // This will fail if this file runs before 01-setupState.test.js in the same process.\n    > 6 |     expect(S.get().flag).toBe(true);\n        |                          ^\n      7 |   });\n      8 | });\n      9 |\n\n      at Object.toBe (tests/02-consumeState.test.js:6:26)\n",
+      "tests": [
+        {
+          "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/02-consumeState.test.js\",[\"suite B (consumes flag)\"],\"expects flag to be true (order-dependent)\",null]",
+          "group": "[\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/02-consumeState.test.js\",[\"suite B (consumes flag)\"],\"expects flag to be true (order-dependent)\"]",
+          "executionId": "aff4052f-1950-471d-930e-e9f1e5dc9c3d:0:0",
+          "name": "suite B (consumes flag) expects flag to be true (order-dependent)",
+          "status": "failed",
+          "errors": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at Object.toBe (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/02-consumeState.test.js:6:26)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:316:40)\n    at _runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:252:3)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:126:9)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+          ],
+          "location": {
+            "column": 3,
+            "line": 4
+          },
+          "ambiguity": null
+        }
+      ]
+    },
+    {
+      "file": "tests/03-describe-order.test.js",
+      "revision": "af0389a8e659949712144ef29d2d1191fd6b1d5ae4b10f24acff1e9d2fdbd738",
+      "status": "passed",
+      "errorLog": null,
+      "tests": [
+        {
+          "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/03-describe-order.test.js\",[\"prep (increments counter in beforeAll)\"],\"counter should be >= 1 after prep\",null]",
+          "group": "[\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/03-describe-order.test.js\",[\"prep (increments counter in beforeAll)\"],\"counter should be >= 1 after prep\"]",
+          "executionId": "aff4052f-1950-471d-930e-e9f1e5dc9c3d:1:0",
+          "name": "prep (increments counter in beforeAll) counter should be >= 1 after prep",
+          "status": "passed",
+          "errors": [],
+          "location": {
+            "column": 3,
+            "line": 14
+          },
+          "ambiguity": null
+        },
+        {
+          "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/03-describe-order.test.js\",[\"dependent (requires counter === 1)\"],\"counter observed as 1\",null]",
+          "group": "[\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/03-describe-order.test.js\",[\"dependent (requires counter === 1)\"],\"counter observed as 1\"]",
+          "executionId": "aff4052f-1950-471d-930e-e9f1e5dc9c3d:1:1",
+          "name": "dependent (requires counter === 1) counter observed as 1",
+          "status": "passed",
+          "errors": [],
+          "location": {
+            "column": 3,
+            "line": 28
+          },
+          "ambiguity": null
+        }
+      ]
+    },
+    {
+      "file": "tests/04-test-order.test.js",
+      "revision": "191de60fb260501312e23a8484b233bdf39e788129b5384496aace17a9fdbce5",
+      "status": "passed",
+      "errorLog": null,
+      "tests": [
+        {
+          "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/04-test-order.test.js\",[\"test-level order dependency\"],\"prepare name\",null]",
+          "group": "[\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/04-test-order.test.js\",[\"test-level order dependency\"],\"prepare name\"]",
+          "executionId": "aff4052f-1950-471d-930e-e9f1e5dc9c3d:2:0",
+          "name": "test-level order dependency prepare name",
+          "status": "passed",
+          "errors": [],
+          "location": {
+            "column": 3,
+            "line": 4
+          },
+          "ambiguity": null
+        },
+        {
+          "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/04-test-order.test.js\",[\"test-level order dependency\"],\"use name (expects alpha)\",null]",
+          "group": "[\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/04-test-order.test.js\",[\"test-level order dependency\"],\"use name (expects alpha)\"]",
+          "executionId": "aff4052f-1950-471d-930e-e9f1e5dc9c3d:2:1",
+          "name": "test-level order dependency use name (expects alpha)",
+          "status": "passed",
+          "errors": [],
+          "location": {
+            "column": 3,
+            "line": 9
+          },
+          "ambiguity": null
+        }
+      ]
+    },
+    {
+      "file": "tests/01-setupState.test.js",
+      "revision": "d725277830eef3d36a3957bec9182a8abfc844f11975082d865264c46b8c3a89",
+      "status": "passed",
+      "errorLog": null,
+      "tests": [
+        {
+          "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/01-setupState.test.js\",[\"suite A (sets shared flag)\"],\"set flag true\",null]",
+          "group": "[\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/01-setupState.test.js\",[\"suite A (sets shared flag)\"],\"set flag true\"]",
+          "executionId": "aff4052f-1950-471d-930e-e9f1e5dc9c3d:3:0",
+          "name": "suite A (sets shared flag) set flag true",
+          "status": "passed",
+          "errors": [],
+          "location": {
+            "column": 3,
+            "line": 4
+          },
+          "ambiguity": null
+        }
+      ]
+    }
+  ]
+}

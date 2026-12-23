@@ -1,0 +1,14 @@
+{
+  "attempts": 1,
+  "result": {
+    "status": "completed",
+    "mode": "executed",
+    "report": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-013/pipeline/flakeops-31FBHZ/detector/detection-report.json",
+    "summary": {
+      "flaky": 2,
+      "consistentlyFailing": 1,
+      "consistentlyPassing": 3,
+      "insufficientEvidence": 0
+    }
+  }
+}

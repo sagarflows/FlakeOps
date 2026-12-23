@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-bd765e66b4bdbcd8",
+      "taskId": "flakeops-wWLhws",
+      "epochId": "runtime",
+      "stepId": "tool-node-4d3aa09d5911039eb876c43addd69049a1c9239f2277d08f75a3108748275d43",
+      "idempotencyKey": "dtsk-d227ab9cf08b383b656bcdbc",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_detector",
+        "workflowId": "flakeops-v1",
+        "lineage": "workflow_lineage_c3c1307b-31a1-4eba-a8bf-ff97aad21dfb",
+        "nodeId": "detector",
+        "superstep": 1,
+        "attempt": 1
+      },
+      "result": {
+        "status": "completed",
+        "mode": "executed",
+        "report": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/pipeline/flakeops-wWLhws/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        }
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "4d3aa09d5911039eb876c43addd69049a1c9239f2277d08f75a3108748275d43",
+        "occurrence": 1,
+        "workflowNodeId": "detector",
+        "journalClaimId": "journal-claim_355624e6-424f-4db2-9e35-a62ec24208bb"
+      },
+      "identityFingerprint": "bd765e66b4bdbcd827a4cb6546649cde94d942dff821ba9c9540a1b4eed26e5e",
+      "fingerprint": "cbf854cdf13ac644a1b351cd2873c9b66f27c510d1ab7df18d3ab97a0c18ac34",
+      "createdAt": "2026-12-22T21:44:58.643Z",
+      "updatedAt": "2026-12-22T21:45:01.920Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-1730c31df8851e51",
+      "taskId": "flakeops-wWLhws",
+      "epochId": "runtime",
+      "stepId": "tool-node-7377bd566695c0627a1e625c1a118ad2ee5657463ec113f47312ac81d8a70947",
+      "idempotencyKey": "dtsk-788e382371700aa51b5de327",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_investigator",
+        "workflowId": "flakeops-v1",
+        "lineage": "workflow_lineage_c3c1307b-31a1-4eba-a8bf-ff97aad21dfb",
+        "nodeId": "investigator",
+        "superstep": 2,
+        "attempt": 1
+      },
+      "result": {
+        "status": "completed",
+        "mode": "executed",
+        "report": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/pipeline/flakeops-wWLhws/investigator/investigation-report.json",
+        "summary": {
+          "total": 2,
+          "reproduced": 2,
+          "humanReview": 2
+        },
+        "model": {
+          "runtime": "Omega",
+          "provider": "openai-compatible",
+          "tag": "openai/gpt-oss-120b"
+        },
+        "diagnosticsWithModelOutput": 0
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "7377bd566695c0627a1e625c1a118ad2ee5657463ec113f47312ac81d8a70947",
+        "occurrence": 1,
+        "workflowNodeId": "investigator",
+        "journalClaimId": "journal-claim_489f0165-f92a-4a71-af33-bc2f00c24278"
+      },
+      "identityFingerprint": "1730c31df8851e51ccad53b052e5532008283f9a049643fdac6833a908ef1621",
+      "fingerprint": "2c71c72ab1eae21c89c6fa4f8648964ef51c053de71b02e3fef49fc0b505aa09",
+      "createdAt": "2026-12-22T21:45:01.932Z",
+      "updatedAt": "2026-12-22T21:45:04.144Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-ee9302cc26b01e03",
+      "taskId": "flakeops-wWLhws",
+      "epochId": "runtime",
+      "stepId": "tool-node-fa49d1717398af9d0fbc806ac3760c6dec754f98a279455dadd8a3841cc8f595",
+      "idempotencyKey": "dtsk-6a9eb49f276624a1c4baf45a",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_repair",
+        "workflowId": "flakeops-v1",
+        "lineage": "workflow_lineage_c3c1307b-31a1-4eba-a8bf-ff97aad21dfb",
+        "nodeId": "repair",
+        "superstep": 3,
+        "attempt": 1
+      },
+      "result": {
+        "status": "completed",
+        "mode": "skipped",
+        "reports": [],
+        "review": [
+          {
+            "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/03-describe-order.test.js\",[\"dependent (requires counter === 1)\"],\"counter observed as 1\",null]",
+            "name": "dependent (requires counter === 1) counter observed as 1",
+            "file": "tests/03-describe-order.test.js",
+            "reasons": [
+              "Investigation could not produce a validated diagnosis: Model provider investigator-model failed: 400 {\"error\":{\"message\":\"property 'prompt_cache_key' is unsupported\",\"type\":\"invalid_request_error\"}}\n"
+            ],
+            "status": "approvalRequired"
+          },
+          {
+            "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/04-test-order.test.js\",[\"test-level order dependency\"],\"use name (expects alpha)\",null]",
+            "name": "test-level order dependency use name (expects alpha)",
+            "file": "tests/04-test-order.test.js",
+            "reasons": [
+              "Investigation could not produce a validated diagnosis: Model provider investigator-model failed: 400 {\"error\":{\"message\":\"property 'prompt_cache_key' is unsupported\",\"type\":\"invalid_request_error\"}}\n"
+            ],
+            "status": "approvalRequired"
+          }
+        ],
+        "failed": [],
+        "model": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "fa49d1717398af9d0fbc806ac3760c6dec754f98a279455dadd8a3841cc8f595",
+        "occurrence": 1,
+        "workflowNodeId": "repair",
+        "journalClaimId": "journal-claim_4b6935e3-aa0c-4d55-bef8-301b5b4257dd"
+      },
+      "identityFingerprint": "ee9302cc26b01e03c9aa58d1a298b3ab796869e47804b4516c8badf55caa2826",
+      "fingerprint": "25f89a96f45d7ac5cc1cd4d88f55b464542f6542d3761f5db9462c7c6c155529",
+      "createdAt": "2026-12-22T21:45:04.154Z",
+      "updatedAt": "2026-12-22T21:45:04.161Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-24a5619ced1abd6c",
+      "taskId": "flakeops-wWLhws",
+      "epochId": "runtime",
+      "stepId": "tool-node-ba2e8ed49279ae365d3df8204c865c6bc8264db76d413cc2f7e2c4e9cba59086",
+      "idempotencyKey": "dtsk-d2880597c10e1efe46f32270",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_validator",
+        "workflowId": "flakeops-v1",
+        "lineage": "workflow_lineage_c3c1307b-31a1-4eba-a8bf-ff97aad21dfb",
+        "nodeId": "validator",
+        "superstep": 4,
+        "attempt": 1
+      },
+      "result": {
+        "status": "skipped",
+        "reason": "No repair candidates eligible for validation."
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "ba2e8ed49279ae365d3df8204c865c6bc8264db76d413cc2f7e2c4e9cba59086",
+        "occurrence": 1,
+        "workflowNodeId": "validator",
+        "journalClaimId": "journal-claim_cf8ae6ad-2b3b-4b42-813f-40d6fc448815"
+      },
+      "identityFingerprint": "24a5619ced1abd6cadabe20fd2b0c72d701944439ee402a804a858aedff87639",
+      "fingerprint": "c18c1b20eb28081230cff355e9a51790de65f62f07c1029589af6e4dd12a3b5e",
+      "createdAt": "2026-12-22T21:45:04.170Z",
+      "updatedAt": "2026-12-22T21:45:04.177Z"
+    }
+  ]
+}

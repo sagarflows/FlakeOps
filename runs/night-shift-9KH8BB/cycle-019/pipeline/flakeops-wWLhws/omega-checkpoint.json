@@ -1,0 +1,499 @@
+{
+  "checkpoint": {
+    "id": "workflow_checkpoint_ad88eaa4-3793-407f-97b0-8f2461f40a55",
+    "phase": "finished",
+    "superstep": 5,
+    "createdAt": "2026-12-22T21:45:04.191Z",
+    "completedNodeIds": [
+      "input",
+      "detector",
+      "investigator",
+      "repair",
+      "validator",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "detector",
+      "investigator",
+      "repair",
+      "validator",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-detector",
+      "detector-investigator",
+      "investigator-repair",
+      "repair-validator",
+      "validator-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {},
+      "nodes": {
+        "input": {},
+        "detector": {
+          "id": "tool_call_a398a4c8-7606-434b-9627-a50d76e18658",
+          "name": "run_detector",
+          "ok": true,
+          "content": {
+            "status": "completed",
+            "mode": "executed",
+            "report": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/pipeline/flakeops-wWLhws/detector/detection-report.json",
+            "summary": {
+              "flaky": 2,
+              "consistentlyFailing": 1,
+              "consistentlyPassing": 3,
+              "insufficientEvidence": 0
+            }
+          },
+          "metadata": {
+            "durationMs": 3273,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "investigator": {
+          "id": "tool_call_b3162f2f-e60e-47b5-9012-1bcc16e2a6b8",
+          "name": "run_investigator",
+          "ok": true,
+          "content": {
+            "status": "completed",
+            "mode": "executed",
+            "report": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/pipeline/flakeops-wWLhws/investigator/investigation-report.json",
+            "summary": {
+              "total": 2,
+              "reproduced": 2,
+              "humanReview": 2
+            },
+            "model": {
+              "runtime": "Omega",
+              "provider": "openai-compatible",
+              "tag": "openai/gpt-oss-120b"
+            },
+            "diagnosticsWithModelOutput": 0
+          },
+          "metadata": {
+            "durationMs": 2210,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "repair": {
+          "id": "tool_call_6ac8d44e-d3a8-4787-831e-3b3bbbc21b78",
+          "name": "run_repair",
+          "ok": true,
+          "content": {
+            "status": "completed",
+            "mode": "skipped",
+            "reports": [],
+            "review": [
+              {
+                "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/03-describe-order.test.js\",[\"dependent (requires counter === 1)\"],\"counter observed as 1\",null]",
+                "name": "dependent (requires counter === 1) counter observed as 1",
+                "file": "tests/03-describe-order.test.js",
+                "reasons": [
+                  "Investigation could not produce a validated diagnosis: Model provider investigator-model failed: 400 {\"error\":{\"message\":\"property 'prompt_cache_key' is unsupported\",\"type\":\"invalid_request_error\"}}\n"
+                ],
+                "status": "approvalRequired"
+              },
+              {
+                "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/04-test-order.test.js\",[\"test-level order dependency\"],\"use name (expects alpha)\",null]",
+                "name": "test-level order dependency use name (expects alpha)",
+                "file": "tests/04-test-order.test.js",
+                "reasons": [
+                  "Investigation could not produce a validated diagnosis: Model provider investigator-model failed: 400 {\"error\":{\"message\":\"property 'prompt_cache_key' is unsupported\",\"type\":\"invalid_request_error\"}}\n"
+                ],
+                "status": "approvalRequired"
+              }
+            ],
+            "failed": [],
+            "model": null
+          },
+          "metadata": {
+            "durationMs": 4,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "validator": {
+          "id": "tool_call_28cf6453-c9fb-478d-8bfd-21f3560674f6",
+          "name": "run_validator",
+          "ok": true,
+          "content": {
+            "status": "skipped",
+            "reason": "No repair candidates eligible for validation."
+          },
+          "metadata": {
+            "durationMs": 5,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "final": {
+          "status": "skipped",
+          "reason": "No repair candidates eligible for validation."
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T21:44:58.632Z",
+          "endedAt": "2026-12-22T21:44:58.634Z",
+          "input": {},
+          "output": {}
+        },
+        {
+          "nodeId": "detector",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T21:44:58.639Z",
+          "endedAt": "2026-12-22T21:45:01.924Z",
+          "input": {},
+          "output": {
+            "id": "tool_call_a398a4c8-7606-434b-9627-a50d76e18658",
+            "name": "run_detector",
+            "ok": true,
+            "content": {
+              "status": "completed",
+              "mode": "executed",
+              "report": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/pipeline/flakeops-wWLhws/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              }
+            },
+            "metadata": {
+              "durationMs": 3273,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_a398a4c8-7606-434b-9627-a50d76e18658",
+            "name": "run_detector",
+            "ok": true,
+            "content": {
+              "status": "completed",
+              "mode": "executed",
+              "report": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/pipeline/flakeops-wWLhws/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              }
+            },
+            "metadata": {
+              "durationMs": 3273,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "investigator",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-22T21:45:01.929Z",
+          "endedAt": "2026-12-22T21:45:04.146Z",
+          "input": {
+            "id": "tool_call_a398a4c8-7606-434b-9627-a50d76e18658",
+            "name": "run_detector",
+            "ok": true,
+            "content": {
+              "status": "completed",
+              "mode": "executed",
+              "report": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/pipeline/flakeops-wWLhws/detector/detection-report.json",
+              "summary": {
+                "flaky": 2,
+                "consistentlyFailing": 1,
+                "consistentlyPassing": 3,
+                "insufficientEvidence": 0
+              }
+            },
+            "metadata": {
+              "durationMs": 3273,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_b3162f2f-e60e-47b5-9012-1bcc16e2a6b8",
+            "name": "run_investigator",
+            "ok": true,
+            "content": {
+              "status": "completed",
+              "mode": "executed",
+              "report": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/pipeline/flakeops-wWLhws/investigator/investigation-report.json",
+              "summary": {
+                "total": 2,
+                "reproduced": 2,
+                "humanReview": 2
+              },
+              "model": {
+                "runtime": "Omega",
+                "provider": "openai-compatible",
+                "tag": "openai/gpt-oss-120b"
+              },
+              "diagnosticsWithModelOutput": 0
+            },
+            "metadata": {
+              "durationMs": 2210,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b3162f2f-e60e-47b5-9012-1bcc16e2a6b8",
+            "name": "run_investigator",
+            "ok": true,
+            "content": {
+              "status": "completed",
+              "mode": "executed",
+              "report": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/pipeline/flakeops-wWLhws/investigator/investigation-report.json",
+              "summary": {
+                "total": 2,
+                "reproduced": 2,
+                "humanReview": 2
+              },
+              "model": {
+                "runtime": "Omega",
+                "provider": "openai-compatible",
+                "tag": "openai/gpt-oss-120b"
+              },
+              "diagnosticsWithModelOutput": 0
+            },
+            "metadata": {
+              "durationMs": 2210,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "repair",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-22T21:45:04.151Z",
+          "endedAt": "2026-12-22T21:45:04.162Z",
+          "input": {
+            "id": "tool_call_b3162f2f-e60e-47b5-9012-1bcc16e2a6b8",
+            "name": "run_investigator",
+            "ok": true,
+            "content": {
+              "status": "completed",
+              "mode": "executed",
+              "report": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/pipeline/flakeops-wWLhws/investigator/investigation-report.json",
+              "summary": {
+                "total": 2,
+                "reproduced": 2,
+                "humanReview": 2
+              },
+              "model": {
+                "runtime": "Omega",
+                "provider": "openai-compatible",
+                "tag": "openai/gpt-oss-120b"
+              },
+              "diagnosticsWithModelOutput": 0
+            },
+            "metadata": {
+              "durationMs": 2210,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_6ac8d44e-d3a8-4787-831e-3b3bbbc21b78",
+            "name": "run_repair",
+            "ok": true,
+            "content": {
+              "status": "completed",
+              "mode": "skipped",
+              "reports": [],
+              "review": [
+                {
+                  "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/03-describe-order.test.js\",[\"dependent (requires counter === 1)\"],\"counter observed as 1\",null]",
+                  "name": "dependent (requires counter === 1) counter observed as 1",
+                  "file": "tests/03-describe-order.test.js",
+                  "reasons": [
+                    "Investigation could not produce a validated diagnosis: Model provider investigator-model failed: 400 {\"error\":{\"message\":\"property 'prompt_cache_key' is unsupported\",\"type\":\"invalid_request_error\"}}\n"
+                  ],
+                  "status": "approvalRequired"
+                },
+                {
+                  "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/04-test-order.test.js\",[\"test-level order dependency\"],\"use name (expects alpha)\",null]",
+                  "name": "test-level order dependency use name (expects alpha)",
+                  "file": "tests/04-test-order.test.js",
+                  "reasons": [
+                    "Investigation could not produce a validated diagnosis: Model provider investigator-model failed: 400 {\"error\":{\"message\":\"property 'prompt_cache_key' is unsupported\",\"type\":\"invalid_request_error\"}}\n"
+                  ],
+                  "status": "approvalRequired"
+                }
+              ],
+              "failed": [],
+              "model": null
+            },
+            "metadata": {
+              "durationMs": 4,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_6ac8d44e-d3a8-4787-831e-3b3bbbc21b78",
+            "name": "run_repair",
+            "ok": true,
+            "content": {
+              "status": "completed",
+              "mode": "skipped",
+              "reports": [],
+              "review": [
+                {
+                  "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/03-describe-order.test.js\",[\"dependent (requires counter === 1)\"],\"counter observed as 1\",null]",
+                  "name": "dependent (requires counter === 1) counter observed as 1",
+                  "file": "tests/03-describe-order.test.js",
+                  "reasons": [
+                    "Investigation could not produce a validated diagnosis: Model provider investigator-model failed: 400 {\"error\":{\"message\":\"property 'prompt_cache_key' is unsupported\",\"type\":\"invalid_request_error\"}}\n"
+                  ],
+                  "status": "approvalRequired"
+                },
+                {
+                  "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/04-test-order.test.js\",[\"test-level order dependency\"],\"use name (expects alpha)\",null]",
+                  "name": "test-level order dependency use name (expects alpha)",
+                  "file": "tests/04-test-order.test.js",
+                  "reasons": [
+                    "Investigation could not produce a validated diagnosis: Model provider investigator-model failed: 400 {\"error\":{\"message\":\"property 'prompt_cache_key' is unsupported\",\"type\":\"invalid_request_error\"}}\n"
+                  ],
+                  "status": "approvalRequired"
+                }
+              ],
+              "failed": [],
+              "model": null
+            },
+            "metadata": {
+              "durationMs": 4,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "validator",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-22T21:45:04.167Z",
+          "endedAt": "2026-12-22T21:45:04.178Z",
+          "input": {
+            "id": "tool_call_6ac8d44e-d3a8-4787-831e-3b3bbbc21b78",
+            "name": "run_repair",
+            "ok": true,
+            "content": {
+              "status": "completed",
+              "mode": "skipped",
+              "reports": [],
+              "review": [
+                {
+                  "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/03-describe-order.test.js\",[\"dependent (requires counter === 1)\"],\"counter observed as 1\",null]",
+                  "name": "dependent (requires counter === 1) counter observed as 1",
+                  "file": "tests/03-describe-order.test.js",
+                  "reasons": [
+                    "Investigation could not produce a validated diagnosis: Model provider investigator-model failed: 400 {\"error\":{\"message\":\"property 'prompt_cache_key' is unsupported\",\"type\":\"invalid_request_error\"}}\n"
+                  ],
+                  "status": "approvalRequired"
+                },
+                {
+                  "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/04-test-order.test.js\",[\"test-level order dependency\"],\"use name (expects alpha)\",null]",
+                  "name": "test-level order dependency use name (expects alpha)",
+                  "file": "tests/04-test-order.test.js",
+                  "reasons": [
+                    "Investigation could not produce a validated diagnosis: Model provider investigator-model failed: 400 {\"error\":{\"message\":\"property 'prompt_cache_key' is unsupported\",\"type\":\"invalid_request_error\"}}\n"
+                  ],
+                  "status": "approvalRequired"
+                }
+              ],
+              "failed": [],
+              "model": null
+            },
+            "metadata": {
+              "durationMs": 4,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_28cf6453-c9fb-478d-8bfd-21f3560674f6",
+            "name": "run_validator",
+            "ok": true,
+            "content": {
+              "status": "skipped",
+              "reason": "No repair candidates eligible for validation."
+            },
+            "metadata": {
+              "durationMs": 5,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_28cf6453-c9fb-478d-8bfd-21f3560674f6",
+            "name": "run_validator",
+            "ok": true,
+            "content": {
+              "status": "skipped",
+              "reason": "No repair candidates eligible for validation."
+            },
+            "metadata": {
+              "durationMs": 5,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-22T21:45:04.184Z",
+          "endedAt": "2026-12-22T21:45:04.185Z",
+          "input": {
+            "status": "skipped",
+            "reason": "No repair candidates eligible for validation."
+          },
+          "output": {
+            "status": "skipped",
+            "reason": "No repair candidates eligible for validation."
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_c3c1307b-31a1-4eba-a8bf-ff97aad21dfb"
+    },
+    "graphFingerprint": "84b9d6bfd8519e5e68294b0d3463580ca8a30cdb21b99ef315b36298a774b5ea"
+  },
+  "runId": "workflow_run_b8170f94-a4d5-48af-bf74-70cb3a8be7ab"
+}

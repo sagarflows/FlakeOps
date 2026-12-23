@@ -1,0 +1,5 @@
+Investigating dependent (requires counter === 1) counter observed as 1
+Replaying full Jest suite with seed 121.
+Replaying full Jest suite with seed 122.
+Investigating test-level order dependency use name (expects alpha)
+Investigation report: /Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-025/pipeline/flakeops-HlRAo4/investigator/investigation-report.json (2/2 reproduced; 2 for review)

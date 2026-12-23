@@ -1,0 +1,1331 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-10a0e7b6c5a615af",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-d5fb07a82dfe1e096a084f62bc48e2bb8c95c1a6992c206bc7b541ce674be8b7",
+      "idempotencyKey": "dtsk-e13fd4c625c81d751d9d0f74",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_1",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_1",
+        "superstep": 1,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 1,
+        "status": "completed",
+        "seeds": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "completedAt": "2026-12-22T17:13:21.614Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-001/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "completed",
+        "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "d5fb07a82dfe1e096a084f62bc48e2bb8c95c1a6992c206bc7b541ce674be8b7",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_1",
+        "journalClaimId": "journal-claim_fe0e6c66-b2bd-4cf3-b1e9-c75943361740"
+      },
+      "identityFingerprint": "10a0e7b6c5a615afbd76d8157e73bdb0a382301f96e5593d85350b5c076589b9",
+      "fingerprint": "c8d276d2a5a1b393c0f061db875541d3d5ba70cd275a5dc836a5782084c50345",
+      "createdAt": "2026-12-22T17:13:17.665Z",
+      "updatedAt": "2026-12-22T17:13:28.614Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-37b9bec34eeac835",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-beedb1bc760991cb6ed6fa6d4ac8d31ccd93dcbee1ce18b3e7a6b3d57f363f04",
+      "idempotencyKey": "dtsk-a414c7edbe4078e98b243d57",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_2",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_2",
+        "superstep": 2,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 2,
+        "status": "completed",
+        "seeds": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "completedAt": "2026-12-22T17:28:34.516Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-002/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "beedb1bc760991cb6ed6fa6d4ac8d31ccd93dcbee1ce18b3e7a6b3d57f363f04",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_2",
+        "journalClaimId": "journal-claim_515f7dfb-12ed-406c-9c51-5e1f9f1c9a06"
+      },
+      "identityFingerprint": "37b9bec34eeac83554e5dcf53d40b5420092ddf9f4ef71374f3300a3a1fecee1",
+      "fingerprint": "fa2e4adaed268ac5f501668dd886710828a7b27452b53e02e904ef914e51cedc",
+      "createdAt": "2026-12-22T17:13:28.635Z",
+      "updatedAt": "2026-12-22T17:28:34.547Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-b45166e390fcaa0f",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-436e897f0bdb765af1c740cf66cad4844962d6d944736a89d29e8f79fe2a2a6f",
+      "idempotencyKey": "dtsk-23e052268895645b9c73ec41",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_3",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_3",
+        "superstep": 3,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 3,
+        "status": "completed",
+        "seeds": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "completedAt": "2026-12-22T17:43:38.597Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-003/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "436e897f0bdb765af1c740cf66cad4844962d6d944736a89d29e8f79fe2a2a6f",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_3",
+        "journalClaimId": "journal-claim_5de31fc1-7a3d-4766-b176-2f6fe04b30c6"
+      },
+      "identityFingerprint": "b45166e390fcaa0f60149fbdfe7b2484a1592084f04c6535aa5ddf7ead9a10fd",
+      "fingerprint": "6b26b32ed36cd05418eead80d9414938a18072475aa7163e17d3d86a82daecef",
+      "createdAt": "2026-12-22T17:28:34.598Z",
+      "updatedAt": "2026-12-22T17:43:38.622Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-75a768d53458ca4b",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-ce6a971c39e94caf1d1c802a7a9510618cd1c8d48345ec56a2044bf1404fe73f",
+      "idempotencyKey": "dtsk-071ba98cb044f7fff1e3e25a",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_4",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_4",
+        "superstep": 4,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 4,
+        "status": "completed",
+        "seeds": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "completedAt": "2026-12-22T17:58:42.695Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-004/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "ce6a971c39e94caf1d1c802a7a9510618cd1c8d48345ec56a2044bf1404fe73f",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_4",
+        "journalClaimId": "journal-claim_cd8048a2-907a-45cc-ae15-0ddf6e3aa0a0"
+      },
+      "identityFingerprint": "75a768d53458ca4b1c958d6e0aabe997bb4d4fab544e63f224c70aa89d46feab",
+      "fingerprint": "c08710b6124cbb4473208e501ed1ccf7b6fe263de4a01689fba520fbc1a4c662",
+      "createdAt": "2026-12-22T17:43:38.665Z",
+      "updatedAt": "2026-12-22T17:58:42.702Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-bcb50b895b88a346",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-be2624f9f5f190f3eb817a9a870ef96947817af338d08d0607fcaca8f4d4729f",
+      "idempotencyKey": "dtsk-9cc038f7a0db020180fe62f6",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_5",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_5",
+        "superstep": 5,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 5,
+        "status": "completed",
+        "seeds": [
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "completedAt": "2026-12-22T18:13:46.892Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-005/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "be2624f9f5f190f3eb817a9a870ef96947817af338d08d0607fcaca8f4d4729f",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_5",
+        "journalClaimId": "journal-claim_be0cc296-939b-4da3-806f-fef08d29e7d8"
+      },
+      "identityFingerprint": "bcb50b895b88a34621d07a6f965492c9ef6e45a0101f0c51fed8476d49f31a12",
+      "fingerprint": "01efb37e9b0f8e245b56986074d7593048a5bb3096d2081461e1a6cb692456b9",
+      "createdAt": "2026-12-22T17:58:42.718Z",
+      "updatedAt": "2026-12-22T18:13:46.929Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-a6ab178b2e7dd212",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-91b98df6fe05a1ffd230a3836c2c85acc7b672e53b06fab4c2d351b359fb5942",
+      "idempotencyKey": "dtsk-0dbc85e885e038402378330a",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_6",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_6",
+        "superstep": 6,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 6,
+        "status": "completed",
+        "seeds": [
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "completedAt": "2026-12-22T18:28:50.951Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-006/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "91b98df6fe05a1ffd230a3836c2c85acc7b672e53b06fab4c2d351b359fb5942",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_6",
+        "journalClaimId": "journal-claim_fb0352c0-08b9-4ab5-aed4-1da7362c5531"
+      },
+      "identityFingerprint": "a6ab178b2e7dd212cab6aae0194819362dbaf79eee7cef1f4bbac112b182e528",
+      "fingerprint": "f4ac9f00aa6502a0678a107f9d5ab47aadcf6309bd9ccba0b3555170b7a7aca7",
+      "createdAt": "2026-12-22T18:13:46.953Z",
+      "updatedAt": "2026-12-22T18:28:50.966Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-3f2fa4ff0584de39",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-95e1de8452255c00b255545662161c80c43406e3a5491e320dfd0b4d6655b46d",
+      "idempotencyKey": "dtsk-e40662eeb132aa7d46bbc6ee",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_7",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_7",
+        "superstep": 7,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 7,
+        "status": "completed",
+        "seeds": [
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "completedAt": "2026-12-22T18:43:54.929Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-007/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "completed",
+        "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "95e1de8452255c00b255545662161c80c43406e3a5491e320dfd0b4d6655b46d",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_7",
+        "journalClaimId": "journal-claim_ce1ea679-da07-4c9f-ad63-d03851b1df4f"
+      },
+      "identityFingerprint": "3f2fa4ff0584de39a2a7dcf0d23c26e5df7cf7d646216bef8bed56abc4c48870",
+      "fingerprint": "6bca77d897cc4ddd00fbc0026ec0d427f96e9fc594995da765bbab0f0f6b1800",
+      "createdAt": "2026-12-22T18:28:50.998Z",
+      "updatedAt": "2026-12-22T18:44:01.599Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-000242e931158e1a",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-d33926b418c7bb51e1f44cd0a5f6b893f81c8a293376567ddc62fbaa1dfaa6b1",
+      "idempotencyKey": "dtsk-7f4a56cd823705672c605831",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_8",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_8",
+        "superstep": 8,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 8,
+        "status": "completed",
+        "seeds": [
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "completedAt": "2026-12-22T18:59:07.279Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-008/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "d33926b418c7bb51e1f44cd0a5f6b893f81c8a293376567ddc62fbaa1dfaa6b1",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_8",
+        "journalClaimId": "journal-claim_f34f6758-4864-4974-9371-2c712fa46743"
+      },
+      "identityFingerprint": "000242e931158e1aaa65111e7f51845a66e494b764198edc2df8c2afbecbba02",
+      "fingerprint": "1d6c82e9533fcea12b670304433eaa4835aafe0ecb908745668ccef16ac98180",
+      "createdAt": "2026-12-22T18:44:01.618Z",
+      "updatedAt": "2026-12-22T18:59:07.302Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-781fed58ad088dc8",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-d0da74694b27cac296741ecb6b07ea1d545309e08dc6add69984206c5b42e571",
+      "idempotencyKey": "dtsk-0e37f44f22ef0d887203f3dd",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_9",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_9",
+        "superstep": 9,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 9,
+        "status": "completed",
+        "seeds": [
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        "completedAt": "2026-12-22T19:14:11.359Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-009/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "d0da74694b27cac296741ecb6b07ea1d545309e08dc6add69984206c5b42e571",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_9",
+        "journalClaimId": "journal-claim_0c50a951-807b-4b1e-b861-7cbafa2b9b64"
+      },
+      "identityFingerprint": "781fed58ad088dc813da114e5d734b2cc825c5c2adf2c928deebd24fc8ec9887",
+      "fingerprint": "69e1b00ad83620af2e13d8032eb8a202cc51af970b129d3d2c8613171accb37f",
+      "createdAt": "2026-12-22T18:59:07.345Z",
+      "updatedAt": "2026-12-22T19:14:11.385Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-1c3cf9e2069cdbfd",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-cbac96c0dc943a5e9e5338c60d5ef69660cab7663b25963fabf7b7e7fc20eeb3",
+      "idempotencyKey": "dtsk-0706b248a5d7700f1f00f364",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_10",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_10",
+        "superstep": 10,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 10,
+        "status": "completed",
+        "seeds": [
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "completedAt": "2026-12-22T19:29:15.354Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-010/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "cbac96c0dc943a5e9e5338c60d5ef69660cab7663b25963fabf7b7e7fc20eeb3",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_10",
+        "journalClaimId": "journal-claim_1cdca337-7d0c-4d87-ba63-b74fa10e76e8"
+      },
+      "identityFingerprint": "1c3cf9e2069cdbfd3300ef4108b9713de2e442209a739c5c8e41090c0e209e10",
+      "fingerprint": "751e080efd8d2a0fdc53add461eaafea9e4fa534d0aed824beafc16b825624ac",
+      "createdAt": "2026-12-22T19:14:11.410Z",
+      "updatedAt": "2026-12-22T19:29:15.363Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-c68a94d2695d2227",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-411922a755c99c583b642bf3059e088c77838dad3c8a10a80368a4d12e8f2849",
+      "idempotencyKey": "dtsk-3a34dc27a5a0e08862cbf8c1",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_11",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_11",
+        "superstep": 11,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 11,
+        "status": "completed",
+        "seeds": [
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "completedAt": "2026-12-22T19:44:19.323Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-011/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "411922a755c99c583b642bf3059e088c77838dad3c8a10a80368a4d12e8f2849",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_11",
+        "journalClaimId": "journal-claim_5895069f-ca89-48c4-abdb-a3db1e54921a"
+      },
+      "identityFingerprint": "c68a94d2695d22270e4c5c1cf206f7c3811a0e61d3ab22d150d512665443b17e",
+      "fingerprint": "26504edc5834bdac759859f056c6bb1f5c3046e72db57a204ce375b7c0fc919f",
+      "createdAt": "2026-12-22T19:29:15.373Z",
+      "updatedAt": "2026-12-22T19:44:19.361Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-007a18d7c608f474",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-8d6debd7cfd726b2076e320d4468d1fb5ff8bb429d2d9cc7572baa445a785a6c",
+      "idempotencyKey": "dtsk-269356c2b583b4628fc23fc1",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_12",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_12",
+        "superstep": 12,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 12,
+        "status": "completed",
+        "seeds": [
+          56,
+          57,
+          58,
+          59,
+          60
+        ],
+        "completedAt": "2026-12-22T19:59:23.300Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-012/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "8d6debd7cfd726b2076e320d4468d1fb5ff8bb429d2d9cc7572baa445a785a6c",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_12",
+        "journalClaimId": "journal-claim_19d0d4d9-604d-46c9-96cf-043ff86d1024"
+      },
+      "identityFingerprint": "007a18d7c608f474127b0b2f4a02bbd416f072bdd46a0a586a01185df0441075",
+      "fingerprint": "69d8e1f4ae365446e86a4078c9c1f9cc4d90ec39a799eec635153eb6238a55e5",
+      "createdAt": "2026-12-22T19:44:19.387Z",
+      "updatedAt": "2026-12-22T19:59:23.311Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-bdf5b935ba2498b2",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-1bad6c9d2735e5074064307a00b6a2354efd13baae89d0dd48e4941aac140122",
+      "idempotencyKey": "dtsk-be452180bc86aac348bd6d98",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_13",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_13",
+        "superstep": 13,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 13,
+        "status": "completed",
+        "seeds": [
+          61,
+          62,
+          63,
+          64,
+          65
+        ],
+        "completedAt": "2026-12-22T20:14:27.282Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-013/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "completed",
+        "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "1bad6c9d2735e5074064307a00b6a2354efd13baae89d0dd48e4941aac140122",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_13",
+        "journalClaimId": "journal-claim_a3717e4b-2534-4781-935f-5b3f7ee42e98"
+      },
+      "identityFingerprint": "bdf5b935ba2498b20e2a21532b5da8b92588dd8fee05b87bde00c1eea398f919",
+      "fingerprint": "df5068b7e1dd656ed42d583fab02028ae3a4a0b89fb5669733c6342567d58649",
+      "createdAt": "2026-12-22T19:59:23.321Z",
+      "updatedAt": "2026-12-22T20:14:33.891Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-696501f8f70e2bdb",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-9ee11f24c908ec6311e878d4899c0f4c7ea4a7177ced9f9328ba102214604b30",
+      "idempotencyKey": "dtsk-3581b2ac9c134235ff5f0be1",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_14",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_14",
+        "superstep": 14,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 14,
+        "status": "completed",
+        "seeds": [
+          66,
+          67,
+          68,
+          69,
+          70
+        ],
+        "completedAt": "2026-12-22T20:29:37.904Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-014/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "9ee11f24c908ec6311e878d4899c0f4c7ea4a7177ced9f9328ba102214604b30",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_14",
+        "journalClaimId": "journal-claim_5ceffbe0-43c9-451a-9331-0e70897bffd0"
+      },
+      "identityFingerprint": "696501f8f70e2bdb091880bf2ba46276568ac5a714f9984f564dd5c62135e778",
+      "fingerprint": "5e5939fbebbb86fe49f31d1d45af1eaf3607a83fdb4b88a6631c99c5763de27d",
+      "createdAt": "2026-12-22T20:14:33.906Z",
+      "updatedAt": "2026-12-22T20:29:37.916Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-65dfbbc3b71e0d09",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-e9597fdcd21f848216d8294d658c4afc721ec32fa77356d5ab796ae10cbec9fe",
+      "idempotencyKey": "dtsk-5a3a288cd2b98d86fd5f4d58",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_15",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_15",
+        "superstep": 15,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 15,
+        "status": "completed",
+        "seeds": [
+          71,
+          72,
+          73,
+          74,
+          75
+        ],
+        "completedAt": "2026-12-22T20:44:41.844Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-015/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "e9597fdcd21f848216d8294d658c4afc721ec32fa77356d5ab796ae10cbec9fe",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_15",
+        "journalClaimId": "journal-claim_82cc0353-5f82-4afe-9648-dbf20404e7ec"
+      },
+      "identityFingerprint": "65dfbbc3b71e0d0926a6b6334ff298903890b8bb6d9f1a484eb3b029f02f71dc",
+      "fingerprint": "e9728b78b1e5c90b499a7239f465644e6f9e048ed97c56c84a533b9ca05aaa67",
+      "createdAt": "2026-12-22T20:29:37.934Z",
+      "updatedAt": "2026-12-22T20:44:41.854Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-d1c94096ddf570fb",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-8b14bbe5c72cdcc2ec7a3bcae11f2e398556632f51fe6e57a441ea506cff0a7d",
+      "idempotencyKey": "dtsk-2c3a1712d8b385b16a3cb33a",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_16",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_16",
+        "superstep": 16,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 16,
+        "status": "completed",
+        "seeds": [
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "completedAt": "2026-12-22T20:59:45.833Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-016/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "8b14bbe5c72cdcc2ec7a3bcae11f2e398556632f51fe6e57a441ea506cff0a7d",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_16",
+        "journalClaimId": "journal-claim_dc6a495d-3aec-458c-896a-0db0414a32cb"
+      },
+      "identityFingerprint": "d1c94096ddf570fb323ab07060c0f56b9311a18327b9678a28d2d79b0ae47deb",
+      "fingerprint": "9cb16fd552dff2891b50c7e0faca3e8574560425416710bb1e5b8237f41dce51",
+      "createdAt": "2026-12-22T20:44:41.870Z",
+      "updatedAt": "2026-12-22T20:59:45.848Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-117041a35e280bb0",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-c3f8a8b607e1a23993faa6d924e69382771faeda423a4f17e595e5b952157d6c",
+      "idempotencyKey": "dtsk-0119c6c3179b88ac74061aef",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_17",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_17",
+        "superstep": 17,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 17,
+        "status": "completed",
+        "seeds": [
+          81,
+          82,
+          83,
+          84,
+          85
+        ],
+        "completedAt": "2026-12-22T21:14:49.834Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-017/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "c3f8a8b607e1a23993faa6d924e69382771faeda423a4f17e595e5b952157d6c",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_17",
+        "journalClaimId": "journal-claim_f6e7ed19-ce54-4f36-b33b-d0f6355bb91b"
+      },
+      "identityFingerprint": "117041a35e280bb0967a87329e1ce4f38c40d5c42eaf01443f1ae638dcd22ec3",
+      "fingerprint": "a2f68ebbfe0590123f03dea67563c725b5bbbe581e64822ab50e4760ecab269d",
+      "createdAt": "2026-12-22T20:59:45.871Z",
+      "updatedAt": "2026-12-22T21:14:49.843Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-366c799861ef7b5e",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-144b56636e353aa0d5634cef510ce704e16f92a7378807dd228502456a0821e9",
+      "idempotencyKey": "dtsk-7257ead4b1eee8c559c97cf2",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_18",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_18",
+        "superstep": 18,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 18,
+        "status": "completed",
+        "seeds": [
+          86,
+          87,
+          88,
+          89,
+          90
+        ],
+        "completedAt": "2026-12-22T21:29:53.785Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-018/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "144b56636e353aa0d5634cef510ce704e16f92a7378807dd228502456a0821e9",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_18",
+        "journalClaimId": "journal-claim_e89f4aad-5f12-454e-a1e1-876bca47c8b7"
+      },
+      "identityFingerprint": "366c799861ef7b5e25f1cd44f8d7995f97c1a6ab3686a30935cf2685fb6003b9",
+      "fingerprint": "cdd377c25dd2b8a68449a7fc46e9cbebc0540532e25cc37ed8a26d340fccd824",
+      "createdAt": "2026-12-22T21:14:49.864Z",
+      "updatedAt": "2026-12-22T21:29:53.795Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-12848fcb641c667a",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-caef4206b64a66c1b66ba7af514fd8129ba233a2dcf29df0b80ceb7dccebf3bd",
+      "idempotencyKey": "dtsk-eb2e670c961f98fb6ce1acec",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_19",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_19",
+        "superstep": 19,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 19,
+        "status": "completed",
+        "seeds": [
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "completedAt": "2026-12-22T21:44:57.720Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "completed",
+        "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "caef4206b64a66c1b66ba7af514fd8129ba233a2dcf29df0b80ceb7dccebf3bd",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_19",
+        "journalClaimId": "journal-claim_c0861e7d-2e47-4ef1-b9d0-8fd1b7ce9972"
+      },
+      "identityFingerprint": "12848fcb641c667a6c69ea89843b071344443c4e5f778d957a62e29df35637a4",
+      "fingerprint": "1d4c4a3fc53ce46b6ee3aff60b8a14d98f285d96e696b2af6114d7777c41f632",
+      "createdAt": "2026-12-22T21:29:53.807Z",
+      "updatedAt": "2026-12-22T21:45:04.228Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-e622514361ab44bf",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-4e267c03f4ebd6bffe5c5d8fac758b5e46d65629dcc7552e5a7131a578117622",
+      "idempotencyKey": "dtsk-ee2e9042692f5eb175c484e2",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_20",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_20",
+        "superstep": 20,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 20,
+        "status": "completed",
+        "seeds": [
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "completedAt": "2026-12-22T22:00:08.149Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-020/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "4e267c03f4ebd6bffe5c5d8fac758b5e46d65629dcc7552e5a7131a578117622",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_20",
+        "journalClaimId": "journal-claim_b64524b9-df10-408f-91b8-a939cf65cc7a"
+      },
+      "identityFingerprint": "e622514361ab44bf1441aab0de285f918c43b70b0d98069e5e301b423484842e",
+      "fingerprint": "9ea2823b3fbdd5049be1fbd82d4529032e443c7a88f2fd12361d32c146b1ebf6",
+      "createdAt": "2026-12-22T21:45:04.246Z",
+      "updatedAt": "2026-12-22T22:00:08.162Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-f8a82d1825f27b2c",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-15807673ba827b0270dafb28961d34eb955508ec06b09e0518061ed0034361b0",
+      "idempotencyKey": "dtsk-7c8f5646a9419d6997a75952",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_21",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_21",
+        "superstep": 21,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 21,
+        "status": "completed",
+        "seeds": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "completedAt": "2026-12-22T22:15:12.073Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-021/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "15807673ba827b0270dafb28961d34eb955508ec06b09e0518061ed0034361b0",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_21",
+        "journalClaimId": "journal-claim_fc2035e8-aa3d-46bf-8f3f-49617a8fc4d6"
+      },
+      "identityFingerprint": "f8a82d1825f27b2c12b49ae1c749073f2cf1983cb02c527f6f5d0542fb639ed6",
+      "fingerprint": "73e1cbee21ecee0917187235ed9e5af103e5faaee4fbb40f683e4713db4d9119",
+      "createdAt": "2026-12-22T22:00:08.176Z",
+      "updatedAt": "2026-12-22T22:15:12.081Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-545fc631c074564a",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-ab2ab22263b46322c14be04e15d88ee8a8d8a5828ece0548e86f9175d732843f",
+      "idempotencyKey": "dtsk-88ddba383786d5c7c0f1edad",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_22",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_22",
+        "superstep": 22,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 22,
+        "status": "completed",
+        "seeds": [
+          106,
+          107,
+          108,
+          109,
+          110
+        ],
+        "completedAt": "2026-12-22T22:30:15.975Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-022/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "ab2ab22263b46322c14be04e15d88ee8a8d8a5828ece0548e86f9175d732843f",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_22",
+        "journalClaimId": "journal-claim_36ad68ce-ce9e-44fb-88dd-e886ff9f3ff9"
+      },
+      "identityFingerprint": "545fc631c074564ace84472fd962207baf638a5d01236272f6076e072a237892",
+      "fingerprint": "4c045c32054b96f8647012fc6531702bd487e4545b107dd142c1ca28c2aa66bf",
+      "createdAt": "2026-12-22T22:15:12.107Z",
+      "updatedAt": "2026-12-22T22:30:15.985Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-8be785aa97843848",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-3a1674c208d57fce64d014231ec7e34576ab4cdc04ba36dc1df5601843b21fbb",
+      "idempotencyKey": "dtsk-9429196df5731417671e647d",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_23",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_23",
+        "superstep": 23,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 23,
+        "status": "completed",
+        "seeds": [
+          111,
+          112,
+          113,
+          114,
+          115
+        ],
+        "completedAt": "2026-12-22T22:45:19.912Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-023/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "3a1674c208d57fce64d014231ec7e34576ab4cdc04ba36dc1df5601843b21fbb",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_23",
+        "journalClaimId": "journal-claim_93f8b594-f0ab-4cfa-9f0e-55d76ea44d69"
+      },
+      "identityFingerprint": "8be785aa9784384882f063e95f44b8d4c0ab699dfa4b33a64b2fe6ea1488125e",
+      "fingerprint": "1a3c8beebd8cfedab2e30b8a34847f07b552a03b74c148d7d7cd05fd43f97fe2",
+      "createdAt": "2026-12-22T22:30:16.003Z",
+      "updatedAt": "2026-12-22T22:45:19.923Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-ed33b09359e790aa",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-ca62a1f11c2576c17e066d9f8f2d839c88394475b15b40a4b33aec7dd21fb57c",
+      "idempotencyKey": "dtsk-a55c745ef84ef1be48db8460",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_24",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_24",
+        "superstep": 24,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 24,
+        "status": "completed",
+        "seeds": [
+          116,
+          117,
+          118,
+          119,
+          120
+        ],
+        "completedAt": "2026-12-22T23:00:23.828Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-024/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "ca62a1f11c2576c17e066d9f8f2d839c88394475b15b40a4b33aec7dd21fb57c",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_24",
+        "journalClaimId": "journal-claim_2d7e92df-f867-4262-97a0-fc3a162d7b54"
+      },
+      "identityFingerprint": "ed33b09359e790aa7efef087e60c8ae3f5e55cbaef4f4101c3fea51796ee794f",
+      "fingerprint": "21565db8ed63a3cfe83cd7e4f49396f314753de6f77569ead37901ffd25fe455",
+      "createdAt": "2026-12-22T22:45:19.938Z",
+      "updatedAt": "2026-12-22T23:00:23.837Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-6502737761666e23",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-72570387564af5c6eb7033b9e55214b9426c002a877ef7e27db756387a80b1ea",
+      "idempotencyKey": "dtsk-c4d64520f43bbc72adbd4a4d",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_25",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_25",
+        "superstep": 25,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 25,
+        "status": "completed",
+        "seeds": [
+          121,
+          122,
+          123,
+          124,
+          125
+        ],
+        "completedAt": "2026-12-22T23:15:27.696Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-025/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "completed",
+        "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "72570387564af5c6eb7033b9e55214b9426c002a877ef7e27db756387a80b1ea",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_25",
+        "journalClaimId": "journal-claim_bb38355e-6189-426e-9379-9bf0e30801cb"
+      },
+      "identityFingerprint": "6502737761666e23d95c8189800a4df48135497888919afff5d7840ef6dc54b0",
+      "fingerprint": "65dab718d76fb17980f7c5e773c4c27cde663f7ae96477c00ccb7c4692e33e86",
+      "createdAt": "2026-12-22T23:00:23.850Z",
+      "updatedAt": "2026-12-22T23:15:34.314Z"
+    },
+    {
+      "protocol": "omega-durable-task-journal-record/v0",
+      "recordId": "dtjr-d520ca7737726300",
+      "taskId": "night-shift-9KH8BB",
+      "epochId": "runtime",
+      "stepId": "tool-node-84ab63a8c8f6c2ef2e13eda46aa7b421acffcde10784993805002d0ee63ae380",
+      "idempotencyKey": "dtsk-5b5ebd6bb2c31d44b3dc8b80",
+      "stepKind": "activity",
+      "status": "succeeded",
+      "input": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "name": "run_cycle_26",
+        "workflowId": "flakeops-night-shift-v1",
+        "lineage": "workflow_lineage_2e841944-1ee5-4de6-85d9-f0ff6b107225",
+        "nodeId": "cycle_26",
+        "superstep": 26,
+        "attempt": 1
+      },
+      "result": {
+        "cycle": 26,
+        "status": "completed",
+        "seeds": [
+          126,
+          127,
+          128,
+          129,
+          130
+        ],
+        "completedAt": "2026-12-22T23:30:38.253Z",
+        "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-026/detector/detection-report.json",
+        "summary": {
+          "flaky": 2,
+          "consistentlyFailing": 1,
+          "consistentlyPassing": 3,
+          "insufficientEvidence": 0
+        },
+        "aiStatus": "skipped",
+        "aiNote": null
+      },
+      "metadata": {
+        "protocol": "omega-workflow-tool-node-journal-step/v1",
+        "fingerprint": "84ab63a8c8f6c2ef2e13eda46aa7b421acffcde10784993805002d0ee63ae380",
+        "occurrence": 1,
+        "workflowNodeId": "cycle_26",
+        "journalClaimId": "journal-claim_94e47024-e75b-4a38-955a-cfabf61d9156"
+      },
+      "identityFingerprint": "d520ca773772630030e000766abe1454cb07593c86bc828abf1e7067f6efee01",
+      "fingerprint": "f736ab361f80a27e9b553c41a1ed5f113d4a137063352d112cf9e08b3549964c",
+      "createdAt": "2026-12-22T23:15:34.329Z",
+      "updatedAt": "2026-12-22T23:30:38.264Z"
+    }
+  ]
+}

@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-22T17:13:17.637Z",
+  "finishedAt": "2026-12-22T23:30:38.321Z",
+  "recoveries": 0,
+  "cycles": [
+    {
+      "cycle": 1,
+      "status": "completed",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "completedAt": "2026-12-22T17:13:21.614Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-001/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "completed",
+      "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+    },
+    {
+      "cycle": 2,
+      "status": "completed",
+      "seeds": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "completedAt": "2026-12-22T17:28:34.516Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-002/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 3,
+      "status": "completed",
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "completedAt": "2026-12-22T17:43:38.597Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-003/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 4,
+      "status": "completed",
+      "seeds": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "completedAt": "2026-12-22T17:58:42.695Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-004/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 5,
+      "status": "completed",
+      "seeds": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "completedAt": "2026-12-22T18:13:46.892Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-005/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 6,
+      "status": "completed",
+      "seeds": [
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "completedAt": "2026-12-22T18:28:50.951Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-006/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 7,
+      "status": "completed",
+      "seeds": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "completedAt": "2026-12-22T18:43:54.929Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-007/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "completed",
+      "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+    },
+    {
+      "cycle": 8,
+      "status": "completed",
+      "seeds": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "completedAt": "2026-12-22T18:59:07.279Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-008/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 9,
+      "status": "completed",
+      "seeds": [
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "completedAt": "2026-12-22T19:14:11.359Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-009/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 10,
+      "status": "completed",
+      "seeds": [
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "completedAt": "2026-12-22T19:29:15.354Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-010/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 11,
+      "status": "completed",
+      "seeds": [
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "completedAt": "2026-12-22T19:44:19.323Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-011/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 12,
+      "status": "completed",
+      "seeds": [
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "completedAt": "2026-12-22T19:59:23.300Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-012/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 13,
+      "status": "completed",
+      "seeds": [
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "completedAt": "2026-12-22T20:14:27.282Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-013/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "completed",
+      "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+    },
+    {
+      "cycle": 14,
+      "status": "completed",
+      "seeds": [
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "completedAt": "2026-12-22T20:29:37.904Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-014/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 15,
+      "status": "completed",
+      "seeds": [
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "completedAt": "2026-12-22T20:44:41.844Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-015/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 16,
+      "status": "completed",
+      "seeds": [
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "completedAt": "2026-12-22T20:59:45.833Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-016/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 17,
+      "status": "completed",
+      "seeds": [
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "completedAt": "2026-12-22T21:14:49.834Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-017/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 18,
+      "status": "completed",
+      "seeds": [
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "completedAt": "2026-12-22T21:29:53.785Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-018/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 19,
+      "status": "completed",
+      "seeds": [
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "completedAt": "2026-12-22T21:44:57.720Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "completed",
+      "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+    },
+    {
+      "cycle": 20,
+      "status": "completed",
+      "seeds": [
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "completedAt": "2026-12-22T22:00:08.149Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-020/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 21,
+      "status": "completed",
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "completedAt": "2026-12-22T22:15:12.073Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-021/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 22,
+      "status": "completed",
+      "seeds": [
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "completedAt": "2026-12-22T22:30:15.975Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-022/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 23,
+      "status": "completed",
+      "seeds": [
+        111,
+        112,
+        113,
+        114,
+        115
+      ],
+      "completedAt": "2026-12-22T22:45:19.912Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-023/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 24,
+      "status": "completed",
+      "seeds": [
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "completedAt": "2026-12-22T23:00:23.828Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-024/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    },
+    {
+      "cycle": 25,
+      "status": "completed",
+      "seeds": [
+        121,
+        122,
+        123,
+        124,
+        125
+      ],
+      "completedAt": "2026-12-22T23:15:27.696Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-025/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "completed",
+      "aiNote": "Full Omega 4-agent pipeline completed (no auto-merge)."
+    },
+    {
+      "cycle": 26,
+      "status": "completed",
+      "seeds": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "completedAt": "2026-12-22T23:30:38.253Z",
+      "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-026/detector/detection-report.json",
+      "summary": {
+        "flaky": 2,
+        "consistentlyFailing": 1,
+        "consistentlyPassing": 3,
+        "insufficientEvidence": 0
+      },
+      "aiStatus": "skipped",
+      "aiNote": null
+    }
+  ],
+  "config": {
+    "version": 1,
+    "project": "/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample",
+    "plannedCycles": 26,
+    "seedsPerCycle": 5,
+    "aiEvery": 6,
+    "intervalMs": 900000,
+    "deterministicOnly": false,
+    "investigatorProvider": "openai-compatible",
+    "investigatorModel": "openai/gpt-oss-120b",
+    "investigatorBaseUrl": "https://api.groq.com/openai/v1"
+  },
+  "omegaStatus": "succeeded"
+}

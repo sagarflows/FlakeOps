@@ -1,0 +1,19 @@
+{
+  "attempts": 1,
+  "result": {
+    "status": "completed",
+    "mode": "executed",
+    "report": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-019/pipeline/flakeops-wWLhws/investigator/investigation-report.json",
+    "summary": {
+      "total": 2,
+      "reproduced": 2,
+      "humanReview": 2
+    },
+    "model": {
+      "runtime": "Omega",
+      "provider": "openai-compatible",
+      "tag": "openai/gpt-oss-120b"
+    },
+    "diagnosticsWithModelOutput": 0
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "detectorReport": "/Users/jaikisagar/Desktop/FlakeOps/runs/night-shift-9KH8BB/cycle-013/pipeline/flakeops-31FBHZ/detector/detection-report.json",
+  "project": "/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample",
+  "jestVersion": "29.7.0",
+  "model": {
+    "runtime": "Omega",
+    "provider": "openai-compatible",
+    "tag": "openai/gpt-oss-120b"
+  },
+  "generatedAt": "2026-12-22T20:14:33.770Z",
+  "summary": {
+    "total": 2,
+    "reproduced": 2,
+    "humanReview": 2
+  },
+  "investigations": [
+    {
+      "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/03-describe-order.test.js\",[\"dependent (requires counter === 1)\"],\"counter observed as 1\",null]",
+      "file": "tests/03-describe-order.test.js",
+      "name": "dependent (requires counter === 1) counter observed as 1",
+      "passingSeeds": [
+        61,
+        63,
+        65
+      ],
+      "failingSeeds": [
+        62,
+        64
+      ],
+      "rootCause": null,
+      "recommendedFix": null,
+      "confidence": "low",
+      "modelConfidence": null,
+      "evidenceIds": [],
+      "humanReview": true,
+      "reviewReasons": [
+        "Investigation could not produce a validated diagnosis: Model provider investigator-model failed: 400 {\"error\":{\"message\":\"property 'prompt_cache_key' is unsupported\",\"type\":\"invalid_request_error\"}}\n"
+      ],
+      "evidence": {
+        "detectorObservations": [
+          {
+            "seed": 61,
+            "status": "passed",
+            "errors": [],
+            "executionId": "b4cf6d6e-a9a6-45fd-936e-d43a83fdc955:3:1"
+          },
+          {
+            "seed": 62,
+            "status": "failed",
+            "errors": [
+              "Error: counter is not 1; actual: 0\n    at Object.<anonymous> (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/03-describe-order.test.js:24:13)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusHook (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:281:40)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:95:7)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+            ],
+            "executionId": "6ab5f8ba-d200-439f-b3ba-a7c544cf95c6:2:0"
+          },
+          {
+            "seed": 63,
+            "status": "passed",
+            "errors": [],
+            "executionId": "1c2eb1d8-cf41-43d7-8421-2c3b529f465c:1:1"
+          },
+          {
+            "seed": 64,
+            "status": "failed",
+            "errors": [
+              "Error: counter is not 1; actual: 0\n    at Object.<anonymous> (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/03-describe-order.test.js:24:13)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusHook (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:281:40)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:95:7)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+            ],
+            "executionId": "85da078e-7a1f-4db6-a5ea-a5711fd72498:3:0"
+          },
+          {
+            "seed": 65,
+            "status": "passed",
+            "errors": [],
+            "executionId": "739e4157-f96f-40e8-b2d1-6c284dedb27c:1:1"
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-1",
+            "file": "tests/03-describe-order.test.js",
+            "truncated": false,
+            "lines": "1: const S = require(\"../src/state\");\n2: \n3: /**\n4:  * This file is crafted so that the *relative order of describe blocks* matters.\n5:  * If \"dependent\" runs before \"prep\" (as JS-TOD may reorder), it will fail.\n6:  */\n7: \n8: describe(\"prep (increments counter in beforeAll)\", () => {\n9:   beforeAll(() => {\n10:     // increment once\n11:     S.inc();\n12:   });\n13: \n14:   test(\"counter should be >= 1 after prep\", () => {\n15:     expect(S.get().counter).toBeGreaterThanOrEqual(1);\n16:   });\n17: });\n18: \n19: describe(\"dependent (requires counter === 1)\", () => {\n20:   beforeAll(() => {\n21:     // expects that prep has already run exactly once\n22:     if (S.get().counter !== 1) {\n23:       // Make it visible when it fails due to reordering\n24:       throw new Error(\"counter is not 1; actual: \" + S.get().counter);\n25:     }\n26:   });\n27: \n28:   test(\"counter observed as 1\", () => {\n29:     expect(S.get().counter).toBe(1);\n30:   });\n31: });\n32: "
+          },
+          {
+            "id": "source-2",
+            "file": "src/state.js",
+            "truncated": false,
+            "lines": "1: // A tiny shared state module to intentionally create order dependencies.\n2: let store = {\n3:   flag: false,\n4:   counter: 0,\n5:   name: null,\n6: };\n7: \n8: function get() { return store; }\n9: function reset() { store = { flag: false, counter: 0, name: null }; }\n10: function setFlag(v) { store.flag = !!v; }\n11: function inc() { store.counter += 1; }\n12: function setName(n) { store.name = n; }\n13: \n14: module.exports = { get, reset, setFlag, inc, setName };\n15: "
+          }
+        ],
+        "reproduction": {
+          "reproduced": true,
+          "failureMatchesDetector": true,
+          "attempts": [
+            {
+              "id": "replay-passed",
+              "seed": 61,
+              "expected": "passed",
+              "status": "passed",
+              "exitCode": 1,
+              "errors": [],
+              "suiteError": null,
+              "reportedOrder": [
+                "prep (increments counter in beforeAll) counter should be >= 1 after prep",
+                "dependent (requires counter === 1) counter observed as 1"
+              ]
+            },
+            {
+              "id": "replay-failed",
+              "seed": 62,
+              "expected": "failed",
+              "status": "failed",
+              "exitCode": 1,
+              "errors": [
+                "Error: counter is not 1; actual: 0\n    at Object.<anonymous> (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/03-describe-order.test.js:24:13)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusHook (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:281:40)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:95:7)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+              ],
+              "suiteError": null,
+              "reportedOrder": [
+                "dependent (requires counter === 1) counter observed as 1",
+                "prep (increments counter in beforeAll) counter should be >= 1 after prep"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "[3,\"/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample\",\"tests/04-test-order.test.js\",[\"test-level order dependency\"],\"use name (expects alpha)\",null]",
+      "file": "tests/04-test-order.test.js",
+      "name": "test-level order dependency use name (expects alpha)",
+      "passingSeeds": [
+        61,
+        63,
+        65
+      ],
+      "failingSeeds": [
+        62,
+        64
+      ],
+      "rootCause": null,
+      "recommendedFix": null,
+      "confidence": "low",
+      "modelConfidence": null,
+      "evidenceIds": [],
+      "humanReview": true,
+      "reviewReasons": [
+        "Investigation could not produce a validated diagnosis: Model provider investigator-model failed: 400 {\"error\":{\"message\":\"property 'prompt_cache_key' is unsupported\",\"type\":\"invalid_request_error\"}}\n"
+      ],
+      "evidence": {
+        "detectorObservations": [
+          {
+            "seed": 61,
+            "status": "passed",
+            "errors": [],
+            "executionId": "b4cf6d6e-a9a6-45fd-936e-d43a83fdc955:1:1"
+          },
+          {
+            "seed": 62,
+            "status": "failed",
+            "errors": [
+              "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"alpha\"\nReceived: null\n    at Object.toBe (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/04-test-order.test.js:10:26)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:316:40)\n    at _runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:252:3)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:126:9)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+            ],
+            "executionId": "6ab5f8ba-d200-439f-b3ba-a7c544cf95c6:3:0"
+          },
+          {
+            "seed": 63,
+            "status": "passed",
+            "errors": [],
+            "executionId": "1c2eb1d8-cf41-43d7-8421-2c3b529f465c:2:1"
+          },
+          {
+            "seed": 64,
+            "status": "failed",
+            "errors": [
+              "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"alpha\"\nReceived: null\n    at Object.toBe (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/04-test-order.test.js:10:26)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:316:40)\n    at _runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:252:3)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:126:9)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+            ],
+            "executionId": "85da078e-7a1f-4db6-a5ea-a5711fd72498:2:0"
+          },
+          {
+            "seed": 65,
+            "status": "passed",
+            "errors": [],
+            "executionId": "739e4157-f96f-40e8-b2d1-6c284dedb27c:2:1"
+          }
+        ],
+        "sources": [
+          {
+            "id": "source-1",
+            "file": "tests/04-test-order.test.js",
+            "truncated": false,
+            "lines": "1: const S = require(\"../src/state\");\n2: \n3: describe(\"test-level order dependency\", () => {\n4:   test(\"prepare name\", () => {\n5:     S.setName(\"alpha\");\n6:     expect(S.get().name).toBe(\"alpha\");\n7:   });\n8: \n9:   test(\"use name (expects alpha)\", () => {\n10:     expect(S.get().name).toBe(\"alpha\"); // will fail if executed before 'prepare name'\n11:   });\n12: });\n13: "
+          },
+          {
+            "id": "source-2",
+            "file": "src/state.js",
+            "truncated": false,
+            "lines": "1: // A tiny shared state module to intentionally create order dependencies.\n2: let store = {\n3:   flag: false,\n4:   counter: 0,\n5:   name: null,\n6: };\n7: \n8: function get() { return store; }\n9: function reset() { store = { flag: false, counter: 0, name: null }; }\n10: function setFlag(v) { store.flag = !!v; }\n11: function inc() { store.counter += 1; }\n12: function setName(n) { store.name = n; }\n13: \n14: module.exports = { get, reset, setFlag, inc, setName };\n15: "
+          }
+        ],
+        "reproduction": {
+          "reproduced": true,
+          "failureMatchesDetector": true,
+          "attempts": [
+            {
+              "id": "replay-passed",
+              "seed": 61,
+              "expected": "passed",
+              "status": "passed",
+              "exitCode": 1,
+              "errors": [],
+              "suiteError": null,
+              "reportedOrder": [
+                "test-level order dependency prepare name",
+                "test-level order dependency use name (expects alpha)"
+              ]
+            },
+            {
+              "id": "replay-failed",
+              "seed": 62,
+              "expected": "failed",
+              "status": "failed",
+              "exitCode": 1,
+              "errors": [
+                "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"alpha\"\nReceived: null\n    at Object.toBe (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/tests/04-test-order.test.js:10:26)\n    at Promise.then.completed (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/utils.js:231:10)\n    at _callCircusTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:316:40)\n    at _runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:252:3)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:126:9)\n    at _runTestsForDescribeBlock (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:121:9)\n    at run (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/run.js:71:3)\n    at runAndTransformResultsToJestFormat (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapterInit.js:122:21)\n    at jestAdapter (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-circus/build/legacy-code-todo-rewrite/jestAdapter.js:79:19)\n    at runTestInternal (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:367:16)\n    at runTest (/Users/jaikisagar/Desktop/FlakeOps/js-tod-sample/node_modules/jest-runner/build/runTest.js:444:34)"
+              ],
+              "suiteError": null,
+              "reportedOrder": [
+                "test-level order dependency use name (expects alpha)",
+                "test-level order dependency prepare name"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

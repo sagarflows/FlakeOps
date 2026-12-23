@@ -1,0 +1,2 @@
+(node:18134) [OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT] Warning: tool calls re-run on resume: no durable tool journal. Set up a tool journal, or move effects after the last workflowInterrupt() call; see docs/public-docs/orchestration/workflows.md#pause-inside-a-tool-step
+(Use `node --trace-warnings ...` to show where the warning was created)
